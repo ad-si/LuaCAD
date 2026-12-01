@@ -37,6 +37,7 @@ pub mod rounding;
 pub mod screws;
 pub mod shapes2d;
 pub mod shapes3d;
+pub mod signature;
 pub mod sweeps;
 pub mod textures;
 pub mod threading;
@@ -823,6 +824,17 @@ fn register_functions(
   for &name in names {
     let f = make_bosl_fn(lua, module, name)?;
     table.set(name, f)?;
+    match native_builder(name) {
+      Some((params, _, dim)) => signature::record_shape(
+        name,
+        params,
+        match dim {
+          Dim::Solid => signature::Returns::Solid,
+          Dim::Sketch => signature::Returns::Sketch,
+        },
+      ),
+      None => signature::record(name, signature::Call::Shape, &[]),
+    }
     // A name the shim registers has no native builder, or `make_bosl_fn`
     // would have used it.
     if native_builder(name).is_none()
@@ -968,6 +980,7 @@ fn register_constants(lua: &Lua, bosl: &mlua::Table) -> LuaResult<()> {
   // BOSL2 reads the printer's clearance from `$slop`, which LuaCAD has no
   // equivalent of, so this reports the same default every call falls back to.
   bosl.set("get_slop", lua.create_function(|_, ()| Ok(get_slop()))?)?;
+  signature::record("get_slop", signature::Call::Value, &[]);
 
   Ok(())
 }

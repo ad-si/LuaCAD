@@ -8,6 +8,22 @@ so that the CLI and Studio can share them; they are internal and may change in
 any release.
 
 
+## Unreleased
+
+### Added
+
+- `luacad lsp init` sets up a project for [lua-language-server], giving
+  completion, hover docs and signature help in Helix, Neovim, VS Code, Zed
+  and any other editor running it. It writes definitions of the whole
+  API into `.luacad/types/` and adds them to `.luarc.json`. That covers
+  every global, the methods of solids, sketches and vectors, and all of
+  `bosl.*`, including the argument names a shape takes inside its table
+  and the descriptions from BOSL2's documentation
+  ([#26](https://github.com/ad-si/LuaCAD/issues/26)).
+
+[lua-language-server]: https://luals.github.io
+
+
 ## 2026-11-06 - 1.2.1
 
 ### Fixed

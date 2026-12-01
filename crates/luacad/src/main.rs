@@ -107,6 +107,21 @@ enum Command {
   },
   /// Rebuild on file changes
   Watch(ConvertArgs),
+  /// Editor support through lua-language-server
+  #[command(subcommand)]
+  Lsp(LspCommand),
+}
+
+#[derive(Subcommand)]
+enum LspCommand {
+  /// Write LuaCAD's API definitions into a project and add them to its
+  /// .luarc.json, for completion and hover docs in any editor running
+  /// lua-language-server
+  Init {
+    /// Project directory
+    #[arg(value_name = "dir", default_value = ".")]
+    dir: PathBuf,
+  },
 }
 
 /// Shared arguments for the convert and watch subcommands.
@@ -698,8 +713,9 @@ fn main_impl() -> ExitCode {
   // `luacad model.lua` is shorthand for `luacad run model.lua`, but only
   // when it really names a script — otherwise clap reports it as an unknown
   // subcommand, which beats "No such file or directory".
-  const COMMANDS: &[&str] =
-    &["run", "info", "lint", "convert", "render", "watch", "help"];
+  const COMMANDS: &[&str] = &[
+    "run", "info", "lint", "convert", "render", "watch", "lsp", "help",
+  ];
   if let Some(first) = argv.get(1).and_then(|a| a.to_str())
     && !first.starts_with('-')
     && !COMMANDS.contains(&first)
@@ -731,6 +747,30 @@ fn main_impl() -> ExitCode {
       *camera,
     ),
     Command::Watch(args) => cmd_watch(args),
+    Command::Lsp(LspCommand::Init { dir }) => cmd_lsp_init(dir),
+  }
+}
+
+fn cmd_lsp_init(dir: &Path) -> ExitCode {
+  use luacad::lua_types::LuarcChange;
+  match luacad::lua_types::init(dir) {
+    Ok(report) => {
+      println!("Wrote API definitions to {}", report.types_dir.display());
+      let luarc = report.luarc.display();
+      match report.luarc_change {
+        LuarcChange::Created => println!("Created {luarc}"),
+        LuarcChange::Updated => println!("Added them to {luarc}"),
+        LuarcChange::Unchanged => println!("{luarc} already lists them"),
+      }
+      println!(
+        "Rerun `luacad lsp init` after upgrading LuaCAD to refresh them."
+      );
+      ExitCode::SUCCESS
+    }
+    Err(e) => {
+      eprintln!("{e}");
+      ExitCode::FAILURE
+    }
   }
 }
 

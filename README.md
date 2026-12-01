@@ -78,6 +78,7 @@ luacad watch model.lua output.3mf     # Rebuild on file changes
 luacad render model.lua preview.png   # Render to a PNG image
 luacad info model.lua                 # Print triangle counts and bounding box
 luacad lint model.lua                 # Lint with selene (also takes directories)
+luacad lsp init                       # Set up editor completion (lua-language-server)
 luacad run model.lua                  # Execute (side-effects only)
 ```
 
@@ -105,6 +106,26 @@ more samples mean less noise at proportionally longer render times.
 
 `luacad --help` lists the subcommands, and `luacad --version` (or `-v`)
 prints the version — see [Version information](#version-information).
+
+
+### Editor support
+
+Any editor running [lua-language-server] (Helix, Neovim, VS Code, Zed, …)
+can complete and document the LuaCAD API. Set a project up with:
+
+```sh
+luacad lsp init  # In the project directory, or: luacad lsp init path/to/project
+```
+
+This writes the API definitions to `.luacad/types/` and adds that directory
+to the project's `.luarc.json`, creating it if needed.
+The definitions cover every global, the methods of solids, sketches and
+vectors, and all of `bosl.*`, including the arguments a shape takes inside
+its table (`bosl.cuboid { {30, 20, 10}, rounding = 2 }`) with descriptions
+from the BOSL2 documentation.
+Rerun the command after upgrading LuaCAD so they match the new version.
+
+[lua-language-server]: https://luals.github.io
 
 
 ### Studio

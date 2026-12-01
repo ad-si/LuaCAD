@@ -1,9 +1,9 @@
 function rounded_rect(width, height, radius)
   local model =
-    circle({ r = radius }):translate(radius, radius, 0)
-    + circle({ r = radius }):translate(width - radius, radius, 0)
-    + circle({ r = radius }):translate(radius, height - radius, 0)
-    + circle({ r = radius }):translate(width - radius, height - radius, 0)
+    circle({ r = radius }):translate(radius, radius)
+    + circle({ r = radius }):translate(width - radius, radius)
+    + circle({ r = radius }):translate(radius, height - radius)
+    + circle({ r = radius }):translate(width - radius, height - radius)
   return model:hull()
 end
 

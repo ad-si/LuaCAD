@@ -13,6 +13,7 @@
 use mlua::{Lua, Result as LuaResult, Value as LuaValue};
 
 use crate::bosl::attach::transform as wrap_transform;
+use crate::bosl::value::register_pure as add;
 use crate::bosl::value::{Args, Val};
 use crate::bosl::vecmath::{Mat4, V3, vector_angle, vector_axis};
 use crate::geometry::{CsgGeometry, CsgSketch};
@@ -534,22 +535,6 @@ fn build_apply(lua: &Lua, a: &Args) -> LuaResult<LuaValue> {
 // ---------------------------------------------------------------------------
 // Registration
 // ---------------------------------------------------------------------------
-
-/// Register a transform whose implementation is a closure.
-fn add(
-  lua: &Lua,
-  bosl: &mlua::Table,
-  name: &'static str,
-  params: &'static [&'static str],
-  f: impl Fn(&Lua, &Args) -> LuaResult<LuaValue> + 'static,
-) -> LuaResult<()> {
-  let func = lua.create_function(move |lua, args: mlua::MultiValue| {
-    let parsed = Args::parse_pure(name, params, &args)?;
-    f(lua, &parsed)
-  })?;
-  bosl.set(name, func)?;
-  Ok(())
-}
 
 pub fn register(lua: &Lua, bosl: &mlua::Table) -> LuaResult<()> {
   // BOSL2 also ships the OpenSCAD-spelled transforms, which differ from the

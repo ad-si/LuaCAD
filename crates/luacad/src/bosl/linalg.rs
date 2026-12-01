@@ -4,7 +4,9 @@
 
 use mlua::{Lua, Result as LuaResult, Value as LuaValue};
 
-use crate::bosl::value::{Args, PureFn, Val, matrix, num_list, register_all};
+use crate::bosl::value::{
+  Args, PureFn, Val, matrix, num_list, register_all, register_pure,
+};
 
 const EPS: f64 = 1e-12;
 
@@ -659,12 +661,7 @@ pub fn register(lua: &Lua, bosl: &mlua::Table) -> LuaResult<()> {
   )?;
 
   for (name, n) in [("det2", 2usize), ("det3", 3), ("det4", 4)] {
-    let f = det_n(n);
-    let func = lua.create_function(move |lua, args: mlua::MultiValue| {
-      let parsed = Args::parse_pure(name, &["M"], &args)?;
-      f(lua, &parsed)
-    })?;
-    bosl.set(name, func)?;
+    register_pure(lua, bosl, name, &["M"], det_n(n))?;
   }
   Ok(())
 }

@@ -7,6 +7,7 @@
 
 use mlua::{Lua, Result as LuaResult, Value as LuaValue};
 
+use crate::bosl::value::register_pure as register_one;
 use crate::bosl::value::{Args, Val, v3};
 use crate::bosl::vecmath::Mat4;
 use crate::bosl::vnf::{Caps, Vnf, arc_pts};
@@ -1307,21 +1308,6 @@ fn circle_through(
 // ---------------------------------------------------------------------------
 // Registration
 // ---------------------------------------------------------------------------
-
-fn register_one(
-  lua: &Lua,
-  bosl: &mlua::Table,
-  name: &'static str,
-  params: &'static [&'static str],
-  f: fn(&Lua, &Args) -> LuaResult<LuaValue>,
-) -> LuaResult<()> {
-  let func = lua.create_function(move |lua, args: mlua::MultiValue| {
-    let parsed = Args::parse_pure(name, params, &args)?;
-    f(lua, &parsed)
-  })?;
-  bosl.set(name, func)?;
-  Ok(())
-}
 
 /// Put `count` evenly spaced copies between each pair of cross-sections.
 ///

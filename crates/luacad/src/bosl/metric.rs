@@ -607,12 +607,7 @@ pub fn register(lua: &Lua, bosl: &mlua::Table) -> LuaResult<()> {
     "get_metric_nut_size",
     "get_metric_nut_thickness",
   ] {
-    let f = reader(name);
-    let func = lua.create_function(move |lua, args: mlua::MultiValue| {
-      let parsed = Args::parse_pure(name, &["size"], &args)?;
-      f(lua, &parsed)
-    })?;
-    bosl.set(name, func)?;
+    register_pure(lua, bosl, name, &["size"], reader(name))?;
   }
 
   register_pure(

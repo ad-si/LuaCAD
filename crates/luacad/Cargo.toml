@@ -33,6 +33,9 @@ selene-lib = { version = "0.31", default-features = false, features = ["lua54"] 
 full_moon = { version = "2", features = ["lua54"] }
 toml = "1.1"
 serde_yaml = "0.9"
+# `.luarc.json` editing for `luacad lsp init`; `preserve_order` keeps the
+# user's key order when the file is written back.
+serde_json = { version = "1", features = ["preserve_order"] }
 manifold-sys = { workspace = true }
 # The path tracer behind `luacad render --raytrace`.
 prime-core = { workspace = true, optional = true }

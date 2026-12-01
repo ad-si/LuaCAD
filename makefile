@@ -21,6 +21,17 @@ lint-lua:
 	cargo run --package luacad -- lint examples/
 
 
+# Regenerate the lua-language-server definitions of the `bosl` table from
+# LuaCAD's parameter lists and the doc comments of a BOSL2 checkout.
+# `cargo test` fails when they are out of date with the code.
+BOSL2 ?= $(HOME)/Documents/OpenSCAD/libraries/BOSL2
+.PHONY: lua-types
+lua-types:
+	@test -f "$(BOSL2)/std.scad" \
+		|| (echo "No BOSL2 checkout at $(BOSL2): pass BOSL2=<dir>" && exit 1)
+	cargo run --package luacad --example gen_lua_types -- "$(BOSL2)"
+
+
 .PHONY: test-units
 test-units:
 	cargo test --lib --bins -- --show-output

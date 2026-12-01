@@ -6,7 +6,9 @@
 
 use mlua::{Lua, Result as LuaResult, Value as LuaValue};
 
-use crate::bosl::value::{Args, PureFn, Val, num_list, register_all};
+use crate::bosl::value::{
+  Args, PureFn, Val, num_list, register_all, register_pure,
+};
 
 const EPS: f64 = 1e-12;
 
@@ -1362,20 +1364,10 @@ pub fn register(lua: &Lua, bosl: &mlua::Table) -> LuaResult<()> {
     ("acosh", f64::acosh),
     ("atanh", f64::atanh),
   ] {
-    let g = hyperbolic(f);
-    let func = lua.create_function(move |lua, args: mlua::MultiValue| {
-      let parsed = Args::parse_pure(name, &["x"], &args)?;
-      g(lua, &parsed)
-    })?;
-    bosl.set(name, func)?;
+    register_pure(lua, bosl, name, &["x"], hyperbolic(f))?;
   }
   for (name, index) in [("c_real", 0usize), ("c_imag", 1)] {
-    let g = c_part(index);
-    let func = lua.create_function(move |lua, args: mlua::MultiValue| {
-      let parsed = Args::parse_pure(name, &["z"], &args)?;
-      g(lua, &parsed)
-    })?;
-    bosl.set(name, func)?;
+    register_pure(lua, bosl, name, &["z"], c_part(index))?;
   }
 
   Ok(())

@@ -10,6 +10,7 @@
 
 use mlua::{Lua, Result as LuaResult, Value as LuaValue};
 
+use crate::bosl::signature;
 use crate::bosl::value::{Args, PureFn, Val, register_all};
 
 // ---------------------------------------------------------------------------
@@ -502,6 +503,8 @@ pub fn register(lua: &Lua, bosl: &mlua::Table) -> LuaResult<()> {
       f(lua, &parsed)
     })?;
     bosl.set(name, func)?;
+    // The shapes go in as separate arguments, so each one is positional.
+    signature::record(name, signature::Call::Value, &[]);
   }
   register_pure(
     lua,

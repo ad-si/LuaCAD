@@ -7,6 +7,7 @@
 use mlua::{Lua, Result as LuaResult, Value as LuaValue};
 
 use crate::bosl::attach::{Attachable, Geom, reorient};
+use crate::bosl::value::register_pure as register_one;
 use crate::bosl::value::{Args, Val, v3};
 use crate::bosl::vecmath::Mat4;
 use crate::bosl::vnf::{Vnf, arc_pts};
@@ -807,21 +808,6 @@ fn profile_stub(
 // ---------------------------------------------------------------------------
 // Registration
 // ---------------------------------------------------------------------------
-
-fn register_one(
-  lua: &Lua,
-  bosl: &mlua::Table,
-  name: &'static str,
-  params: &'static [&'static str],
-  f: impl Fn(&Lua, &Args) -> LuaResult<LuaValue> + 'static,
-) -> LuaResult<()> {
-  let func = lua.create_function(move |lua, args: mlua::MultiValue| {
-    let parsed = Args::parse_pure(name, params, &args)?;
-    f(lua, &parsed)
-  })?;
-  bosl.set(name, func)?;
-  Ok(())
-}
 
 pub fn register(lua: &Lua, bosl: &mlua::Table) -> LuaResult<()> {
   // --- partitions ---

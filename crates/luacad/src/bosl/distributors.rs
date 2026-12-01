@@ -13,6 +13,7 @@
 use mlua::{Lua, Result as LuaResult, Value as LuaValue};
 
 use crate::bosl::attach::transform as wrap_transform;
+use crate::bosl::value::register_pure as add;
 use crate::bosl::value::{Args, Val, v3};
 use crate::bosl::vecmath::{Mat4, V3};
 use crate::geometry::{CsgGeometry, CsgSketch};
@@ -869,21 +870,6 @@ fn distribute(lua: &Lua, a: &Args) -> LuaResult<LuaValue> {
 // ---------------------------------------------------------------------------
 // Registration
 // ---------------------------------------------------------------------------
-
-fn add(
-  lua: &Lua,
-  bosl: &mlua::Table,
-  name: &'static str,
-  params: &'static [&'static str],
-  f: impl Fn(&Lua, &Args) -> LuaResult<LuaValue> + 'static,
-) -> LuaResult<()> {
-  let func = lua.create_function(move |lua, args: mlua::MultiValue| {
-    let parsed = Args::parse_pure(name, params, &args)?;
-    f(lua, &parsed)
-  })?;
-  bosl.set(name, func)?;
-  Ok(())
-}
 
 pub fn register(lua: &Lua, bosl: &mlua::Table) -> LuaResult<()> {
   add(lua, bosl, "move_copies", &["a", "p"], move_copies)?;

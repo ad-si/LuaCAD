@@ -8,6 +8,8 @@
 
 use mlua::{Lua, Result as LuaResult, Value as LuaValue};
 
+use crate::bosl::signature;
+
 /// A number or an arbitrarily nested list of them.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Val {
@@ -230,19 +232,43 @@ impl Args {
   }
 }
 
-/// Register a pure function under `bosl.<name>`.
+/// Register a function under `bosl.<name>` that takes plain positional
+/// arguments, the way OpenSCAD calls a function: `bosl.lerp(a, b, u)`.
+///
+/// Takes any callable, so a family of functions that differ only by a table
+/// entry can be registered from one closure per member.
 pub fn register_pure(
   lua: &Lua,
   table: &mlua::Table,
   name: &'static str,
   params: &'static [&'static str],
-  f: PureFn,
+  f: impl Fn(&Lua, &Args) -> LuaResult<LuaValue> + 'static,
 ) -> LuaResult<()> {
   let func = lua.create_function(move |lua, args: mlua::MultiValue| {
     let parsed = Args::parse_pure(name, params, &args)?;
     f(lua, &parsed)
   })?;
   table.set(name, func)?;
+  signature::record(name, signature::Call::Value, params);
+  Ok(())
+}
+
+/// Register a shape under `bosl.<name>` that takes one table holding its
+/// positional values with any named ones alongside them, the way
+/// `bosl.cuboid { 10, rounding = 2 }` does.
+pub fn register_shape(
+  lua: &Lua,
+  table: &mlua::Table,
+  name: &'static str,
+  params: &'static [&'static str],
+  f: impl Fn(&Lua, &Args) -> LuaResult<LuaValue> + 'static,
+) -> LuaResult<()> {
+  let func = lua.create_function(move |lua, args: mlua::MultiValue| {
+    let parsed = Args::parse(name, params, &args)?;
+    f(lua, &parsed)
+  })?;
+  table.set(name, func)?;
+  signature::record(name, signature::Call::Shape, params);
   Ok(())
 }
 

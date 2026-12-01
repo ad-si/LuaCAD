@@ -8,6 +8,8 @@
 use mlua::{Lua, Result as LuaResult, Value as LuaValue};
 
 use crate::bosl::attach::{Attachable, Geom, reorient};
+pub use crate::bosl::value::register_pure as register_one;
+pub use crate::bosl::value::register_shape;
 use crate::bosl::value::{Args, Val};
 use crate::bosl::vecmath::Mat4;
 use crate::bosl::vnf::{Caps, Vnf, arc_pts};
@@ -1110,45 +1112,6 @@ fn robertson_mask(lua: &Lua, a: &Args) -> LuaResult<LuaValue> {
 // ---------------------------------------------------------------------------
 // Registration
 // ---------------------------------------------------------------------------
-
-/// Register one BOSL2 function under `bosl.<name>`.
-///
-/// Takes any callable, so a family of parts that differ only by a table
-/// entry can be registered from one closure per member.
-pub fn register_one(
-  lua: &Lua,
-  bosl: &mlua::Table,
-  name: &'static str,
-  params: &'static [&'static str],
-  f: impl Fn(&Lua, &Args) -> LuaResult<LuaValue> + 'static,
-) -> LuaResult<()> {
-  let func = lua.create_function(move |lua, args: mlua::MultiValue| {
-    let parsed = Args::parse_pure(name, params, &args)?;
-    f(lua, &parsed)
-  })?;
-  bosl.set(name, func)?;
-  Ok(())
-}
-
-/// Register one BOSL2 shape that the generic shim cannot express.
-///
-/// The difference from [`register_one`] is only how the arguments are read:
-/// a shape takes one table holding its positional values with any named ones
-/// alongside them, the way `bosl.cuboid { 10, rounding = 2 }` does.
-pub fn register_shape(
-  lua: &Lua,
-  bosl: &mlua::Table,
-  name: &'static str,
-  params: &'static [&'static str],
-  f: impl Fn(&Lua, &Args) -> LuaResult<LuaValue> + 'static,
-) -> LuaResult<()> {
-  let func = lua.create_function(move |lua, args: mlua::MultiValue| {
-    let parsed = Args::parse(name, params, &args)?;
-    f(lua, &parsed)
-  })?;
-  bosl.set(name, func)?;
-  Ok(())
-}
 
 const ROD_PARAMS: &[&str] = &[
   "d",
