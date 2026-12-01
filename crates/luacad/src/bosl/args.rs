@@ -39,6 +39,12 @@ pub struct Args {
   scad_args: String,
 }
 
+/// Whether a table has any string key, i.e. carries named arguments.
+fn has_string_keys(t: &mlua::Table) -> bool {
+  t.pairs::<LuaValue, LuaValue>()
+    .any(|p| matches!(p, Ok((LuaValue::String(_), _))))
+}
+
 impl Args {
   /// Parse a call's arguments against a module's parameter list.
   ///
@@ -94,28 +100,39 @@ impl Args {
   /// A trailing table carrying only string keys is taken as named arguments,
   /// which is the one form that cannot be confused with a vector: every
   /// vector, path and matrix has an array part.
+  ///
+  /// A lone table with both an array part and string keys is the shape
+  /// modules' argument list, `bosl.zrot { 45, p = cube(4) }`, and is read
+  /// the way [`Args::parse`] reads it. No value has that form either — a
+  /// vector has no names and a struct has no array part — so taking it as
+  /// the first positional value would only ever compute garbage.
   pub fn parse_pure(
     func: &'static str,
     params: &'static [&'static str],
     args: &mlua::MultiValue,
   ) -> LuaResult<Args> {
+    if args.len() == 1
+      && let LuaValue::Table(t) = &args[0]
+      && t.raw_len() > 0
+      && has_string_keys(t)
+    {
+      return Args::parse(func, params, args);
+    }
+
     let mut positional: Vec<LuaValue> = args.iter().cloned().collect();
     let mut named = BTreeMap::new();
 
-    if let Some(LuaValue::Table(t)) = positional.last() {
-      let has_names = t
-        .clone()
-        .pairs::<LuaValue, LuaValue>()
-        .any(|p| matches!(p, Ok((LuaValue::String(_), _))));
-      if has_names && t.raw_len() == 0 {
-        for pair in t.clone().pairs::<LuaValue, LuaValue>() {
-          let (key, value) = pair?;
-          if let LuaValue::String(s) = key {
-            named.insert(s.to_str()?.to_string(), value);
-          }
+    if let Some(LuaValue::Table(t)) = positional.last()
+      && t.raw_len() == 0
+      && has_string_keys(t)
+    {
+      for pair in t.clone().pairs::<LuaValue, LuaValue>() {
+        let (key, value) = pair?;
+        if let LuaValue::String(s) = key {
+          named.insert(s.to_str()?.to_string(), value);
         }
-        positional.pop();
       }
+      positional.pop();
     }
 
     let parsed = Args {
@@ -498,6 +515,38 @@ mod tests {
     let v: LuaValue = lua.load(code).eval().unwrap();
     let mv = mlua::MultiValue::from_iter([v]);
     Args::parse("cuboid", CUBOID, &mv).unwrap()
+  }
+
+  const LERP: &[&str] = &["a", "b", "u"];
+
+  fn pure_args_from(lua: &Lua, code: &str) -> Args {
+    let mv: mlua::MultiValue = lua.load(code).eval().unwrap();
+    Args::parse_pure("lerp", LERP, &mv).unwrap()
+  }
+
+  #[test]
+  fn a_lone_mixed_table_is_a_value_functions_argument_list() {
+    let lua = Lua::new();
+    let a = pure_args_from(&lua, "return { 0, 10, u = 0.5 }");
+    assert_eq!(a.num("a"), Some(0.0));
+    assert_eq!(a.num("b"), Some(10.0));
+    assert_eq!(a.num("u"), Some(0.5));
+  }
+
+  #[test]
+  fn a_lone_array_is_still_a_value() {
+    let lua = Lua::new();
+    let a = pure_args_from(&lua, "return { 3, 4, 0 }");
+    assert_eq!(a.vec3("a"), Some([3.0, 4.0, 0.0]));
+    assert_eq!(a.num("b"), None);
+  }
+
+  #[test]
+  fn a_trailing_names_table_still_supplies_named_arguments() {
+    let lua = Lua::new();
+    let a = pure_args_from(&lua, "return 0, 10, { u = 0.5 }");
+    assert_eq!(a.num("b"), Some(10.0));
+    assert_eq!(a.num("u"), Some(0.5));
   }
 
   #[test]

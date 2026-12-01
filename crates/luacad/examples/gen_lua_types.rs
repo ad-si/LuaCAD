@@ -678,15 +678,17 @@ fn write_value_fn(
     _ => "any",
   };
 
-  // Every parameter can also be given by name in a trailing table. Modules
-  // are mostly called that way — `bosl.spur_gear { teeth = 20, ... }` — so
-  // they get a class for field completion; a pure function such as
-  // `bosl.lerp(a, b, u)` is called positionally and does without.
+  // Every parameter can also be given by name in a trailing table, and the
+  // whole call can be one table, positional values first, as for a shape.
+  // Modules are mostly called that way — `bosl.zrot { 45, p = cube(4) }`,
+  // `bosl.spur_gear { teeth = 20, ... }` — so they get a class for field
+  // completion; a pure function such as `bosl.lerp(a, b, u)` is called
+  // positionally and does without.
   let class = format!("bosl.{name}.args");
   let named_form = !params.is_empty()
     && matches!(kind, Some(Kind::Module | Kind::FunctionModule) | None);
   if named_form {
-    write_args_class(out, &class, None, params, &[], doc);
+    write_args_class(out, &class, None, params, params, doc);
   }
 
   if let Some(doc) = doc {

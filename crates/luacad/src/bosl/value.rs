@@ -234,6 +234,7 @@ impl Args {
 
 /// Register a function under `bosl.<name>` that takes plain positional
 /// arguments, the way OpenSCAD calls a function: `bosl.lerp(a, b, u)`.
+/// See [`Args::parse_pure`] for the table forms it also accepts.
 ///
 /// Takes any callable, so a family of functions that differ only by a table
 /// entry can be registered from one closure per member.

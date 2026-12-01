@@ -189,6 +189,22 @@ bosl.TOP = { 0, 0, 1 }
 bosl.UP = { 0, 0, 1 }
 
 ---@class bosl.acme_threaded_nut.args
+---@field [1] any `nutwidth`
+---@field [2] any `id`
+---@field [3] any `h`
+---@field [4] any `pitch`
+---@field [5] any `left_handed`
+---@field [6] any `starts`
+---@field [7] any `bevel`
+---@field [8] any `bevang`
+---@field [9] any `ibevel`
+---@field [10] any `thickness`
+---@field [11] any `height`
+---@field [12] any `l`
+---@field [13] any `shape`
+---@field [14] any `anchor`
+---@field [15] any `spin`
+---@field [16] any `orient`
 ---@field nutwidth? any flat to flat width of nut.
 ---@field id? any inner diameter of threaded hole, measured from bottom of threads
 ---@field h? any height/thickness of nut.
@@ -237,6 +253,28 @@ bosl.UP = { 0, 0, 1 }
 function bosl.acme_threaded_nut(nutwidth, id, h, pitch, left_handed, starts, bevel, bevang, ibevel, thickness, height, l, shape, anchor, spin, orient) end
 
 ---@class bosl.acme_threaded_rod.args
+---@field [1] any `d`
+---@field [2] any `l`
+---@field [3] any `pitch`
+---@field [4] any `left_handed`
+---@field [5] any `bevel`
+---@field [6] any `bevel1`
+---@field [7] any `bevel2`
+---@field [8] any `blunt_start`
+---@field [9] any `blunt_start1`
+---@field [10] any `blunt_start2`
+---@field [11] any `lead_in`
+---@field [12] any `lead_in1`
+---@field [13] any `lead_in2`
+---@field [14] any `lead_in_shape`
+---@field [15] any `starts`
+---@field [16] any `internal`
+---@field [17] any `length`
+---@field [18] any `h`
+---@field [19] any `height`
+---@field [20] any `anchor`
+---@field [21] any `spin`
+---@field [22] any `orient`
 ---@field d? any Outer diameter of threaded rod.
 ---@field l? any Length of threaded rod.
 ---@field pitch? any thread spacing (alternative to tpi)
@@ -325,6 +363,14 @@ function bosl.acosh(x) end
 function bosl.add_scalar(v, s) end
 
 ---@class bosl.align.args
+---@field [1] any `parent`
+---@field [2] any `child`
+---@field [3] any `anchor`
+---@field [4] any `align`
+---@field [5] any `inside`
+---@field [6] any `inset`
+---@field [7] any `shiftout`
+---@field [8] any `overlap`
 ---@field parent? any 
 ---@field child? any 
 ---@field anchor? any parent anchor or list of parent anchors for positioning children.
@@ -429,6 +475,12 @@ function bosl.align_polygon(reference, poly, angles, trans) end
 function bosl.altaz_to_xyz(alt, az, r) end
 
 ---@class bosl.anchor_arrow.args
+---@field [1] any `s`
+---@field [2] any `color`
+---@field [3] any `flag`
+---@field [4] any `anchor`
+---@field [5] any `spin`
+---@field [6] any `orient`
 ---@field s? any Length of the arrows.  Default: `10`
 ---@field color? any Color of the arrow.  Default: `[0.333, 0.333, 1]`
 ---@field flag? any If true, draw the orientation flag on the arrowhead.  Default: true
@@ -457,6 +509,10 @@ function bosl.altaz_to_xyz(alt, az, r) end
 function bosl.anchor_arrow(s, color, flag, anchor, spin, orient) end
 
 ---@class bosl.anchor_arrow2d.args
+---@field [1] any `s`
+---@field [2] any `color`
+---@field [3] any `anchor`
+---@field [4] any `spin`
 ---@field s? any Length of the arrows.
 ---@field color? any Color of the arrow.
 ---@field anchor? any 
@@ -481,6 +537,8 @@ function bosl.anchor_arrow(s, color, flag, anchor, spin, orient) end
 function bosl.anchor_arrow2d(s, color, anchor, spin) end
 
 ---@class bosl.angle_between_lines.args
+---@field [1] any `line1`
+---@field [2] any `line2`
 ---@field line1? any 
 ---@field line2? any 
 
@@ -518,6 +576,16 @@ function bosl.angle_between_lines(line1, line2) end
 function bosl.apply(transform, points) end
 
 ---@class bosl.apply_folding_hinges_and_snaps.args
+---@field [1] any `thick`
+---@field [2] any `foldangle`
+---@field [3] any `hinges`
+---@field [4] any `snaps`
+---@field [5] any `sockets`
+---@field [6] any `snaplen`
+---@field [7] any `snapdiam`
+---@field [8] any `hingegap`
+---@field [9] any `layerheight`
+---@field [10] any `p`
 ---@field thick? any Thickness in mm of the material to make the hinge in.
 ---@field foldangle? any The interior angle in degrees of the joint to be created with the hinge.  Default: 90
 ---@field hinges? any List of [LENGTH, POSITION, SPIN] for each hinge to difference from the children.
@@ -554,6 +622,21 @@ function bosl.apply(transform, points) end
 function bosl.apply_folding_hinges_and_snaps(thick, foldangle, hinges, snaps, sockets, snaplen, snapdiam, hingegap, layerheight, p) end
 
 ---@class bosl.arc.args
+---@field [1] any `n`
+---@field [2] any `r`
+---@field [3] any `angle`
+---@field [4] any `d`
+---@field [5] any `cp`
+---@field [6] any `points`
+---@field [7] any `corner`
+---@field [8] any `width`
+---@field [9] any `thickness`
+---@field [10] any `start`
+---@field [11] any `wedge`
+---@field [12] any `long`
+---@field [13] any `cw`
+---@field [14] any `ccw`
+---@field [15] any `endpoint`
 ---@field n? any Number of vertices to form the arc curve from.
 ---@field r? any Radius of the arc.
 ---@field angle? any If a scalar, specifies the end angle in degrees (relative to start parameter).  If a vector of two scalars, specifies start and end angles.
@@ -609,6 +692,17 @@ function bosl.apply_folding_hinges_and_snaps(thick, foldangle, hinges, snaps, so
 function bosl.arc(n, r, angle, d, cp, points, corner, width, thickness, start, wedge, long, cw, ccw, endpoint) end
 
 ---@class bosl.arc_copies.args
+---@field [1] any `n`
+---@field [2] any `r`
+---@field [3] any `rx`
+---@field [4] any `ry`
+---@field [5] any `d`
+---@field [6] any `dx`
+---@field [7] any `dy`
+---@field [8] any `sa`
+---@field [9] any `ea`
+---@field [10] any `rot`
+---@field [11] any `p`
 ---@field n? any number of copies to distribute around the circle. (Default: 6)
 ---@field r? any radius of circle (Default: 1)
 ---@field rx? any radius of ellipse on X axis. Used instead of r.
@@ -654,6 +748,18 @@ function bosl.arc(n, r, angle, d, cp, points, corner, width, thickness, start, w
 function bosl.arc_copies(n, r, rx, ry, d, dx, dy, sa, ea, rot, p) end
 
 ---@class bosl.arc_of.args
+---@field [1] any `n`
+---@field [2] any `r`
+---@field [3] any `rx`
+---@field [4] any `ry`
+---@field [5] any `d`
+---@field [6] any `dx`
+---@field [7] any `dy`
+---@field [8] any `sa`
+---@field [9] any `ea`
+---@field [10] any `rot`
+---@field [11] any `cp`
+---@field [12] any `p`
 ---@field n? any 
 ---@field r? any 
 ---@field rx? any 
@@ -783,6 +889,17 @@ function bosl.associate_vertices(polygons, split, curpoly) end
 function bosl.atanh(x) end
 
 ---@class bosl.attach.args
+---@field [1] any `parent`
+---@field [2] any `child`
+---@field [3] any `from`
+---@field [4] any `to`
+---@field [5] any `overlap`
+---@field [6] any `align`
+---@field [7] any `spin`
+---@field [8] any `norot`
+---@field [9] any `inset`
+---@field [10] any `shiftout`
+---@field [11] any `inside`
 ---@field parent? any The parent anchor point to attach to or a list of parent anchor points.
 ---@field child? any Optional child anchor point.  If given, orients the child to connect this anchor point to the parent anchor.
 ---@field from? any 
@@ -939,6 +1056,31 @@ function bosl.attach(parent, child, from, to, overlap, align, spin, norot, inset
 function bosl.attach_geom(size, size2, shift, r, r1, r2, d, d1, d2, l, h, vnf, region, extent, cp, offset, anchors, two_d, axis, override, anchor, spin, orient) end
 
 ---@class bosl.attachable.args
+---@field [1] any `size`
+---@field [2] any `size2`
+---@field [3] any `shift`
+---@field [4] any `r`
+---@field [5] any `r1`
+---@field [6] any `r2`
+---@field [7] any `d`
+---@field [8] any `d1`
+---@field [9] any `d2`
+---@field [10] any `l`
+---@field [11] any `h`
+---@field [12] any `vnf`
+---@field [13] any `path`
+---@field [14] any `region`
+---@field [15] any `extent`
+---@field [16] any `cp`
+---@field [17] any `offset`
+---@field [18] any `anchors`
+---@field [19] any `two_d`
+---@field [20] any `axis`
+---@field [21] any `override`
+---@field [22] any `geom`
+---@field [23] any `anchor`
+---@field [24] any `spin`
+---@field [25] any `orient`
 ---@field size? any If given as a 3D vector, contains the XY size of the bottom of the cuboidal/prismoidal volume, and the Z height.  If given as a 2D vector, contains the front X width of the rectangular/trapezoidal shape, and the Y length.
 ---@field size2? any If given as a 2D vector, contains the XY size of the top of the prismoidal volume.  If given as a number, contains the back width of the trapezoidal shape.
 ---@field shift? any If given as a 2D vector, shifts the top of the prismoidal or conical shape by the given amount.  If given as a number, shifts the back of the trapezoidal shape right by that amount.  Default: No shift.
@@ -1092,6 +1234,8 @@ function bosl.attachable(size, size2, shift, r, r1, r2, d, d1, d2, l, h, vnf, pa
 function bosl.auto_profile_shift(teeth, pressure_angle, helical, min_teeth, profile_shift, get_min) end
 
 ---@class bosl.back.args
+---@field [1] any `y`
+---@field [2] any `p`
 ---@field y? any Scalar amount to move back.
 ---@field p? any Either a point, or a list of points to be translated when used as a function.
 
@@ -1116,6 +1260,10 @@ function bosl.auto_profile_shift(teeth, pressure_angle, helical, min_teeth, prof
 function bosl.back(y, p) end
 
 ---@class bosl.back_half.args
+---@field [1] any `s`
+---@field [2] any `y`
+---@field [3] any `planar`
+---@field [4] any `p`
 ---@field s? any Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
 ---@field y? any The Y coordinate of the cut-plane.  Default: 0
 ---@field planar? any If true, perform a 2D operation.  (Module version)  Default: false.
@@ -1165,6 +1313,14 @@ function bosl.back_half(s, y, planar, p) end
 function bosl.back_substitute(R, b, transpose) end
 
 ---@class bosl.ball_bearing.args
+---@field [1] any `od`
+---@field [2] any `id`
+---@field [3] any `width`
+---@field [4] any `trade_size`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
 ---@field od? any Outer diameter of ball bearing assembly.
 ---@field id? any Inner diameter of ball bearing assembly.
 ---@field width? any Width of ball bearing assembly.
@@ -1202,6 +1358,30 @@ function bosl.ball_bearing(od, id, width, trade_size, anchor, spin, orient, fn) 
 function bosl.ball_bearing_info(trade_size) end
 
 ---@class bosl.ball_screw_rod.args
+---@field [1] any `d`
+---@field [2] any `l`
+---@field [3] any `pitch`
+---@field [4] any `left_handed`
+---@field [5] any `bevel`
+---@field [6] any `bevel1`
+---@field [7] any `bevel2`
+---@field [8] any `blunt_start`
+---@field [9] any `blunt_start1`
+---@field [10] any `blunt_start2`
+---@field [11] any `lead_in`
+---@field [12] any `lead_in1`
+---@field [13] any `lead_in2`
+---@field [14] any `lead_in_shape`
+---@field [15] any `starts`
+---@field [16] any `internal`
+---@field [17] any `length`
+---@field [18] any `h`
+---@field [19] any `height`
+---@field [20] any `anchor`
+---@field [21] any `spin`
+---@field [22] any `orient`
+---@field [23] any `ball_diam`
+---@field [24] any `ball_arc`
 ---@field d? any Outer diameter of threaded rod.
 ---@field l? any Length of threaded rod.
 ---@field pitch? any Thread spacing. Also, the diameter of the ball bearings used.
@@ -1266,6 +1446,12 @@ function bosl.ball_bearing_info(trade_size) end
 function bosl.ball_screw_rod(d, l, pitch, left_handed, bevel, bevel1, bevel2, blunt_start, blunt_start1, blunt_start2, lead_in, lead_in1, lead_in2, lead_in_shape, starts, internal, length, h, height, anchor, spin, orient, ball_diam, ball_arc) end
 
 ---@class bosl.bent_cutout_mask.args
+---@field [1] any `r`
+---@field [2] any `thickness`
+---@field [3] any `path`
+---@field [4] any `radius`
+---@field [5] any `d`
+---@field [6] any `convexity`
 ---@field r? any center radius of the cylindrical shell to cut a hole in
 ---@field thickness? any thickness of cylindrical shell (may need to be slighly oversized)
 ---@field path? any 2d path that defines the hole to cut
@@ -1301,6 +1487,27 @@ function bosl.ball_screw_rod(d, l, pitch, left_handed, bevel, bevel1, bevel2, bl
 function bosl.bent_cutout_mask(r, thickness, path, radius, d, convexity) end
 
 ---@class bosl.bevel_gear.args
+---@field [1] any `circ_pitch`
+---@field [2] any `teeth`
+---@field [3] any `thickness`
+---@field [4] any `shaft_diam`
+---@field [5] any `hide`
+---@field [6] any `pressure_angle`
+---@field [7] any `clearance`
+---@field [8] any `backlash`
+---@field [9] any `slices`
+---@field [10] any `mod`
+---@field [11] any `diam_pitch`
+---@field [12] any `gear_spin`
+---@field [13] any `anchor`
+---@field [14] any `spin`
+---@field [15] any `orient`
+---@field [16] any `fn`
+---@field [17] any `backing`
+---@field [18] any `face_width`
+---@field [19] any `mate_teeth`
+---@field [20] any `spiral`
+---@field [21] any `bottom`
 ---@field circ_pitch? any The circular pitch, the distance between teeth centers around the pitch circle.
 ---@field teeth? any Number of teeth on the gear
 ---@field thickness? any Thickness of bevel gear at the center, where there are no teeth.  (Alternative to backing or bottom).
@@ -1944,6 +2151,14 @@ function bosl.binomial_coefficient(n, k) end
 function bosl.block_matrix(M) end
 
 ---@class bosl.bottle_adapter_cap_to_cap.args
+---@field [1] any `d`
+---@field [2] any `wall`
+---@field [3] any `tolerance`
+---@field [4] any `texture`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
 ---@field d? any Distance between caps.
 ---@field wall? any Wall thickness in mm.
 ---@field tolerance? any Extra space to add to the outer diameter of threads and neck in mm.  Applied to radius.
@@ -1976,6 +2191,15 @@ function bosl.block_matrix(M) end
 function bosl.bottle_adapter_cap_to_cap(d, wall, tolerance, texture, anchor, spin, orient, fn) end
 
 ---@class bosl.bottle_adapter_neck_to_cap.args
+---@field [1] any `d`
+---@field [2] any `wall`
+---@field [3] any `neck_d`
+---@field [4] any `tolerance`
+---@field [5] any `texture`
+---@field [6] any `anchor`
+---@field [7] any `spin`
+---@field [8] any `orient`
+---@field [9] any `fn`
 ---@field d? any Distance between bottom of neck and top of cap
 ---@field wall? any Thickness of wall between neck and cap when d=0.  Leave undefined to have the outside of the tube go from the OD of the neck support ring to the OD of the cap.  Default: undef
 ---@field neck_d? any Outer diameter of neck w/o threads
@@ -2010,6 +2234,12 @@ function bosl.bottle_adapter_cap_to_cap(d, wall, tolerance, texture, anchor, spi
 function bosl.bottle_adapter_neck_to_cap(d, wall, neck_d, tolerance, texture, anchor, spin, orient, fn) end
 
 ---@class bosl.bottle_adapter_neck_to_neck.args
+---@field [1] any `d`
+---@field [2] any `wall`
+---@field [3] any `anchor`
+---@field [4] any `spin`
+---@field [5] any `orient`
+---@field [6] any `fn`
 ---@field d? any Distance between bottoms of necks
 ---@field wall? any Thickness of tube wall between necks.  Leave undefined to match outer diameters with the neckODs/supportODs.
 ---@field anchor? any Translate so anchor point is at origin (0,0,0).  See [anchor](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-anchor).  Default: `CENTER`
@@ -2038,6 +2268,9 @@ function bosl.bottle_adapter_neck_to_cap(d, wall, neck_d, tolerance, texture, an
 function bosl.bottle_adapter_neck_to_neck(d, wall, anchor, spin, orient, fn) end
 
 ---@class bosl.bottom_half.args
+---@field [1] any `s`
+---@field [2] any `z`
+---@field [3] any `p`
 ---@field s? any Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
 ---@field z? any The Z coordinate of the cut-plane.  Default: 0
 ---@field p? any VNF, region or path to slice (function version)
@@ -2079,6 +2312,37 @@ function bosl.bottom_half(s, z, p) end
 function bosl.bselect(list, index) end
 
 ---@class bosl.bspp_threaded_rod.args
+---@field [1] any `d`
+---@field [2] any `l`
+---@field [3] any `pitch`
+---@field [4] any `thread_angle`
+---@field [5] any `flank_angle`
+---@field [6] any `thread_depth`
+---@field [7] any `left_handed`
+---@field [8] any `bevel`
+---@field [9] any `bevel1`
+---@field [10] any `bevel2`
+---@field [11] any `blunt_start`
+---@field [12] any `blunt_start1`
+---@field [13] any `blunt_start2`
+---@field [14] any `lead_in`
+---@field [15] any `lead_in1`
+---@field [16] any `lead_in2`
+---@field [17] any `lead_in_shape`
+---@field [18] any `starts`
+---@field [19] any `internal`
+---@field [20] any `d1`
+---@field [21] any `d2`
+---@field [22] any `length`
+---@field [23] any `h`
+---@field [24] any `height`
+---@field [25] any `profile`
+---@field [26] any `slop`
+---@field [27] any `anchor`
+---@field [28] any `spin`
+---@field [29] any `orient`
+---@field [30] any `ball_diam`
+---@field [31] any `ball_arc`
 ---@field d? any 
 ---@field l? any 
 ---@field pitch? any 
@@ -2147,6 +2411,22 @@ function bosl.bselect(list, index) end
 function bosl.bspp_threaded_rod(d, l, pitch, thread_angle, flank_angle, thread_depth, left_handed, bevel, bevel1, bevel2, blunt_start, blunt_start1, blunt_start2, lead_in, lead_in1, lead_in2, lead_in_shape, starts, internal, d1, d2, length, h, height, profile, slop, anchor, spin, orient, ball_diam, ball_arc) end
 
 ---@class bosl.buttress_threaded_nut.args
+---@field [1] any `nutwidth`
+---@field [2] any `id`
+---@field [3] any `h`
+---@field [4] any `pitch`
+---@field [5] any `left_handed`
+---@field [6] any `starts`
+---@field [7] any `bevel`
+---@field [8] any `bevang`
+---@field [9] any `ibevel`
+---@field [10] any `thickness`
+---@field [11] any `height`
+---@field [12] any `l`
+---@field [13] any `shape`
+---@field [14] any `anchor`
+---@field [15] any `spin`
+---@field [16] any `orient`
 ---@field nutwidth? any diameter of the nut.
 ---@field id? any inner diameter of threaded hole, measured from bottom of threads
 ---@field h? any height/thickness of nut.
@@ -2195,6 +2475,30 @@ function bosl.bspp_threaded_rod(d, l, pitch, thread_angle, flank_angle, thread_d
 function bosl.buttress_threaded_nut(nutwidth, id, h, pitch, left_handed, starts, bevel, bevang, ibevel, thickness, height, l, shape, anchor, spin, orient) end
 
 ---@class bosl.buttress_threaded_rod.args
+---@field [1] any `d`
+---@field [2] any `l`
+---@field [3] any `pitch`
+---@field [4] any `left_handed`
+---@field [5] any `bevel`
+---@field [6] any `bevel1`
+---@field [7] any `bevel2`
+---@field [8] any `blunt_start`
+---@field [9] any `blunt_start1`
+---@field [10] any `blunt_start2`
+---@field [11] any `lead_in`
+---@field [12] any `lead_in1`
+---@field [13] any `lead_in2`
+---@field [14] any `lead_in_shape`
+---@field [15] any `starts`
+---@field [16] any `internal`
+---@field [17] any `d1`
+---@field [18] any `d2`
+---@field [19] any `length`
+---@field [20] any `h`
+---@field [21] any `height`
+---@field [22] any `anchor`
+---@field [23] any `spin`
+---@field [24] any `orient`
 ---@field d? any Outer diameter of threaded rod.
 ---@field l? any Length of threaded rod.
 ---@field pitch? any Thread spacing.
@@ -2423,6 +2727,7 @@ function bosl.ccw_polygon(poly) end
 function bosl.centroid(object, eps) end
 
 ---@class bosl.chamfer_corner_mask.args
+---@field [1] any `chamfer`
 ---@field chamfer? any Size of chamfer.
 
 ---Creates a shape to chamfer a 90° corner.
@@ -2443,6 +2748,11 @@ function bosl.centroid(object, eps) end
 function bosl.chamfer_corner_mask(chamfer) end
 
 ---@class bosl.chamfer_cylinder_mask.args
+---@field [1] any `r`
+---@field [2] any `chamfer`
+---@field [3] any `d`
+---@field [4] any `ang`
+---@field [5] any `from_end`
 ---@field r? any Radius of cylinder to chamfer.
 ---@field chamfer? any Size of the edge chamfered, inset from edge.
 ---@field d? any Diameter of cylinder to chamfer. Use instead of r.
@@ -2472,6 +2782,12 @@ function bosl.chamfer_corner_mask(chamfer) end
 function bosl.chamfer_cylinder_mask(r, chamfer, d, ang, from_end) end
 
 ---@class bosl.chamfer_edge_mask.args
+---@field [1] any `l`
+---@field [2] any `chamfer`
+---@field [3] any `excess`
+---@field [4] any `h`
+---@field [5] any `length`
+---@field [6] any `height`
 ---@field l? any Length of mask.  Default: $edge_length if defined
 ---@field chamfer? any Size of chamfer.
 ---@field excess? any The extra amount to add to the length of the mask so that it differences away from other shapes cleanly.  Default: `0.1`
@@ -2519,6 +2835,10 @@ function bosl.chamfer_edge_mask(l, chamfer, excess, h, length, height) end
 function bosl.cholesky(A) end
 
 ---@class bosl.circle.args
+---@field [1] any `r`
+---@field [2] any `d`
+---@field [3] any `anchor`
+---@field [4] any `spin`
 ---@field r? any The radius of the circle to create.
 ---@field d? any The diameter of the circle to create.
 ---@field anchor? any Translate so anchor point is at origin (0,0,0).  See [anchor](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-anchor).  Default: `CENTER`
@@ -2807,6 +3127,8 @@ function bosl.complex(list) end
 function bosl.constrain(v, minval, maxval) end
 
 ---@class bosl.conv_hull.args
+---@field [1] any `shapes`
+---@field [2] any `keep`
 ---@field shapes? any 
 ---@field keep? any String containing space delimited set of tag names of children to keep out of the hull.  Default: "keep"
 
@@ -2870,6 +3192,21 @@ function bosl.convex_collision(points1, points2) end
 function bosl.convex_distance(points1, points2, eps) end
 
 ---@class bosl.convex_offset_extrude.args
+---@field [1] any `height`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `center`
+---@field [5] any `region`
+---@field [6] any `path`
+---@field [7] any `twist`
+---@field [8] any `slices`
+---@field [9] any `scale`
+---@field [10] any `offset`
+---@field [11] any `chamfer`
+---@field [12] any `r`
+---@field [13] any `steps`
+---@field [14] any `check_valid`
+---@field [15] any `quality`
 ---@field height? any total height (including rounded portions, but not extra sections) of the output.  Default: combined height of top and bottom end treatments.
 ---@field h? any total height (including rounded portions, but not extra sections) of the output.  Default: combined height of top and bottom end treatments.
 ---@field l? any total height (including rounded portions, but not extra sections) of the output.  Default: combined height of top and bottom end treatments.
@@ -2990,6 +3327,7 @@ function bosl.convex_offset_extrude(height, h, l, center, region, path, twist, s
 function bosl.convolve(p, q) end
 
 ---@class bosl.corner_mask.args
+---@field [1] any `except`
 ---@field except? any Corners to explicitly NOT mask.  See [Specifying Corners](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-specifying-corners).  Default: No corners.
 
 ---Attaches a 3d mask shape to the given corners of the parent.
@@ -3012,6 +3350,7 @@ function bosl.convolve(p, q) end
 function bosl.corner_mask(except) end
 
 ---@class bosl.corner_profile.args
+---@field [1] any `except`
 ---@field except? any Corners to explicitly NOT mask.  See [Specifying Corners](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-specifying-corners).  Default: No corners.
 
 ---Rotationally extrudes a 2d edge profile into corner mask on the given corners of the parent.
@@ -3034,6 +3373,15 @@ function bosl.corner_mask(except) end
 function bosl.corner_profile(except) end
 
 ---@class bosl.corrugated_wall.args
+---@field [1] any `h`
+---@field [2] any `l`
+---@field [3] any `thick`
+---@field [4] any `wall`
+---@field [5] any `strut`
+---@field [6] any `anchor`
+---@field [7] any `spin`
+---@field [8] any `orient`
+---@field [9] any `fn`
 ---@field h? any height of strut wall.
 ---@field l? any length of strut wall.
 ---@field thick? any thickness of strut wall.
@@ -3099,6 +3447,22 @@ function bosl.cosh(x) end
 function bosl.count(n, s, step, reverse) end
 
 ---@class bosl.crown_gear.args
+---@field [1] any `circ_pitch`
+---@field [2] any `teeth`
+---@field [3] any `thickness`
+---@field [4] any `pressure_angle`
+---@field [5] any `clearance`
+---@field [6] any `backlash`
+---@field [7] any `slices`
+---@field [8] any `mod`
+---@field [9] any `diam_pitch`
+---@field [10] any `anchor`
+---@field [11] any `spin`
+---@field [12] any `orient`
+---@field [13] any `fn`
+---@field [14] any `backing`
+---@field [15] any `face_width`
+---@field [16] any `bottom`
 ---@field circ_pitch? any The circular pitch, the distance between teeth centers around the pitch circle.  Default: 5
 ---@field teeth? any Total number of teeth around the entire perimeter.  Default: 20
 ---@field thickness? any Distance from base of crown gear to tips of teeth (alternative to bottom and backing).
@@ -3159,6 +3523,11 @@ function bosl.count(n, s, step, reverse) end
 function bosl.crown_gear(circ_pitch, teeth, thickness, pressure_angle, clearance, backlash, slices, mod, diam_pitch, anchor, spin, orient, fn, backing, face_width, bottom) end
 
 ---@class bosl.cube.args
+---@field [1] any `size`
+---@field [2] any `center`
+---@field [3] any `anchor`
+---@field [4] any `spin`
+---@field [5] any `orient`
 ---@field size? any The size of the cube.
 ---@field center? any If given, overrides `anchor`.  A true value sets `anchor=CENTER`, false sets `anchor=FRONT+LEFT+BOTTOM`.
 ---@field anchor? any Translate so anchor point is at origin (0,0,0).  See [anchor](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-anchor).  Default: `CENTER`
@@ -3189,6 +3558,15 @@ function bosl.crown_gear(circ_pitch, teeth, thickness, pressure_angle, clearance
 function bosl.cube(size, center, anchor, spin, orient) end
 
 ---@class bosl.cubetruss.args
+---@field [1] any `size`
+---@field [2] any `strut`
+---@field [3] any `extents`
+---@field [4] any `bracing`
+---@field [5] any `clipthick`
+---@field [6] any `anchor`
+---@field [7] any `spin`
+---@field [8] any `orient`
+---@field [9] any `fn`
 ---@field size? any The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
 ---@field strut? any The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
 ---@field extents? any The number of cubes in length to make the truss.  If given as a [X,Y,Z] vector, specifies the number of cubes in each dimension.
@@ -3223,6 +3601,14 @@ function bosl.cube(size, center, anchor, spin, orient) end
 function bosl.cubetruss(size, strut, extents, bracing, clipthick, anchor, spin, orient, fn) end
 
 ---@class bosl.cubetruss_clip.args
+---@field [1] any `size`
+---@field [2] any `strut`
+---@field [3] any `extents`
+---@field [4] any `clipthick`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
 ---@field size? any The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
 ---@field strut? any The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
 ---@field extents? any How many cubes to separate the clips by.
@@ -3255,6 +3641,16 @@ function bosl.cubetruss(size, strut, extents, bracing, clipthick, anchor, spin, 
 function bosl.cubetruss_clip(size, strut, extents, clipthick, anchor, spin, orient, fn) end
 
 ---@class bosl.cubetruss_corner.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `strut`
+---@field [4] any `extents`
+---@field [5] any `bracing`
+---@field [6] any `clipthick`
+---@field [7] any `anchor`
+---@field [8] any `spin`
+---@field [9] any `orient`
+---@field [10] any `fn`
 ---@field size? any The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
 ---@field h? any The number of cubes high to make the base and horizontal extents.
 ---@field strut? any The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
@@ -3308,6 +3704,14 @@ function bosl.cubetruss_corner(size, h, strut, extents, bracing, clipthick, anch
 function bosl.cubetruss_dist(cubes, gaps, size, strut) end
 
 ---@class bosl.cubetruss_foot.args
+---@field [1] any `size`
+---@field [2] any `w`
+---@field [3] any `strut`
+---@field [4] any `clipthick`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
 ---@field size? any The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
 ---@field w? any The number of cube segments to span between the clips.  Default: 1
 ---@field strut? any The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
@@ -3340,6 +3744,14 @@ function bosl.cubetruss_dist(cubes, gaps, size, strut) end
 function bosl.cubetruss_foot(size, w, strut, clipthick, anchor, spin, orient, fn) end
 
 ---@class bosl.cubetruss_joiner.args
+---@field [1] any `size`
+---@field [2] any `w`
+---@field [3] any `strut`
+---@field [4] any `clipthick`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
 ---@field size? any The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
 ---@field w? any The number of cube segments to span between the clips.  Default: 1
 ---@field strut? any The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
@@ -3372,6 +3784,13 @@ function bosl.cubetruss_foot(size, w, strut, clipthick, anchor, spin, orient, fn
 function bosl.cubetruss_joiner(size, w, strut, clipthick, anchor, spin, orient, fn) end
 
 ---@class bosl.cubetruss_segment.args
+---@field [1] any `size`
+---@field [2] any `strut`
+---@field [3] any `bracing`
+---@field [4] any `anchor`
+---@field [5] any `spin`
+---@field [6] any `orient`
+---@field [7] any `fn`
 ---@field size? any The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
 ---@field strut? any The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
 ---@field bracing? any If true, adds internal cross-braces.  Default: `$cubetruss_bracing` (usually true)
@@ -3402,6 +3821,13 @@ function bosl.cubetruss_joiner(size, w, strut, clipthick, anchor, spin, orient, 
 function bosl.cubetruss_segment(size, strut, bracing, anchor, spin, orient, fn) end
 
 ---@class bosl.cubetruss_support.args
+---@field [1] any `size`
+---@field [2] any `strut`
+---@field [3] any `extents`
+---@field [4] any `anchor`
+---@field [5] any `spin`
+---@field [6] any `orient`
+---@field [7] any `fn`
 ---@field size? any The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
 ---@field strut? any The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
 ---@field extents? any If given as an integer, specifies the number of vertical segments for the support.  If given as a list of 3 integers, specifies the number of segments in the X, Y, and Z directions.  Default: 1.
@@ -3432,6 +3858,13 @@ function bosl.cubetruss_segment(size, strut, bracing, anchor, spin, orient, fn) 
 function bosl.cubetruss_support(size, strut, extents, anchor, spin, orient, fn) end
 
 ---@class bosl.cubetruss_uclip.args
+---@field [1] any `size`
+---@field [2] any `strut`
+---@field [3] any `clipthick`
+---@field [4] any `anchor`
+---@field [5] any `spin`
+---@field [6] any `orient`
+---@field [7] any `fn`
 ---@field size? any The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
 ---@field strut? any The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
 ---@field clipthick? any The thickness of the clips.  Default: `$cubetruss_clip_thickness` (usually 1.6)
@@ -3611,6 +4044,17 @@ function bosl.cumsum(v) end
 function bosl.cyl(args) end
 
 ---@class bosl.cylinder.args
+---@field [1] any `h`
+---@field [2] any `r1`
+---@field [3] any `r2`
+---@field [4] any `center`
+---@field [5] any `r`
+---@field [6] any `d`
+---@field [7] any `d1`
+---@field [8] any `d2`
+---@field [9] any `anchor`
+---@field [10] any `spin`
+---@field [11] any `orient`
 ---@field h? any The height of the cylinder.
 ---@field r1? any The bottom radius of the cylinder.  (Before orientation.)
 ---@field r2? any The top radius of the cylinder.  (Before orientation.)
@@ -3656,6 +4100,25 @@ function bosl.cyl(args) end
 function bosl.cylinder(h, r1, r2, center, r, d, d1, d2, anchor, spin, orient) end
 
 ---@class bosl.cylindrical_heightfield.args
+---@field [1] any `data`
+---@field [2] any `l`
+---@field [3] any `r`
+---@field [4] any `base`
+---@field [5] any `transpose`
+---@field [6] any `aspect`
+---@field [7] any `style`
+---@field [8] any `maxh`
+---@field [9] any `xrange`
+---@field [10] any `yrange`
+---@field [11] any `r1`
+---@field [12] any `r2`
+---@field [13] any `d`
+---@field [14] any `d1`
+---@field [15] any `d2`
+---@field [16] any `h`
+---@field [17] any `height`
+---@field [18] any `length`
+---@field [19] any `convexity`
 ---@field data? any This is either the 2D rectangular array of heights, or a function literal of signature `(x, y)`.
 ---@field l? any The length of the cylinder to wrap around.
 ---@field r? any The radius of the cylinder to wrap around.
@@ -3736,6 +4199,12 @@ function bosl.cylindrical_heightfield(data, l, r, base, transpose, aspect, style
 function bosl.cylindrical_to_xyz(r, theta, z) end
 
 ---@class bosl.dashed_stroke.args
+---@field [1] any `path`
+---@field [2] any `dashpat`
+---@field [3] any `closed`
+---@field [4] any `fit`
+---@field [5] any `mindash`
+---@field [6] any `width`
 ---@field path? any The path or region to subdivide into dashes.
 ---@field dashpat? any A list of alternating dash lengths and space lengths for the dash pattern.  This will be scaled by the width of the line.
 ---@field closed? any If true, treat path as a closed polygon.  Default: false
@@ -3771,6 +4240,9 @@ function bosl.cylindrical_to_xyz(r, theta, z) end
 function bosl.dashed_stroke(path, dashpat, closed, fit, mindash, width) end
 
 ---@class bosl.debug_bezier.args
+---@field [1] any `bezpath`
+---@field [2] any `width`
+---@field [3] any `N`
 ---@field bezpath? any 
 ---@field width? any 
 ---@field N? any The degree of the bezier curves.  Cubic beziers have N=3.  Default: 3
@@ -3798,6 +4270,14 @@ function bosl.dashed_stroke(path, dashpat, closed, fit, mindash, width) end
 function bosl.debug_bezier(bezpath, width, N) end
 
 ---@class bosl.debug_bezier_patches.args
+---@field [1] any `patches`
+---@field [2] any `size`
+---@field [3] any `splinesteps`
+---@field [4] any `showcps`
+---@field [5] any `showdots`
+---@field [6] any `showpatch`
+---@field [7] any `convexity`
+---@field [8] any `style`
 ---@field patches? any A list of rectangular bezier patches.
 ---@field size? any Size to show control points and lines.  Default: 1% of the maximum side length of a box bounding the patch.
 ---@field splinesteps? any Number of segments to divide each bezier curve into. Default: 16
@@ -3830,6 +4310,18 @@ function bosl.debug_bezier(bezpath, width, N) end
 function bosl.debug_bezier_patches(patches, size, splinesteps, showcps, showdots, showpatch, convexity, style) end
 
 ---@class bosl.debug_nurbs.args
+---@field [1] any `control`
+---@field [2] any `degree`
+---@field [3] any `splinesteps`
+---@field [4] any `width`
+---@field [5] any `size`
+---@field [6] any `mult`
+---@field [7] any `weights`
+---@field [8] any `type`
+---@field [9] any `knots`
+---@field [10] any `show_weights`
+---@field [11] any `show_knots`
+---@field [12] any `show_index`
 ---@field control? any control points for NURBS
 ---@field degree? any degree of NURBS
 ---@field splinesteps? any number of segments between each pair of knots.  Default: 16
@@ -3871,6 +4363,12 @@ function bosl.debug_bezier_patches(patches, size, splinesteps, showcps, showdots
 function bosl.debug_nurbs(control, degree, splinesteps, width, size, mult, weights, type, knots, show_weights, show_knots, show_index) end
 
 ---@class bosl.debug_polygon.args
+---@field [1] any `points`
+---@field [2] any `paths`
+---@field [3] any `vertices`
+---@field [4] any `edges`
+---@field [5] any `convexity`
+---@field [6] any `size`
 ---@field points? any The array of 2D polygon vertices.
 ---@field paths? any The path connections between the vertices.
 ---@field vertices? any if true display vertex labels and start/end markers.  Default: true
@@ -3901,6 +4399,11 @@ function bosl.debug_nurbs(control, degree, splinesteps, width, size, mult, weigh
 function bosl.debug_polygon(points, paths, vertices, edges, convexity, size) end
 
 ---@class bosl.debug_region.args
+---@field [1] any `region`
+---@field [2] any `vertices`
+---@field [3] any `edges`
+---@field [4] any `convexity`
+---@field [5] any `size`
 ---@field region? any region to display
 ---@field vertices? any if true display vertex labels and start/end markers.  Default: true
 ---@field edges? any if true display edge labels.  Default: true
@@ -3931,6 +4434,10 @@ function bosl.debug_polygon(points, paths, vertices, edges, convexity, size) end
 function bosl.debug_region(region, vertices, edges, convexity, size) end
 
 ---@class bosl.debug_vnf.args
+---@field [1] any `vnf`
+---@field [2] any `faces`
+---@field [3] any `vertices`
+---@field [4] any `size`
 ---@field vnf? any VNF to display
 ---@field faces? any if true display face numbers.  Default: true
 ---@field vertices? any if true display vertex numbers.  Default: true
@@ -3964,6 +4471,8 @@ function bosl.debug_region(region, vertices, edges, convexity, size) end
 function bosl.debug_vnf(vnf, faces, vertices, size) end
 
 ---@class bosl.default_tag.args
+---@field [1] any `tag`
+---@field [2] any `do_tag`
 ---@field tag? any tag string, which must not contain any spaces.
 ---@field do_tag? any if false do not set the tag.
 
@@ -4082,6 +4591,10 @@ function bosl.deriv2(data, h, closed) end
 function bosl.deriv3(data, h, closed) end
 
 ---@class bosl.desc_dist.args
+---@field [1] any `desc1`
+---@field [2] any `anchor1`
+---@field [3] any `desc2`
+---@field [4] any `anchor2`
 ---@field desc1? any 
 ---@field anchor1? any 
 ---@field desc2? any 
@@ -4096,6 +4609,8 @@ function bosl.deriv3(data, h, closed) end
 function bosl.desc_dist(desc1, anchor1, desc2, anchor2) end
 
 ---@class bosl.desc_point.args
+---@field [1] any `desc`
+---@field [2] any `anchor`
 ---@field desc? any 
 ---@field anchor? any 
 
@@ -4199,6 +4714,9 @@ function bosl.diagonal_matrix(diag, offdiag) end
 function bosl.diametral_pitch(circ_pitch, mod, diam_pitch) end
 
 ---@class bosl.diff.args
+---@field [1] any `shapes`
+---@field [2] any `remove`
+---@field [3] any `keep`
 ---@field shapes? any 
 ---@field remove? any String containing space delimited set of tag names of children to difference away.  Default: `"remove"`
 ---@field keep? any String containing space delimited set of tag names of children to keep; that is, to union into the model after differencing is completed.  Default: `"keep"`
@@ -4264,6 +4782,11 @@ function bosl.diff(shapes, remove, keep) end
 function bosl.difference(...) end
 
 ---@class bosl.distribute.args
+---@field [1] any `spacing`
+---@field [2] any `sizes`
+---@field [3] any `dir`
+---@field [4] any `l`
+---@field [5] any `p`
 ---@field spacing? any Spacing to add between each child. (Default: 10.0)
 ---@field sizes? any Array containing how much space each child will need.
 ---@field dir? any Vector direction to distribute copies along.  Default: RIGHT
@@ -4294,6 +4817,18 @@ function bosl.difference(...) end
 function bosl.distribute(spacing, sizes, dir, l, p) end
 
 ---@class bosl.dovetail.args
+---@field [1] any `h`
+---@field [2] any `w`
+---@field [3] any `width`
+---@field [4] any `height`
+---@field [5] any `thickness`
+---@field [6] any `angle`
+---@field [7] any `slide`
+---@field [8] any `r`
+---@field [9] any `anchor`
+---@field [10] any `spin`
+---@field [11] any `orient`
+---@field [12] any `fn`
 ---@field h? any Height of the dovetail (the amount it projects from its base)
 ---@field w? any Width (at the wider, top end) of the dovetail before tapering
 ---@field width? any Width (at the wider, top end) of the dovetail before tapering
@@ -4344,6 +4879,8 @@ function bosl.distribute(spacing, sizes, dir, l, p) end
 function bosl.dovetail(h, w, width, height, thickness, angle, slide, r, anchor, spin, orient, fn) end
 
 ---@class bosl.down.args
+---@field [1] any `z`
+---@field [2] any `p`
 ---@field z? any Scalar amount to move down.
 ---@field p? any Either a point, or a list of points to be translated when used as a function.
 
@@ -4368,6 +4905,7 @@ function bosl.dovetail(h, w, width, height, thickness, angle, slide, r, anchor, 
 function bosl.down(z, p) end
 
 ---@class bosl.echo_matrix.args
+---@field [1] any `A`
 ---@field A? any 
 
 ---Print a matrix neatly to the console.
@@ -4394,6 +4932,8 @@ function bosl.down(z, p) end
 function bosl.echo_matrix(A) end
 
 ---@class bosl.edge_mask.args
+---@field [1] any `edges`
+---@field [2] any `except`
 ---@field edges? any Edges to mask.  See [Specifying Edges](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-specifying-edges).  Default: All edges.
 ---@field except? any Edges to explicitly NOT mask.  See [Specifying Edges](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-specifying-edges).  Default: No edges.
 
@@ -4419,6 +4959,9 @@ function bosl.echo_matrix(A) end
 function bosl.edge_mask(edges, except) end
 
 ---@class bosl.edge_profile.args
+---@field [1] any `edges`
+---@field [2] any `except`
+---@field [3] any `excess`
 ---@field edges? any Edges to mask.  See [Specifying Edges](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-specifying-edges).  Default: All edges.
 ---@field except? any Edges to explicitly NOT mask.  See [Specifying Edges](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-specifying-edges).  Default: No edges.
 ---@field excess? any Excess length to extrude the profile to make edge masks.  Default: 0.01
@@ -4446,6 +4989,9 @@ function bosl.edge_mask(edges, except) end
 function bosl.edge_profile(edges, except, excess) end
 
 ---@class bosl.edge_profile_asym.args
+---@field [1] any `edges`
+---@field [2] any `except`
+---@field [3] any `excess`
 ---@field edges? any Edges to mask.  See [Specifying Edges](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-specifying-edges).  Default: All edges.
 ---@field except? any Edges to explicitly NOT mask.  See [Specifying Edges](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-specifying-edges).  Default: No edges.
 ---@field excess? any Excess length to extrude the profile to make edge masks.  Default: 0.01
@@ -4544,6 +5090,18 @@ function bosl.egg(args) end
 function bosl.ellipse(args) end
 
 ---@class bosl.enveloping_worm.args
+---@field [1] any `circ_pitch`
+---@field [2] any `pressure_angle`
+---@field [3] any `mod`
+---@field [4] any `diam_pitch`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
+---@field [9] any `mate_teeth`
+---@field [10] any `starts`
+---@field [11] any `d`
+---@field [12] any `left_handed`
 ---@field circ_pitch? any The circular pitch, the distance between teeth centers around the pitch circle.  Default: 5
 ---@field pressure_angle? any Controls how straight or bulged the tooth sides are. In degrees. Default: 20
 ---@field mod? any The module of the gear (pitch diameter / teeth)
@@ -4589,6 +5147,10 @@ function bosl.ellipse(args) end
 function bosl.enveloping_worm(circ_pitch, pressure_angle, mod, diam_pitch, anchor, spin, orient, fn, mate_teeth, starts, d, left_handed) end
 
 ---@class bosl.exclusive_or.args
+---@field [1] any `regions`
+---@field [2] any `b`
+---@field [3] any `c`
+---@field [4] any `eps`
 ---@field regions? any List of regions or polygons to exclusive_or
 ---@field b? any 
 ---@field c? any 
@@ -4638,6 +5200,8 @@ function bosl.exclusive_or(regions, b, c, eps) end
 function bosl.exponential_rands(n, lambda, seed) end
 
 ---@class bosl.expose_anchors.args
+---@field [1] any `p`
+---@field [2] any `opacity`
 ---@field p? any 
 ---@field opacity? any The opacity of the children.  0.0 is invisible, 1.0 is opaque.  Default: 0.2
 
@@ -4659,6 +5223,7 @@ function bosl.exponential_rands(n, lambda, seed) end
 function bosl.expose_anchors(p, opacity) end
 
 ---@class bosl.face_mask.args
+---@field [1] any `edges`
 ---@field edges? any Faces to mask.  See  [Specifying Faces](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-specifying-faces) for information on specifying faces.  Default: All faces
 
 ---Ataches a 3d mask shape to the given faces of the parent.
@@ -4682,6 +5247,7 @@ function bosl.expose_anchors(p, opacity) end
 function bosl.face_mask(edges) end
 
 ---@class bosl.face_profile.args
+---@field [1] any `excess`
 ---@field excess? any Excess length to extrude the profile to make edge masks.  Default: 0.01
 
 ---Extrudes a 2D edge profile into a mask for all edges and corners of the given faces on the parent.
@@ -4763,6 +5329,9 @@ function bosl.factorial(n, d) end
 function bosl.fillet(args) end
 
 ---@class bosl.fit_to_box.args
+---@field [1] any `pts`
+---@field [2] any `lo`
+---@field [3] any `hi`
 ---@field pts? any 
 ---@field lo? any 
 ---@field hi? any 
@@ -4789,6 +5358,65 @@ function bosl.fit_to_box(pts, lo, hi) end
 function bosl.flatten(l) end
 
 ---@class bosl.folding_hinge_mask.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -4965,6 +5593,7 @@ function bosl.force_path(path, name) end
 function bosl.force_region(path) end
 
 ---@class bosl.force_tag.args
+---@field [1] any `tag`
 ---@field tag? any tag string, which must not contain any spaces
 
 ---Assigns a tag to a non-attachable object.
@@ -5007,6 +5636,11 @@ function bosl.force_region(path) end
 function bosl.force_tag(tag) end
 
 ---@class bosl.frame_map.args
+---@field [1] any `x`
+---@field [2] any `y`
+---@field [3] any `z`
+---@field [4] any `p`
+---@field [5] any `reverse`
 ---@field x? any Destination 3D vector for x axis.
 ---@field y? any Destination 3D vector for y axis.
 ---@field z? any Destination 3D vector for z axis.
@@ -5047,6 +5681,8 @@ function bosl.force_tag(tag) end
 function bosl.frame_map(x, y, z, p, reverse) end
 
 ---@class bosl.frame_ref.args
+---@field [1] any `s`
+---@field [2] any `opacity`
 ---@field s? any Length of the arrows.
 ---@field opacity? any The opacity of the arrows.  0.0 is invisible, 1.0 is opaque.  Default: 1.0
 
@@ -5067,6 +5703,10 @@ function bosl.frame_map(x, y, z, p, reverse) end
 function bosl.frame_ref(s, opacity) end
 
 ---@class bosl.front_half.args
+---@field [1] any `s`
+---@field [2] any `y`
+---@field [3] any `planar`
+---@field [4] any `p`
 ---@field s? any Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
 ---@field y? any The Y coordinate of the cut-plane.  Default: 0
 ---@field planar? any If true, perform a 2D operation.  (Module version)  Default: false.
@@ -5126,6 +5766,8 @@ function bosl.full_flatten(l) end
 function bosl.furthest_point(pt, points) end
 
 ---@class bosl.fwd.args
+---@field [1] any `y`
+---@field [2] any `p`
 ---@field y? any Scalar amount to move forward.
 ---@field p? any Either a point, or a list of points to be translated when used as a function.
 
@@ -5305,6 +5947,10 @@ function bosl.gear_shorten_skew(teeth1, teeth2, profile_shift1, profile_shift2, 
 function bosl.gear_skew_angle(teeth1, teeth2, profile_shift1, profile_shift2, pressure_angle, helical1) end
 
 ---@class bosl.generic_airplane.args
+---@field [1] any `s`
+---@field [2] any `anchor`
+---@field [3] any `spin`
+---@field [4] any `orient`
 ---@field s? any Length of the airplane.  Default: 5
 ---@field anchor? any 
 ---@field spin? any 
@@ -5329,6 +5975,17 @@ function bosl.gear_skew_angle(teeth1, teeth2, profile_shift1, profile_shift2, pr
 function bosl.generic_airplane(s, anchor, spin, orient) end
 
 ---@class bosl.generic_bottle_cap.args
+---@field [1] any `height`
+---@field [2] any `wall`
+---@field [3] any `thread_od`
+---@field [4] any `pitch`
+---@field [5] any `tolerance`
+---@field [6] any `neck_od`
+---@field [7] any `texture`
+---@field [8] any `anchor`
+---@field [9] any `spin`
+---@field [10] any `orient`
+---@field [11] any `fn`
 ---@field height? any Interior height of the cap
 ---@field wall? any Wall thickness.  Default: 2
 ---@field thread_od? any Outer diameter of the threads
@@ -5368,6 +6025,17 @@ function bosl.generic_airplane(s, anchor, spin, orient) end
 function bosl.generic_bottle_cap(height, wall, thread_od, pitch, tolerance, neck_od, texture, anchor, spin, orient, fn) end
 
 ---@class bosl.generic_bottle_neck.args
+---@field [1] any `id`
+---@field [2] any `height`
+---@field [3] any `wall`
+---@field [4] any `neck_d`
+---@field [5] any `thread_od`
+---@field [6] any `support_d`
+---@field [7] any `pitch`
+---@field [8] any `anchor`
+---@field [9] any `spin`
+---@field [10] any `orient`
+---@field [11] any `fn`
 ---@field id? any Inner diameter of neck
 ---@field height? any Height of neck above support
 ---@field wall? any distance between ID and any wall that may be below the support
@@ -5406,6 +6074,16 @@ function bosl.generic_bottle_cap(height, wall, thread_od, pitch, tolerance, neck
 function bosl.generic_bottle_neck(id, height, wall, neck_d, thread_od, support_d, pitch, anchor, spin, orient, fn) end
 
 ---@class bosl.generic_screw.args
+---@field [1] any `screwsize`
+---@field [2] any `screwlen`
+---@field [3] any `headsize`
+---@field [4] any `headlen`
+---@field [5] any `pitch`
+---@field [6] any `countersunk`
+---@field [7] any `details`
+---@field [8] any `anchor`
+---@field [9] any `spin`
+---@field [10] any `orient`
 ---@field screwsize? any diameter of threaded part of screw.
 ---@field screwlen? any length of threaded part of screw.
 ---@field headsize? any diameter of the screw head.
@@ -5440,6 +6118,22 @@ function bosl.generic_bottle_neck(id, height, wall, neck_d, thread_od, support_d
 function bosl.generic_screw(screwsize, screwlen, headsize, headlen, pitch, countersunk, details, anchor, spin, orient) end
 
 ---@class bosl.generic_threaded_nut.args
+---@field [1] any `nutwidth`
+---@field [2] any `id`
+---@field [3] any `h`
+---@field [4] any `pitch`
+---@field [5] any `left_handed`
+---@field [6] any `starts`
+---@field [7] any `bevel`
+---@field [8] any `bevang`
+---@field [9] any `ibevel`
+---@field [10] any `thickness`
+---@field [11] any `height`
+---@field [12] any `shape`
+---@field [13] any `profile`
+---@field [14] any `anchor`
+---@field [15] any `spin`
+---@field [16] any `orient`
 ---@field nutwidth? any outer dimension of nut from flat to flat.
 ---@field id? any inner diameter of threaded hole, measured from bottom of threads
 ---@field h? any height/thickness of nut.
@@ -5489,6 +6183,31 @@ function bosl.generic_screw(screwsize, screwlen, headsize, headlen, pitch, count
 function bosl.generic_threaded_nut(nutwidth, id, h, pitch, left_handed, starts, bevel, bevang, ibevel, thickness, height, shape, profile, anchor, spin, orient) end
 
 ---@class bosl.generic_threaded_rod.args
+---@field [1] any `d`
+---@field [2] any `l`
+---@field [3] any `pitch`
+---@field [4] any `left_handed`
+---@field [5] any `bevel`
+---@field [6] any `bevel1`
+---@field [7] any `bevel2`
+---@field [8] any `blunt_start`
+---@field [9] any `blunt_start1`
+---@field [10] any `blunt_start2`
+---@field [11] any `lead_in`
+---@field [12] any `lead_in1`
+---@field [13] any `lead_in2`
+---@field [14] any `lead_in_shape`
+---@field [15] any `starts`
+---@field [16] any `internal`
+---@field [17] any `d1`
+---@field [18] any `d2`
+---@field [19] any `length`
+---@field [20] any `h`
+---@field [21] any `height`
+---@field [22] any `profile`
+---@field [23] any `anchor`
+---@field [24] any `spin`
+---@field [25] any `orient`
 ---@field d? any Outer diameter of threaded rod.
 ---@field l? any Length of threaded rod.
 ---@field pitch? any Thread spacing.
@@ -5705,6 +6424,13 @@ function bosl.get_slop(...) end
 function bosl.glued_circles(args) end
 
 ---@class bosl.grid2d.args
+---@field [1] any `spacing`
+---@field [2] any `n`
+---@field [3] any `size`
+---@field [4] any `stagger`
+---@field [5] any `inside`
+---@field [6] any `nonzero`
+---@field [7] any `p`
 ---@field spacing? any 
 ---@field n? any 
 ---@field size? any 
@@ -5725,6 +6451,13 @@ function bosl.glued_circles(args) end
 function bosl.grid2d(spacing, n, size, stagger, inside, nonzero, p) end
 
 ---@class bosl.grid_copies.args
+---@field [1] any `spacing`
+---@field [2] any `n`
+---@field [3] any `size`
+---@field [4] any `stagger`
+---@field [5] any `inside`
+---@field [6] any `nonzero`
+---@field [7] any `p`
 ---@field spacing? any Distance between copies in [X,Y] or scalar distance.
 ---@field n? any How many columns and rows of copies to make.  Can be given as `[COLS,ROWS]`, or just as a scalar that specifies both.  If staggered, count both staggered and unstaggered columns and rows.  Default: 2 (3 if staggered)
 ---@field size? any The [X,Y] size to spread the copies over.
@@ -5768,6 +6501,14 @@ function bosl.grid2d(spacing, n, size, stagger, inside, nonzero, p) end
 function bosl.grid_copies(spacing, n, size, stagger, inside, nonzero, p) end
 
 ---@class bosl.half_joiner.args
+---@field [1] any `l`
+---@field [2] any `w`
+---@field [3] any `base`
+---@field [4] any `ang`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
 ---@field l? any Length of the half_joiner.
 ---@field w? any Width of the half_joiner.
 ---@field base? any Length of the backing to the half_joiner.
@@ -5801,6 +6542,14 @@ function bosl.grid_copies(spacing, n, size, stagger, inside, nonzero, p) end
 function bosl.half_joiner(l, w, base, ang, anchor, spin, orient, fn) end
 
 ---@class bosl.half_joiner2.args
+---@field [1] any `l`
+---@field [2] any `w`
+---@field [3] any `base`
+---@field [4] any `ang`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
 ---@field l? any Length of the half_joiner.
 ---@field w? any Width of the half_joiner.
 ---@field base? any Length of the backing to the half_joiner.
@@ -5834,6 +6583,13 @@ function bosl.half_joiner(l, w, base, ang, anchor, spin, orient, fn) end
 function bosl.half_joiner2(l, w, base, ang, anchor, spin, orient, fn) end
 
 ---@class bosl.half_joiner_clear.args
+---@field [1] any `l`
+---@field [2] any `w`
+---@field [3] any `ang`
+---@field [4] any `anchor`
+---@field [5] any `spin`
+---@field [6] any `orient`
+---@field [7] any `fn`
 ---@field l? any Length of the joiner to clear space for.
 ---@field w? any Width of the joiner to clear space for.
 ---@field ang? any Overhang angle of the joiner.
@@ -5865,6 +6621,11 @@ function bosl.half_joiner2(l, w, base, ang, anchor, spin, orient, fn) end
 function bosl.half_joiner_clear(l, w, ang, anchor, spin, orient, fn) end
 
 ---@class bosl.half_of.args
+---@field [1] any `v`
+---@field [2] any `cp`
+---@field [3] any `s`
+---@field [4] any `planar`
+---@field [5] any `p`
 ---@field v? any Normal of plane to slice at.  Keeps everything on the side the normal points to.  Default: [0,0,1] (UP)
 ---@field cp? any If given as a scalar, moves the cut plane along the normal by the given amount.  If given as a point, specifies a point on the cut plane.  Default: [0,0,0]
 ---@field s? any Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
@@ -5898,6 +6659,14 @@ function bosl.half_joiner_clear(l, w, ang, anchor, spin, orient, fn) end
 function bosl.half_of(v, cp, s, planar, p) end
 
 ---@class bosl.heightfield.args
+---@field [1] any `data`
+---@field [2] any `size`
+---@field [3] any `bottom`
+---@field [4] any `maxz`
+---@field [5] any `xrange`
+---@field [6] any `yrange`
+---@field [7] any `style`
+---@field [8] any `convexity`
 ---@field data? any This is either the 2D rectangular array of heights, or a function literal that takes X and Y arguments.
 ---@field size? any The [X,Y] size of the surface to create.  If given as a scalar, use it for both X and Y sizes. Default: `[100,100]`
 ---@field bottom? any The Z coordinate for the bottom of the heightfield object to create.  Any heights lower than this will be truncated to very slightly (0.1) above this height.  Default: -20
@@ -5963,6 +6732,12 @@ function bosl.heightfield(data, size, bottom, maxz, xrange, yrange, style, conve
 function bosl.helix(l, h, turns, angle, r, r1, r2, d, d1, d2) end
 
 ---@class bosl.hex_drive_mask.args
+---@field [1] any `size`
+---@field [2] any `l`
+---@field [3] any `length`
+---@field [4] any `anchor`
+---@field [5] any `spin`
+---@field [6] any `orient`
 ---@field size? any 
 ---@field l? any 
 ---@field length? any 
@@ -5993,6 +6768,8 @@ function bosl.helix(l, h, turns, angle, r, r1, r2, d, d1, d2) end
 function bosl.hex_drive_mask(size, l, length, anchor, spin, orient) end
 
 ---@class bosl.hex_offset_ring.args
+---@field [1] any `d`
+---@field [2] any `lev`
 ---@field d? any 
 ---@field lev? any 
 
@@ -6003,6 +6780,9 @@ function bosl.hex_drive_mask(size, l, length, anchor, spin, orient) end
 function bosl.hex_offset_ring(d, lev) end
 
 ---@class bosl.hex_offsets.args
+---@field [1] any `n`
+---@field [2] any `d`
+---@field [3] any `lev`
 ---@field n? any 
 ---@field d? any 
 ---@field lev? any 
@@ -6015,6 +6795,18 @@ function bosl.hex_offset_ring(d, lev) end
 function bosl.hex_offsets(n, d, lev) end
 
 ---@class bosl.hex_panel.args
+---@field [1] any `shape`
+---@field [2] any `strut`
+---@field [3] any `spacing`
+---@field [4] any `frame`
+---@field [5] any `bevel_frame`
+---@field [6] any `h`
+---@field [7] any `height`
+---@field [8] any `l`
+---@field [9] any `length`
+---@field [10] any `anchor`
+---@field [11] any `spin`
+---@field [12] any `orient`
 ---@field shape? any 3D size vector or a 2D path
 ---@field strut? any thickness of hexagonal bracing
 ---@field spacing? any center-to-center spacing of hex cells in the honeycomb.
@@ -6107,6 +6899,8 @@ function bosl.hex_panel(shape, strut, spacing, frame, bevel_frame, h, height, l,
 function bosl.hexagon(args) end
 
 ---@class bosl.hide.args
+---@field [1] any `shapes`
+---@field [2] any `tags`
 ---@field shapes? any 
 ---@field tags? any 
 
@@ -6128,6 +6922,7 @@ function bosl.hexagon(args) end
 function bosl.hide(shapes, tags) end
 
 ---@class bosl.hide_this.args
+---@field [1] any `shapes`
 ---@field shapes? any 
 
 ---Hides attachable children at the current level
@@ -6147,6 +6942,14 @@ function bosl.hide(shapes, tags) end
 function bosl.hide_this(shapes) end
 
 ---@class bosl.hirth.args
+---@field [1] any `od`
+---@field [2] any `id`
+---@field [3] any `base`
+---@field [4] any `n`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
 ---@field od? any outer radius or diameter
 ---@field id? any inner radius or diameter
 ---@field base? any add base of this height to the bottom.  Default: 1
@@ -6297,6 +7100,8 @@ function bosl.hull2d_path(points, all) end
 function bosl.hull3d_faces(points) end
 
 ---@class bosl.hull_points.args
+---@field [1] any `points`
+---@field [2] any `fast`
 ---@field points? any The list of points to form a hull around.
 ---@field fast? any If true for 3d case, uses a faster cheat that may handle more points, but also may emit warnings that can stop your script if you have "Halt on first warning" enabled.  Ignored for the 2d case.  Default: false
 
@@ -6320,6 +7125,7 @@ function bosl.hull3d_faces(points) end
 function bosl.hull_points(points, fast) end
 
 ---@class bosl.hull_region.args
+---@field [1] any `region`
 ---@field region? any region or path listing points to compute the hull from.
 
 ---Compute convex hull of region or 2d path
@@ -6451,6 +7257,9 @@ function bosl.in_list(val, list) end
 function bosl.interior_fillet(args) end
 
 ---@class bosl.intersect.args
+---@field [1] any `shapes`
+---@field [2] any `intersect`
+---@field [3] any `keep`
 ---@field shapes? any 
 ---@field intersect? any String containing space delimited set of tag names of children to intersect.  Default: "intersect"
 ---@field keep? any String containing space delimited set of tag names of children to keep whole.  Default: "keep"
@@ -6524,6 +7333,7 @@ function bosl.intersection(...) end
 function bosl.is_1region(path, name) end
 
 ---@class bosl.is_2d_transform.args
+---@field [1] any `t`
 ---@field t? any 
 
 ---@param t? any 
@@ -6859,6 +7669,13 @@ function bosl.is_vnf(x) end
 function bosl.is_vnf_list(x) end
 
 ---@class bosl.isosurface.args
+---@field [1] any `f`
+---@field [2] any `isovalue`
+---@field [3] any `voxel_size`
+---@field [4] any `bounding_box`
+---@field [5] any `reverse`
+---@field [6] any `closed`
+---@field [7] any `show_stats`
 ---@field f? any The isosurface function or array.
 ---@field isovalue? any a scalar giving the isovalue parameter or a 2-vector giving an isovalue range.
 ---@field voxel_size? any scalar size of the voxel cube that is used to sample the surface.
@@ -6958,6 +7775,43 @@ function bosl.isosurface(f, isovalue, voxel_size, bounding_box, reverse, closed,
 function bosl.jittered_poly(args) end
 
 ---@class bosl.join_prism.args
+---@field [1] any `polygon`
+---@field [2] any `base`
+---@field [3] any `base_r`
+---@field [4] any `base_d`
+---@field [5] any `base_T`
+---@field [6] any `scale`
+---@field [7] any `prism_end_T`
+---@field [8] any `short`
+---@field [9] any `length`
+---@field [10] any `l`
+---@field [11] any `height`
+---@field [12] any `h`
+---@field [13] any `aux`
+---@field [14] any `aux_T`
+---@field [15] any `aux_r`
+---@field [16] any `aux_d`
+---@field [17] any `overlap`
+---@field [18] any `base_overlap`
+---@field [19] any `aux_overlap`
+---@field [20] any `n`
+---@field [21] any `base_n`
+---@field [22] any `end_n`
+---@field [23] any `aux_n`
+---@field [24] any `fillet`
+---@field [25] any `base_fillet`
+---@field [26] any `aux_fillet`
+---@field [27] any `end_round`
+---@field [28] any `k`
+---@field [29] any `base_k`
+---@field [30] any `aux_k`
+---@field [31] any `end_k`
+---@field [32] any `start`
+---@field [33] any `end`
+---@field [34] any `uniform`
+---@field [35] any `base_uniform`
+---@field [36] any `aux_uniform`
+---@field [37] any `debug`
 ---@field polygon? any polygon giving prism cross section
 ---@field base? any string specifying base object to join to ("plane","cyl","cylinder", "sphere") or a point list to use an arbitrary prism as the base.
 ---@field base_r? any base radius or diameter if you picked sphere or cylinder
@@ -7063,6 +7917,14 @@ function bosl.jittered_poly(args) end
 function bosl.join_prism(polygon, base, base_r, base_d, base_T, scale, prism_end_T, short, length, l, height, h, aux, aux_T, aux_r, aux_d, overlap, base_overlap, aux_overlap, n, base_n, end_n, aux_n, fillet, base_fillet, aux_fillet, end_round, k, base_k, aux_k, end_k, start, end_, uniform, base_uniform, aux_uniform, debug) end
 
 ---@class bosl.joiner.args
+---@field [1] any `l`
+---@field [2] any `w`
+---@field [3] any `base`
+---@field [4] any `ang`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
 ---@field l? any Length of the joiner.
 ---@field w? any Width of the joiner.
 ---@field base? any Length of the backing to the joiner.
@@ -7095,6 +7957,13 @@ function bosl.join_prism(polygon, base, base_r, base_d, base_T, scale, prism_end
 function bosl.joiner(l, w, base, ang, anchor, spin, orient, fn) end
 
 ---@class bosl.joiner_clear.args
+---@field [1] any `l`
+---@field [2] any `w`
+---@field [3] any `ang`
+---@field [4] any `anchor`
+---@field [5] any `spin`
+---@field [6] any `orient`
+---@field [7] any `fn`
 ---@field l? any Length of the joiner to clear space for.
 ---@field w? any Width of the joiner to clear space for.
 ---@field ang? any Overhang angle of the joiner.
@@ -7151,6 +8020,15 @@ function bosl.joiner_clear(l, w, ang, anchor, spin, orient, fn) end
 function bosl.keyhole(args) end
 
 ---@class bosl.knuckle_hinge.args
+---@field [1] any `length`
+---@field [2] any `segs`
+---@field [3] any `offset`
+---@field [4] any `inner`
+---@field [5] any `arm_height`
+---@field [6] any `anchor`
+---@field [7] any `spin`
+---@field [8] any `orient`
+---@field [9] any `fn`
 ---@field length? any total length of the entire hinge
 ---@field segs? any number of hinge segments
 ---@field offset? any horizontal offset of the hinge pin center from the mount point
@@ -7236,6 +8114,8 @@ function bosl.last(list) end
 function bosl.lcm(a, b) end
 
 ---@class bosl.left.args
+---@field [1] any `x`
+---@field [2] any `p`
 ---@field x? any Scalar amount to move left.
 ---@field p? any Either a point, or a list of points to be translated when used as a function.
 
@@ -7260,6 +8140,10 @@ function bosl.lcm(a, b) end
 function bosl.left(x, p) end
 
 ---@class bosl.left_half.args
+---@field [1] any `s`
+---@field [2] any `x`
+---@field [3] any `planar`
+---@field [4] any `p`
 ---@field s? any Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
 ---@field x? any The X coordinate of the cut-plane.  Default: 0
 ---@field planar? any If true, perform a 2D operation.  (Module version)  Default: false.
@@ -7374,6 +8258,12 @@ function bosl.lift_plane(plane, p) end
 function bosl.line_closest_point(line, pt, bounded) end
 
 ---@class bosl.line_copies.args
+---@field [1] any `spacing`
+---@field [2] any `n`
+---@field [3] any `l`
+---@field [4] any `p1`
+---@field [5] any `p2`
+---@field [6] any `p`
 ---@field spacing? any Either the scalar spacing distance along the X+ direction, or the vector giving both the direction and spacing distance between each set of copies.
 ---@field n? any Number of copies to distribute along the line. (Default: 2)
 ---@field l? any Either the scalar length of the line, or a vector giving both the direction and length of the line.
@@ -7493,6 +8383,12 @@ function bosl.line_intersection(line1, line2, bounded1, bounded2, bounded, eps) 
 function bosl.line_normal(p1, p2) end
 
 ---@class bosl.line_of.args
+---@field [1] any `spacing`
+---@field [2] any `n`
+---@field [3] any `l`
+---@field [4] any `p1`
+---@field [5] any `p2`
+---@field [6] any `p`
 ---@field spacing? any 
 ---@field n? any 
 ---@field l? any 
@@ -7511,6 +8407,14 @@ function bosl.line_normal(p1, p2) end
 function bosl.line_of(spacing, n, l, p1, p2, p) end
 
 ---@class bosl.linear_bearing.args
+---@field [1] any `l`
+---@field [2] any `od`
+---@field [3] any `id`
+---@field [4] any `length`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
 ---@field l? any The length of the linear bearing cartridge.
 ---@field od? any The outer diameter of the linear bearing cartridge.
 ---@field id? any The inner diameter of the linear bearing cartridge.
@@ -7543,6 +8447,15 @@ function bosl.line_of(spacing, n, l, p1, p2, p) end
 function bosl.linear_bearing(l, od, id, length, anchor, spin, orient, fn) end
 
 ---@class bosl.linear_bearing_housing.args
+---@field [1] any `l`
+---@field [2] any `d`
+---@field [3] any `wall`
+---@field [4] any `tab`
+---@field [5] any `tabwall`
+---@field [6] any `anchor`
+---@field [7] any `spin`
+---@field [8] any `orient`
+---@field [9] any `fn`
 ---@field l? any Length of linear bearing. (Default: 24)
 ---@field d? any Diameter of linear bearing. (Default: 15)
 ---@field wall? any Wall thickness of clamp housing. (Default: 3)
@@ -7617,6 +8530,20 @@ function bosl.linear_solve(A, b, pivot) end
 function bosl.linear_solve3(A, b) end
 
 ---@class bosl.linear_sweep.args
+---@field [1] any `region`
+---@field [2] any `height`
+---@field [3] any `center`
+---@field [4] any `twist`
+---@field [5] any `scale`
+---@field [6] any `shift`
+---@field [7] any `slices`
+---@field [8] any `maxseg`
+---@field [9] any `style`
+---@field [10] any `caps`
+---@field [11] any `cp`
+---@field [12] any `atype`
+---@field [13] any `h`
+---@field [14] any `l`
 ---@field region? any The 2D [Region](https://github.com/BelfrySCAD/BOSL2/wiki/regions.scad) or polygon that is to be extruded.
 ---@field height? any The height to extrude the region.  Default: 1
 ---@field center? any If true, the created polyhedron will be vertically centered.  If false, it will be extruded upwards from the XY plane.  Default: `false`
@@ -7897,6 +8824,15 @@ function bosl.list_tail(list, from) end
 function bosl.list_to_matrix(v, cnt, dflt) end
 
 ---@class bosl.living_hinge_mask.args
+---@field [1] any `l`
+---@field [2] any `thick`
+---@field [3] any `layerheight`
+---@field [4] any `foldangle`
+---@field [5] any `hingegap`
+---@field [6] any `anchor`
+---@field [7] any `spin`
+---@field [8] any `orient`
+---@field [9] any `fn`
 ---@field l? any Length of the hinge in mm.
 ---@field thick? any Thickness in mm of the material to make the hinge in.
 ---@field layerheight? any The expected printing layer height in mm.
@@ -7933,6 +8869,10 @@ function bosl.list_to_matrix(v, cnt, dflt) end
 function bosl.living_hinge_mask(l, thick, layerheight, foldangle, hingegap, anchor, spin, orient, fn) end
 
 ---@class bosl.lmXuu_bearing.args
+---@field [1] any `size`
+---@field [2] any `anchor`
+---@field [3] any `spin`
+---@field [4] any `orient`
 ---@field size? any Standard lmXuu inner size.
 ---@field anchor? any Translate so anchor point is at origin (0,0,0).  See [anchor](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-anchor).  Default: `CENTER`
 ---@field spin? any Rotate this many degrees around the Z axis after anchor.  See [spin](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-spin).  Default: `0`
@@ -7957,6 +8897,15 @@ function bosl.living_hinge_mask(l, thick, layerheight, foldangle, hingegap, anch
 function bosl.lmXuu_bearing(size, anchor, spin, orient) end
 
 ---@class bosl.lmXuu_housing.args
+---@field [1] any `size`
+---@field [2] any `tab`
+---@field [3] any `gap`
+---@field [4] any `wall`
+---@field [5] any `tabwall`
+---@field [6] any `screwsize`
+---@field [7] any `anchor`
+---@field [8] any `spin`
+---@field [9] any `orient`
 ---@field size? any Standard lmXuu inner size.
 ---@field tab? any Clamp tab height.  Default: 7
 ---@field gap? any Gap in clamp.  Default: 5
@@ -8037,6 +8986,10 @@ function bosl.log2(x) end
 function bosl.make_region(polys, nonzero, eps) end
 
 ---@class bosl.manfrotto_rc2_plate.args
+---@field [1] any `anchor`
+---@field [2] any `spin`
+---@field [3] any `orient`
+---@field [4] any `fn`
 ---@field anchor? any 
 ---@field spin? any 
 ---@field orient? any 
@@ -8064,6 +9017,18 @@ function bosl.make_region(polys, nonzero, eps) end
 function bosl.manfrotto_rc2_plate(anchor, spin, orient, fn) end
 
 ---@class bosl.mask2d_chamfer.args
+---@field [1] any `edge`
+---@field [2] any `angle`
+---@field [3] any `inset`
+---@field [4] any `excess`
+---@field [5] any `mask_angle`
+---@field [6] any `flat_top`
+---@field [7] any `x`
+---@field [8] any `y`
+---@field [9] any `h`
+---@field [10] any `w`
+---@field [11] any `height`
+---@field [12] any `width`
 ---@field edge? any The length of the edge of the chamfer.
 ---@field angle? any The angle of the chamfer edge, away from vertical.  Default: mask_angle/2.
 ---@field inset? any Optional amount to inset perpendicular to each edge.  Scalar or 2-vector.  Default: 0
@@ -8115,6 +9080,16 @@ function bosl.manfrotto_rc2_plate(anchor, spin, orient, fn) end
 function bosl.mask2d_chamfer(edge, angle, inset, excess, mask_angle, flat_top, x, y, h, w, height, width) end
 
 ---@class bosl.mask2d_cove.args
+---@field [1] any `r`
+---@field [2] any `inset`
+---@field [3] any `mask_angle`
+---@field [4] any `excess`
+---@field [5] any `flat_top`
+---@field [6] any `bulge`
+---@field [7] any `d`
+---@field [8] any `h`
+---@field [9] any `height`
+---@field [10] any `quarter_round`
 ---@field r? any Radius of the cove.
 ---@field inset? any Optional amount to inset in the perpendicular direction from the edges.  Scalar or 2-vector.  Default: 0
 ---@field mask_angle? any Number of degrees in the corner angle to mask.  Default: 90
@@ -8162,6 +9137,20 @@ function bosl.mask2d_chamfer(edge, angle, inset, excess, mask_angle, flat_top, x
 function bosl.mask2d_cove(r, inset, mask_angle, excess, flat_top, bulge, d, h, height, quarter_round) end
 
 ---@class bosl.mask2d_dovetail.args
+---@field [1] any `edge`
+---@field [2] any `angle`
+---@field [3] any `shelf`
+---@field [4] any `inset`
+---@field [5] any `mask_angle`
+---@field [6] any `excess`
+---@field [7] any `flat_top`
+---@field [8] any `w`
+---@field [9] any `h`
+---@field [10] any `width`
+---@field [11] any `height`
+---@field [12] any `slope`
+---@field [13] any `x`
+---@field [14] any `y`
 ---@field edge? any The length of the edge of the dovetail.
 ---@field angle? any The angle of the chamfer edge, away from vertical.
 ---@field shelf? any The extra height to add to the inside corner of the dovetail.  Default: 0
@@ -8213,6 +9202,8 @@ function bosl.mask2d_cove(r, inset, mask_angle, excess, flat_top, bulge, d, h, h
 function bosl.mask2d_dovetail(edge, angle, shelf, inset, mask_angle, excess, flat_top, w, h, width, height, slope, x, y) end
 
 ---@class bosl.mask2d_ogee.args
+---@field [1] any `pattern`
+---@field [2] any `excess`
 ---@field pattern? any A list of pattern pieces to describe the Ogee.
 ---@field excess? any Extra amount of mask shape to creates on the X- and Y- sides of the shape. Default: 0.01
 
@@ -8249,6 +9240,9 @@ function bosl.mask2d_dovetail(edge, angle, shelf, inset, mask_angle, excess, fla
 function bosl.mask2d_ogee(pattern, excess) end
 
 ---@class bosl.mask2d_rabbet.args
+---@field [1] any `size`
+---@field [2] any `mask_angle`
+---@field [3] any `excess`
 ---@field size? any The size of the rabbet, either as a scalar or an [X,Y] list.
 ---@field mask_angle? any Number of degrees in the corner angle to mask.  Default: 90
 ---@field excess? any Extra amount of mask shape to creates on the X and quasi-Y sides of the shape. Default: 0.01
@@ -8277,6 +9271,17 @@ function bosl.mask2d_ogee(pattern, excess) end
 function bosl.mask2d_rabbet(size, mask_angle, excess) end
 
 ---@class bosl.mask2d_roundover.args
+---@field [1] any `r`
+---@field [2] any `inset`
+---@field [3] any `mask_angle`
+---@field [4] any `excess`
+---@field [5] any `flat_top`
+---@field [6] any `d`
+---@field [7] any `h`
+---@field [8] any `height`
+---@field [9] any `cut`
+---@field [10] any `quarter_round`
+---@field [11] any `joint`
 ---@field r? any Radius of the roundover.
 ---@field inset? any Optional bead inset size, perpendicular to the two edges.  Scalar or 2-vector.  Default: 0
 ---@field mask_angle? any Number of degrees in the corner angle to mask.  Default: 90
@@ -8329,6 +9334,13 @@ function bosl.mask2d_rabbet(size, mask_angle, excess) end
 function bosl.mask2d_roundover(r, inset, mask_angle, excess, flat_top, d, h, height, cut, quarter_round, joint) end
 
 ---@class bosl.mask2d_smooth.args
+---@field [1] any `r`
+---@field [2] any `inset`
+---@field [3] any `mask_angle`
+---@field [4] any `excess`
+---@field [5] any `d`
+---@field [6] any `cut`
+---@field [7] any `joint`
 ---@field r? any 
 ---@field inset? any 
 ---@field mask_angle? any 
@@ -8349,6 +9361,17 @@ function bosl.mask2d_roundover(r, inset, mask_angle, excess, flat_top, d, h, hei
 function bosl.mask2d_smooth(r, inset, mask_angle, excess, d, cut, joint) end
 
 ---@class bosl.mask2d_teardrop.args
+---@field [1] any `r`
+---@field [2] any `angle`
+---@field [3] any `inset`
+---@field [4] any `mask_angle`
+---@field [5] any `excess`
+---@field [6] any `flat_top`
+---@field [7] any `d`
+---@field [8] any `h`
+---@field [9] any `height`
+---@field [10] any `cut`
+---@field [11] any `joint`
 ---@field r? any Radius of the rounding.
 ---@field angle? any The angle from vertical of the flat section.  Must be between mask_angle-90 and 90 degrees.  Default: 45.
 ---@field inset? any Optional bead inset size perpendicular to edges.  Default: 0
@@ -8439,6 +9462,15 @@ function bosl.matrix_trace(M) end
 function bosl.max_length(list) end
 
 ---@class bosl.mb_capsule.args
+---@field [1] any `h`
+---@field [2] any `r`
+---@field [3] any `cutoff`
+---@field [4] any `influence`
+---@field [5] any `negative`
+---@field [6] any `d`
+---@field [7] any `l`
+---@field [8] any `height`
+---@field [9] any `length`
 ---@field h? any 
 ---@field r? any 
 ---@field cutoff? any 
@@ -8463,6 +9495,13 @@ function bosl.max_length(list) end
 function bosl.mb_capsule(h, r, cutoff, influence, negative, d, l, height, length) end
 
 ---@class bosl.mb_connector.args
+---@field [1] any `p1`
+---@field [2] any `p2`
+---@field [3] any `r`
+---@field [4] any `cutoff`
+---@field [5] any `influence`
+---@field [6] any `negative`
+---@field [7] any `d`
 ---@field p1? any 
 ---@field p2? any 
 ---@field r? any 
@@ -8483,6 +9522,11 @@ function bosl.mb_capsule(h, r, cutoff, influence, negative, d, l, height, length
 function bosl.mb_connector(p1, p2, r, cutoff, influence, negative, d) end
 
 ---@class bosl.mb_cuboid.args
+---@field [1] any `size`
+---@field [2] any `squareness`
+---@field [3] any `cutoff`
+---@field [4] any `influence`
+---@field [5] any `negative`
 ---@field size? any 
 ---@field squareness? any 
 ---@field cutoff? any 
@@ -8499,6 +9543,8 @@ function bosl.mb_connector(p1, p2, r, cutoff, influence, negative, d) end
 function bosl.mb_cuboid(size, squareness, cutoff, influence, negative) end
 
 ---@class bosl.mb_cutoff.args
+---@field [1] any `dist`
+---@field [2] any `cutoff`
 ---@field dist? any 
 ---@field cutoff? any 
 
@@ -8509,6 +9555,20 @@ function bosl.mb_cuboid(size, squareness, cutoff, influence, negative) end
 function bosl.mb_cutoff(dist, cutoff) end
 
 ---@class bosl.mb_cyl.args
+---@field [1] any `h`
+---@field [2] any `r`
+---@field [3] any `rounding`
+---@field [4] any `r1`
+---@field [5] any `r2`
+---@field [6] any `l`
+---@field [7] any `height`
+---@field [8] any `length`
+---@field [9] any `d1`
+---@field [10] any `d2`
+---@field [11] any `d`
+---@field [12] any `cutoff`
+---@field [13] any `influence`
+---@field [14] any `negative`
 ---@field h? any 
 ---@field r? any 
 ---@field rounding? any 
@@ -8543,6 +9603,15 @@ function bosl.mb_cutoff(dist, cutoff) end
 function bosl.mb_cyl(h, r, rounding, r1, r2, l, height, length, d1, d2, d, cutoff, influence, negative) end
 
 ---@class bosl.mb_disk.args
+---@field [1] any `h`
+---@field [2] any `r`
+---@field [3] any `cutoff`
+---@field [4] any `influence`
+---@field [5] any `negative`
+---@field [6] any `d`
+---@field [7] any `l`
+---@field [8] any `height`
+---@field [9] any `length`
 ---@field h? any 
 ---@field r? any 
 ---@field cutoff? any 
@@ -8567,6 +9636,11 @@ function bosl.mb_cyl(h, r, rounding, r1, r2, l, height, length, d1, d2, d, cutof
 function bosl.mb_disk(h, r, cutoff, influence, negative, d, l, height, length) end
 
 ---@class bosl.mb_octahedron.args
+---@field [1] any `r`
+---@field [2] any `cutoff`
+---@field [3] any `influence`
+---@field [4] any `negative`
+---@field [5] any `d`
 ---@field r? any 
 ---@field cutoff? any 
 ---@field influence? any 
@@ -8583,6 +9657,11 @@ function bosl.mb_disk(h, r, cutoff, influence, negative, d, l, height, length) e
 function bosl.mb_octahedron(r, cutoff, influence, negative, d) end
 
 ---@class bosl.mb_sphere.args
+---@field [1] any `r`
+---@field [2] any `cutoff`
+---@field [3] any `influence`
+---@field [4] any `negative`
+---@field [5] any `d`
 ---@field r? any 
 ---@field cutoff? any 
 ---@field influence? any 
@@ -8599,6 +9678,17 @@ function bosl.mb_octahedron(r, cutoff, influence, negative, d) end
 function bosl.mb_sphere(r, cutoff, influence, negative, d) end
 
 ---@class bosl.mb_torus.args
+---@field [1] any `r_maj`
+---@field [2] any `r_min`
+---@field [3] any `cutoff`
+---@field [4] any `influence`
+---@field [5] any `negative`
+---@field [6] any `d_maj`
+---@field [7] any `d_min`
+---@field [8] any `or`
+---@field [9] any `od`
+---@field [10] any `ir`
+---@field [11] any `id`
 ---@field r_maj? any 
 ---@field r_min? any 
 ---@field cutoff? any 
@@ -8656,6 +9746,12 @@ function bosl.mean(v) end
 function bosl.median(v) end
 
 ---@class bosl.metaballs.args
+---@field [1] any `spec`
+---@field [2] any `voxel_size`
+---@field [3] any `bounding_box`
+---@field [4] any `isovalue`
+---@field [5] any `closed`
+---@field [6] any `show_stats`
 ---@field spec? any Metaball specification in the form `[trans0, spec0, trans1, spec1, ...]`, with alternating transformation matrices and metaball specs, where `spec0`, `spec1`, etc. can be a metaball function or another metaball specification. See above for more details, and see Example 21 for a demonstration.
 ---@field voxel_size? any scalar size of the voxel cube that is used to sample the bounding box volume.
 ---@field bounding_box? any A pair of 3D points `[[xmin,ymin,zmin], [xmax,ymax,zmax]]`, specifying the minimum and maximum box corner coordinates. The actual bounding box enlarged if necessary to make the voxels fit perfectly, and centered around your requested box.
@@ -8829,6 +9925,19 @@ function bosl.median(v) end
 function bosl.metaballs(spec, voxel_size, bounding_box, isovalue, closed, show_stats) end
 
 ---@class bosl.metric_bolt.args
+---@field [1] any `headtype`
+---@field [2] any `size`
+---@field [3] any `l`
+---@field [4] any `shank`
+---@field [5] any `pitch`
+---@field [6] any `details`
+---@field [7] any `coarse`
+---@field [8] any `flange`
+---@field [9] any `phillips`
+---@field [10] any `torx`
+---@field [11] any `anchor`
+---@field [12] any `spin`
+---@field [13] any `orient`
 ---@field headtype? any One of `"hex"`, `"pan"`, `"button"`, `"round"`, `"countersunk"`, `"oval"`, `"socket`".  Default: `"socket"`
 ---@field size? any Diameter of threaded part of screw.
 ---@field l? any Length of screw, except for the head.
@@ -8864,6 +9973,15 @@ function bosl.metaballs(spec, voxel_size, bounding_box, isovalue, closed, show_s
 function bosl.metric_bolt(headtype, size, l, shank, pitch, details, coarse, flange, phillips, torx, anchor, spin, orient) end
 
 ---@class bosl.metric_nut.args
+---@field [1] any `size`
+---@field [2] any `hole`
+---@field [3] any `pitch`
+---@field [4] any `details`
+---@field [5] any `flange`
+---@field [6] any `center`
+---@field [7] any `anchor`
+---@field [8] any `spin`
+---@field [9] any `orient`
 ---@field size? any standard metric screw size in mm. (Default: 3)
 ---@field hole? any include the hole in the nut.  (Default: true)
 ---@field pitch? any pitch of threads in the hole.  No threads if not given.
@@ -8905,6 +10023,8 @@ function bosl.metric_nut(size, hole, pitch, details, flange, center, anchor, spi
 function bosl.min_length(list) end
 
 ---@class bosl.mirror.args
+---@field [1] any `v`
+---@field [2] any `p`
 ---@field v? any The normal vector of the line or plane to mirror across.
 ---@field p? any If called as a function, the point or list of points to scale.
 
@@ -8934,6 +10054,10 @@ function bosl.min_length(list) end
 function bosl.mirror(v, p) end
 
 ---@class bosl.mirror_copy.args
+---@field [1] any `v`
+---@field [2] any `offset`
+---@field [3] any `cp`
+---@field [4] any `p`
 ---@field v? any The normal vector of the plane to mirror across.
 ---@field offset? any distance to offset away from the plane.
 ---@field cp? any A point that lies on the mirroring plane.
@@ -8976,6 +10100,13 @@ function bosl.mirror_copy(v, offset, cp, p) end
 function bosl.modang(x) end
 
 ---@class bosl.modular_hose.args
+---@field [1] any `size`
+---@field [2] any `type`
+---@field [3] any `clearance`
+---@field [4] any `waist_len`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
 ---@field size? any 
 ---@field type? any 
 ---@field clearance? any 
@@ -9055,6 +10186,8 @@ function bosl.modular_hose_radius(size, outer) end
 function bosl.module_value(circ_pitch, mod, diam_pitch) end
 
 ---@class bosl.move.args
+---@field [1] any `v`
+---@field [2] any `p`
 ---@field v? any An [X,Y,Z] vector to translate by.  For function form with `p` a point list or VNF, can be "centroid", "mean" or "box".
 ---@field p? any Either a point, or a list of points to be translated when used as a function.
 
@@ -9084,6 +10217,8 @@ function bosl.module_value(circ_pitch, mod, diam_pitch) end
 function bosl.move(v, p) end
 
 ---@class bosl.move_copies.args
+---@field [1] any `a`
+---@field [2] any `p`
 ---@field a? any Array of XYZ offset vectors. Default `[[0,0,0]]`
 ---@field p? any Either a point, pointlist, VNF or Bezier patch to be translated when used as a function.
 
@@ -9108,6 +10243,8 @@ function bosl.move(v, p) end
 function bosl.move_copies(a, p) end
 
 ---@class bosl.multmatrix.args
+---@field [1] any `m`
+---@field [2] any `p`
 ---@field m? any 
 ---@field p? any 
 
@@ -9143,6 +10280,14 @@ function bosl.multmatrix(m, p) end
 function bosl.named_anchor(name, pos, orient, spin, rot, flip, info) end
 
 ---@class bosl.narrowing_strut.args
+---@field [1] any `l`
+---@field [2] any `w`
+---@field [3] any `wall`
+---@field [4] any `ang`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
 ---@field l? any Length of the strut.
 ---@field w? any Width (thickness) of the strut.
 ---@field wall? any height of rectangular portion of the strut.
@@ -9178,6 +10323,65 @@ function bosl.named_anchor(name, pos, orient, spin, rot, flip, info) end
 function bosl.narrowing_strut(l, w, wall, ang, anchor, spin, orient, fn) end
 
 ---@class bosl.nema11_mount_holes.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -9302,6 +10506,65 @@ function bosl.narrowing_strut(l, w, wall, ang, anchor, spin, orient, fn) end
 function bosl.nema11_mount_holes(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.nema11_stepper.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -9426,6 +10689,65 @@ function bosl.nema11_mount_holes(size, h, l, w, d, od, id, length, width, height
 function bosl.nema11_stepper(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.nema14_mount_holes.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -9550,6 +10872,65 @@ function bosl.nema11_stepper(size, h, l, w, d, od, id, length, width, height, th
 function bosl.nema14_mount_holes(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.nema14_stepper.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -9674,6 +11055,65 @@ function bosl.nema14_mount_holes(size, h, l, w, d, od, id, length, width, height
 function bosl.nema14_stepper(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.nema17_mount_holes.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -9798,6 +11238,65 @@ function bosl.nema14_stepper(size, h, l, w, d, od, id, length, width, height, th
 function bosl.nema17_mount_holes(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.nema17_stepper.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -9922,6 +11421,65 @@ function bosl.nema17_mount_holes(size, h, l, w, d, od, id, length, width, height
 function bosl.nema17_stepper(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.nema23_mount_holes.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -10046,6 +11604,65 @@ function bosl.nema17_stepper(size, h, l, w, d, od, id, length, width, height, th
 function bosl.nema23_mount_holes(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.nema23_stepper.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -10170,6 +11787,65 @@ function bosl.nema23_mount_holes(size, h, l, w, d, od, id, length, width, height
 function bosl.nema23_stepper(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.nema34_mount_holes.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -10294,6 +11970,65 @@ function bosl.nema23_stepper(size, h, l, w, d, od, id, length, width, height, th
 function bosl.nema34_mount_holes(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.nema34_stepper.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -10440,6 +12175,7 @@ function bosl.nema34_stepper(size, h, l, w, d, od, id, length, width, height, th
 function bosl.nema_motor_info(size) end
 
 ---@class bosl.nema_motor_plinth_diam.args
+---@field [1] any `size`
 ---@field size? any 
 
 ---@param size? any 
@@ -10448,6 +12184,7 @@ function bosl.nema_motor_info(size) end
 function bosl.nema_motor_plinth_diam(size) end
 
 ---@class bosl.nema_motor_plinth_height.args
+---@field [1] any `size`
 ---@field size? any 
 
 ---@param size? any 
@@ -10456,6 +12193,7 @@ function bosl.nema_motor_plinth_diam(size) end
 function bosl.nema_motor_plinth_height(size) end
 
 ---@class bosl.nema_motor_screw_depth.args
+---@field [1] any `size`
 ---@field size? any 
 
 ---@param size? any 
@@ -10464,6 +12202,7 @@ function bosl.nema_motor_plinth_height(size) end
 function bosl.nema_motor_screw_depth(size) end
 
 ---@class bosl.nema_motor_screw_size.args
+---@field [1] any `size`
 ---@field size? any 
 
 ---@param size? any 
@@ -10472,6 +12211,7 @@ function bosl.nema_motor_screw_depth(size) end
 function bosl.nema_motor_screw_size(size) end
 
 ---@class bosl.nema_motor_screw_spacing.args
+---@field [1] any `size`
 ---@field size? any 
 
 ---@param size? any 
@@ -10480,6 +12220,7 @@ function bosl.nema_motor_screw_size(size) end
 function bosl.nema_motor_screw_spacing(size) end
 
 ---@class bosl.nema_motor_width.args
+---@field [1] any `size`
 ---@field size? any 
 
 ---@param size? any 
@@ -10488,6 +12229,65 @@ function bosl.nema_motor_screw_spacing(size) end
 function bosl.nema_motor_width(size) end
 
 ---@class bosl.nema_mount_holes.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -10612,6 +12412,13 @@ function bosl.nema_motor_width(size) end
 function bosl.nema_mount_holes(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.nema_mount_mask.args
+---@field [1] any `size`
+---@field [2] any `depth`
+---@field [3] any `l`
+---@field [4] any `atype`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
 ---@field size? any The standard NEMA motor size to make a mount for.
 ---@field depth? any The thickness of the mounting hole mask.  Default: 5
 ---@field l? any The length of the slots, for making an adjustable motor mount.  Default: 5
@@ -10640,6 +12447,14 @@ function bosl.nema_mount_holes(size, h, l, w, d, od, id, length, width, height, 
 function bosl.nema_mount_mask(size, depth, l, atype, anchor, spin, orient) end
 
 ---@class bosl.nema_stepper_motor.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `shaft_len`
+---@field [4] any `details`
+---@field [5] any `atype`
+---@field [6] any `anchor`
+---@field [7] any `spin`
+---@field [8] any `orient`
 ---@field size? any The NEMA standard size of the stepper motor.
 ---@field h? any Length of motor body.  Default: 24mm
 ---@field shaft_len? any Length of shaft protruding out the top of the stepper motor.  Default: 20mm
@@ -10688,6 +12503,14 @@ function bosl.nema_stepper_motor(size, h, shaft_len, details, atype, anchor, spi
 function bosl.norm_fro(A) end
 
 ---@class bosl.npt_threaded_rod.args
+---@field [1] any `left_handed`
+---@field [2] any `bevel`
+---@field [3] any `bevel1`
+---@field [4] any `bevel2`
+---@field [5] any `internal`
+---@field [6] any `anchor`
+---@field [7] any `spin`
+---@field [8] any `orient`
 ---@field left_handed? any If true, create left-handed threads.  Default = false
 ---@field bevel? any if true, bevel the thread ends.  Default: false
 ---@field bevel1? any if true bevel the bottom end.
@@ -11134,6 +12957,19 @@ function bosl.octahedron(args) end
 function bosl.offset(path, r, delta, chamfer, closed, check_valid, quality, same_length) end
 
 ---@class bosl.offset_stroke.args
+---@field [1] any `path`
+---@field [2] any `width`
+---@field [3] any `rounded`
+---@field [4] any `start`
+---@field [5] any `end`
+---@field [6] any `check_valid`
+---@field [7] any `quality`
+---@field [8] any `chamfer`
+---@field [9] any `closed`
+---@field [10] any `atype`
+---@field [11] any `anchor`
+---@field [12] any `spin`
+---@field [13] any `cp`
 ---@field path? any 2d path that defines the stroke
 ---@field width? any width of the stroke, a scalar or a vector of 2 values giving the offset from the path.  Default: 1
 ---@field rounded? any set to true to use rounded offsets, false to use sharp (delta) offsets.  Default: true
@@ -11217,6 +13053,28 @@ function bosl.offset(path, r, delta, chamfer, closed, check_valid, quality, same
 function bosl.offset_stroke(path, width, rounded, start, end_, check_valid, quality, chamfer, closed, atype, anchor, spin, cp) end
 
 ---@class bosl.offset_sweep.args
+---@field [1] any `path`
+---@field [2] any `height`
+---@field [3] any `bottom`
+---@field [4] any `top`
+---@field [5] any `h`
+---@field [6] any `l`
+---@field [7] any `length`
+---@field [8] any `ends`
+---@field [9] any `bot`
+---@field [10] any `offset`
+---@field [11] any `r`
+---@field [12] any `steps`
+---@field [13] any `quality`
+---@field [14] any `check_valid`
+---@field [15] any `extra`
+---@field [16] any `cut`
+---@field [17] any `chamfer_width`
+---@field [18] any `chamfer_height`
+---@field [19] any `joint`
+---@field [20] any `k`
+---@field [21] any `angle`
+---@field [22] any `caps`
 ---@field path? any 2d path (list of points) to extrude
 ---@field height? any total height (including rounded portions, but not extra sections) of the output.  Default: combined height of top and bottom end treatments.
 ---@field bottom? any rounding spec for the bottom end
@@ -11374,6 +13232,9 @@ function bosl.offset_sweep(path, height, bottom, top, h, l, length, ends, bot, o
 function bosl.onion(args) end
 
 ---@class bosl.orient.args
+---@field [1] any `p`
+---@field [2] any `anchor`
+---@field [3] any `spin`
 ---@field p? any 
 ---@field anchor? any The anchor on the parent which you want to match the orientation of.
 ---@field spin? any The spin to add to the children.  (Overrides anchor spin.)
@@ -11397,6 +13258,15 @@ function bosl.onion(args) end
 function bosl.orient(p, anchor, spin) end
 
 ---@class bosl.os_chamfer.args
+---@field [1] any `height`
+---@field [2] any `width`
+---@field [3] any `cut`
+---@field [4] any `angle`
+---@field [5] any `extra`
+---@field [6] any `check_valid`
+---@field [7] any `quality`
+---@field [8] any `steps`
+---@field [9] any `offset`
 ---@field height? any 
 ---@field width? any 
 ---@field cut? any 
@@ -11421,6 +13291,13 @@ function bosl.orient(p, anchor, spin) end
 function bosl.os_chamfer(height, width, cut, angle, extra, check_valid, quality, steps, offset) end
 
 ---@class bosl.os_circle.args
+---@field [1] any `r`
+---@field [2] any `cut`
+---@field [3] any `extra`
+---@field [4] any `check_valid`
+---@field [5] any `quality`
+---@field [6] any `steps`
+---@field [7] any `offset`
 ---@field r? any 
 ---@field cut? any 
 ---@field extra? any 
@@ -11441,6 +13318,8 @@ function bosl.os_chamfer(height, width, cut, angle, extra, check_valid, quality,
 function bosl.os_circle(r, cut, extra, check_valid, quality, steps, offset) end
 
 ---@class bosl.os_flat.args
+---@field [1] any `angle`
+---@field [2] any `abs_angle`
 ---@field angle? any 
 ---@field abs_angle? any 
 
@@ -11451,6 +13330,12 @@ function bosl.os_circle(r, cut, extra, check_valid, quality, steps, offset) end
 function bosl.os_flat(angle, abs_angle) end
 
 ---@class bosl.os_mask.args
+---@field [1] any `mask`
+---@field [2] any `out`
+---@field [3] any `extra`
+---@field [4] any `check_valid`
+---@field [5] any `quality`
+---@field [6] any `offset`
 ---@field mask? any 
 ---@field out? any 
 ---@field extra? any 
@@ -11469,6 +13354,8 @@ function bosl.os_flat(angle, abs_angle) end
 function bosl.os_mask(mask, out, extra, check_valid, quality, offset) end
 
 ---@class bosl.os_pointed.args
+---@field [1] any `dist`
+---@field [2] any `loc`
 ---@field dist? any 
 ---@field loc? any 
 
@@ -11479,6 +13366,11 @@ function bosl.os_mask(mask, out, extra, check_valid, quality, offset) end
 function bosl.os_pointed(dist, loc) end
 
 ---@class bosl.os_profile.args
+---@field [1] any `points`
+---@field [2] any `extra`
+---@field [3] any `check_valid`
+---@field [4] any `quality`
+---@field [5] any `offset`
 ---@field points? any 
 ---@field extra? any 
 ---@field check_valid? any 
@@ -11495,6 +13387,11 @@ function bosl.os_pointed(dist, loc) end
 function bosl.os_profile(points, extra, check_valid, quality, offset) end
 
 ---@class bosl.os_round.args
+---@field [1] any `cut`
+---@field [2] any `angle`
+---@field [3] any `abs_angle`
+---@field [4] any `k`
+---@field [5] any `r`
 ---@field cut? any 
 ---@field angle? any 
 ---@field abs_angle? any 
@@ -11511,6 +13408,14 @@ function bosl.os_profile(points, extra, check_valid, quality, offset) end
 function bosl.os_round(cut, angle, abs_angle, k, r) end
 
 ---@class bosl.os_smooth.args
+---@field [1] any `cut`
+---@field [2] any `joint`
+---@field [3] any `k`
+---@field [4] any `extra`
+---@field [5] any `check_valid`
+---@field [6] any `quality`
+---@field [7] any `steps`
+---@field [8] any `offset`
 ---@field cut? any 
 ---@field joint? any 
 ---@field k? any 
@@ -11533,6 +13438,13 @@ function bosl.os_round(cut, angle, abs_angle, k, r) end
 function bosl.os_smooth(cut, joint, k, extra, check_valid, quality, steps, offset) end
 
 ---@class bosl.os_teardrop.args
+---@field [1] any `r`
+---@field [2] any `cut`
+---@field [3] any `extra`
+---@field [4] any `check_valid`
+---@field [5] any `quality`
+---@field [6] any `steps`
+---@field [7] any `offset`
 ---@field r? any 
 ---@field cut? any 
 ---@field extra? any 
@@ -11599,6 +13511,13 @@ function bosl.outer_product(u, v) end
 function bosl.outer_radius(circ_pitch, teeth, pressure_angle, clearance, helical, internal, profile_shift, shorten, mod, diam_pitch, anchor, spin, orient, fn) end
 
 ---@class bosl.ovoid_spread.args
+---@field [1] any `n`
+---@field [2] any `r`
+---@field [3] any `d`
+---@field [4] any `cone_ang`
+---@field [5] any `scale`
+---@field [6] any `perp`
+---@field [7] any `p`
 ---@field n? any 
 ---@field r? any 
 ---@field d? any 
@@ -11657,6 +13576,13 @@ function bosl.pair(list, wrap) end
 function bosl.parent(p) end
 
 ---@class bosl.partition.args
+---@field [1] any `size`
+---@field [2] any `spread`
+---@field [3] any `cutsize`
+---@field [4] any `cutpath`
+---@field [5] any `gap`
+---@field [6] any `spin`
+---@field [7] any `p`
 ---@field size? any The [X,Y,Z] size of the object to partition.
 ---@field spread? any The distance to spread the two parts by.
 ---@field cutsize? any The width of the cut pattern to be used.
@@ -11687,6 +13613,12 @@ function bosl.parent(p) end
 function bosl.partition(size, spread, cutsize, cutpath, gap, spin, p) end
 
 ---@class bosl.partition_cut_mask.args
+---@field [1] any `l`
+---@field [2] any `w`
+---@field [3] any `h`
+---@field [4] any `cutsize`
+---@field [5] any `cutpath`
+---@field [6] any `gap`
 ---@field l? any The length of the cut axis.
 ---@field w? any 
 ---@field h? any The height of the part to be masked.
@@ -11717,6 +13649,13 @@ function bosl.partition(size, spread, cutsize, cutpath, gap, spin, p) end
 function bosl.partition_cut_mask(l, w, h, cutsize, cutpath, gap) end
 
 ---@class bosl.partition_mask.args
+---@field [1] any `l`
+---@field [2] any `w`
+---@field [3] any `h`
+---@field [4] any `cutsize`
+---@field [5] any `cutpath`
+---@field [6] any `gap`
+---@field [7] any `inverse`
 ---@field l? any The length of the cut axis.
 ---@field w? any The width of the part to be masked, back from the cut plane.
 ---@field h? any The height of the part to be masked.
@@ -11812,6 +13751,14 @@ function bosl.path4d(points, fill) end
 function bosl.path_closest_point(path, pt, closed) end
 
 ---@class bosl.path_copies.args
+---@field [1] any `path`
+---@field [2] any `n`
+---@field [3] any `spacing`
+---@field [4] any `sp`
+---@field [5] any `dist`
+---@field [6] any `rotate_children`
+---@field [7] any `closed`
+---@field [8] any `p`
 ---@field path? any path or 1-region where children are placed
 ---@field n? any number of copies
 ---@field spacing? any space between copies
@@ -11927,6 +13874,13 @@ function bosl.path_cut(path, cutdist, closed) end
 function bosl.path_cut_points(path, cutdist, closed, direction) end
 
 ---@class bosl.path_cut_points_recurse.args
+---@field [1] any `path`
+---@field [2] any `dists`
+---@field [3] any `closed`
+---@field [4] any `pind`
+---@field [5] any `dtotal`
+---@field [6] any `dind`
+---@field [7] any `result`
 ---@field path? any 
 ---@field dists? any 
 ---@field closed? any 
@@ -12034,6 +13988,9 @@ function bosl.path_length_fractions(path, closed) end
 function bosl.path_merge_collinear(path, closed, eps) end
 
 ---@class bosl.path_normal.args
+---@field [1] any `path`
+---@field [2] any `tangents`
+---@field [3] any `closed`
 ---@field path? any 
 ---@field tangents? any 
 ---@field closed? any 
@@ -12086,6 +14043,14 @@ function bosl.path_normals(path, tangents, closed) end
 function bosl.path_segment_lengths(path, closed) end
 
 ---@class bosl.path_spread.args
+---@field [1] any `path`
+---@field [2] any `n`
+---@field [3] any `spacing`
+---@field [4] any `sp`
+---@field [5] any `dist`
+---@field [6] any `rotate_children`
+---@field [7] any `closed`
+---@field [8] any `p`
 ---@field path? any 
 ---@field n? any 
 ---@field spacing? any 
@@ -12108,6 +14073,22 @@ function bosl.path_segment_lengths(path, closed) end
 function bosl.path_spread(path, n, spacing, sp, dist, rotate_children, closed, p) end
 
 ---@class bosl.path_sweep.args
+---@field [1] any `shape`
+---@field [2] any `path`
+---@field [3] any `method`
+---@field [4] any `normal`
+---@field [5] any `closed`
+---@field [6] any `twist`
+---@field [7] any `twist_by_length`
+---@field [8] any `scale`
+---@field [9] any `scale_by_length`
+---@field [10] any `symmetry`
+---@field [11] any `last_normal`
+---@field [12] any `tangent`
+---@field [13] any `uniform`
+---@field [14] any `relaxed`
+---@field [15] any `caps`
+---@field [16] any `style`
 ---@field shape? any A 2D polygon path or region describing the shape to be swept.
 ---@field path? any 2D or 3D path giving the path to sweep over
 ---@field method? any one of "incremental", "natural" or "manual".  Default: "incremental"
@@ -12165,6 +14146,12 @@ function bosl.path_spread(path, n, spacing, sp, dist, rotate_children, closed, p
 function bosl.path_sweep(shape, path, method, normal, closed, twist, twist_by_length, scale, scale_by_length, symmetry, last_normal, tangent, uniform, relaxed, caps, style) end
 
 ---@class bosl.path_sweep2d.args
+---@field [1] any `shape`
+---@field [2] any `path`
+---@field [3] any `closed`
+---@field [4] any `caps`
+---@field [5] any `quality`
+---@field [6] any `style`
 ---@field shape? any a 2D polygon describing the shape to be swept
 ---@field path? any a 2D path giving the path to sweep over
 ---@field closed? any path is a closed loop.  Default: false
@@ -12205,6 +14192,9 @@ function bosl.path_sweep(shape, path, method, normal, closed, twist, twist_by_le
 function bosl.path_sweep2d(shape, path, closed, caps, quality, style) end
 
 ---@class bosl.path_tangent.args
+---@field [1] any `path`
+---@field [2] any `closed`
+---@field [3] any `uniform`
 ---@field path? any 
 ---@field closed? any 
 ---@field uniform? any 
@@ -12322,6 +14312,10 @@ function bosl.path_tangents(path, closed, uniform) end
 function bosl.path_text(args) end
 
 ---@class bosl.path_to_bezcornerpath.args
+---@field [1] any `path`
+---@field [2] any `closed`
+---@field [3] any `size`
+---@field [4] any `relsize`
 ---@field path? any 
 ---@field closed? any 
 ---@field size? any 
@@ -12382,6 +14376,15 @@ function bosl.path_to_bezpath(path, closed, tangents, uniform, size, relsize) en
 function bosl.path_torsion(path, closed) end
 
 ---@class bosl.pco1810_cap.args
+---@field [1] any `h`
+---@field [2] any `d`
+---@field [3] any `wall`
+---@field [4] any `r`
+---@field [5] any `texture`
+---@field [6] any `anchor`
+---@field [7] any `spin`
+---@field [8] any `orient`
+---@field [9] any `fn`
 ---@field h? any The height of the cap.
 ---@field d? any Outer diameter of the cap.
 ---@field wall? any Wall thickness in mm.
@@ -12416,6 +14419,11 @@ function bosl.path_torsion(path, closed) end
 function bosl.pco1810_cap(h, d, wall, r, texture, anchor, spin, orient, fn) end
 
 ---@class bosl.pco1810_neck.args
+---@field [1] any `wall`
+---@field [2] any `anchor`
+---@field [3] any `spin`
+---@field [4] any `orient`
+---@field [5] any `fn`
 ---@field wall? any Wall thickness in mm.
 ---@field anchor? any Translate so anchor point is at origin (0,0,0).  See [anchor](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-anchor).  Default: `CENTER`
 ---@field spin? any Rotate this many degrees around the Z axis after anchor.  See [spin](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-spin).  Default: `0`
@@ -12442,6 +14450,12 @@ function bosl.pco1810_cap(h, d, wall, r, texture, anchor, spin, orient, fn) end
 function bosl.pco1810_neck(wall, anchor, spin, orient, fn) end
 
 ---@class bosl.pco1881_cap.args
+---@field [1] any `wall`
+---@field [2] any `texture`
+---@field [3] any `anchor`
+---@field [4] any `spin`
+---@field [5] any `orient`
+---@field [6] any `fn`
 ---@field wall? any Wall thickness in mm.
 ---@field texture? any The surface texture of the cap.  Valid values are "none", "knurled", or "ribbed".  Default: "none"
 ---@field anchor? any Translate so anchor point is at origin (0,0,0).  See [anchor](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-anchor).  Default: `CENTER`
@@ -12470,6 +14484,11 @@ function bosl.pco1810_neck(wall, anchor, spin, orient, fn) end
 function bosl.pco1881_cap(wall, texture, anchor, spin, orient, fn) end
 
 ---@class bosl.pco1881_neck.args
+---@field [1] any `wall`
+---@field [2] any `anchor`
+---@field [3] any `spin`
+---@field [4] any `orient`
+---@field [5] any `fn`
 ---@field wall? any Wall thickness in mm.
 ---@field anchor? any Translate so anchor point is at origin (0,0,0).  See [anchor](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-anchor).  Default: `CENTER`
 ---@field spin? any Rotate this many degrees around the Z axis after anchor.  See [spin](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-spin).  Default: `0`
@@ -12577,6 +14596,10 @@ function bosl.phillips_depth(size, d) end
 function bosl.phillips_diam(size, depth) end
 
 ---@class bosl.phillips_mask.args
+---@field [1] any `size`
+---@field [2] any `anchor`
+---@field [3] any `spin`
+---@field [4] any `orient`
 ---@field size? any The size of the bit as an integer or string.  "#0", "#1", "#2", "#3", or "#4"
 ---@field anchor? any Translate so anchor point is at origin (0,0,0).  See [anchor](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-anchor).  Default: `CENTER`
 ---@field spin? any Rotate this many degrees around the Z axis after anchor.  See [spin](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-spin).  Default: `0`
@@ -13179,6 +15202,9 @@ function bosl.poly_roots(p, tol) end
 function bosl.polygon_area(poly, signed) end
 
 ---@class bosl.polygon_edge_mask.args
+---@field [1] any `edges`
+---@field [2] any `except`
+---@field [3] any `excess`
 ---@field edges? any 
 ---@field except? any 
 ---@field excess? any 
@@ -13316,6 +15342,10 @@ function bosl.polygon_triangulate(poly, ind, error, eps) end
 function bosl.polynomial(p, z) end
 
 ---@class bosl.position.args
+---@field [1] any `parent`
+---@field [2] any `child`
+---@field [3] any `at`
+---@field [4] any `from`
 ---@field parent? any 
 ---@field child? any 
 ---@field at? any The vector, or name of the parent anchor point to attach to.
@@ -13568,6 +15598,15 @@ function bosl.quantdn(x, y) end
 function bosl.quantup(x, y) end
 
 ---@class bosl.rabbit_clip.args
+---@field [1] any `length`
+---@field [2] any `width`
+---@field [3] any `thickness`
+---@field [4] any `depth`
+---@field [5] any `compression`
+---@field [6] any `anchor`
+---@field [7] any `spin`
+---@field [8] any `orient`
+---@field [9] any `fn`
 ---@field length? any nominal clip length
 ---@field width? any nominal clip width
 ---@field thickness? any thickness of the clip "line"
@@ -13626,6 +15665,23 @@ function bosl.quantup(x, y) end
 function bosl.rabbit_clip(length, width, thickness, depth, compression, anchor, spin, orient, fn) end
 
 ---@class bosl.rack.args
+---@field [1] any `teeth`
+---@field [2] any `thickness`
+---@field [3] any `pressure_angle`
+---@field [4] any `clearance`
+---@field [5] any `backlash`
+---@field [6] any `helical`
+---@field [7] any `profile_shift`
+---@field [8] any `mod`
+---@field [9] any `pitch`
+---@field [10] any `diam_pitch`
+---@field [11] any `anchor`
+---@field [12] any `spin`
+---@field [13] any `orient`
+---@field [14] any `fn`
+---@field [15] any `backing`
+---@field [16] any `width`
+---@field [17] any `bottom`
 ---@field teeth? any Total number of teeth along the rack.  Default: 20
 ---@field thickness? any Thickness of rack.  Default: 5
 ---@field pressure_angle? any Controls how straight or bulged the tooth sides are. In degrees.  Default: 20
@@ -13692,6 +15748,22 @@ function bosl.rabbit_clip(length, width, thickness, depth, compression, anchor, 
 function bosl.rack(teeth, thickness, pressure_angle, clearance, backlash, helical, profile_shift, mod, pitch, diam_pitch, anchor, spin, orient, fn, backing, width, bottom) end
 
 ---@class bosl.rack2d.args
+---@field [1] any `teeth`
+---@field [2] any `pressure_angle`
+---@field [3] any `clearance`
+---@field [4] any `backlash`
+---@field [5] any `helical`
+---@field [6] any `profile_shift`
+---@field [7] any `mod`
+---@field [8] any `pitch`
+---@field [9] any `diam_pitch`
+---@field [10] any `anchor`
+---@field [11] any `spin`
+---@field [12] any `orient`
+---@field [13] any `fn`
+---@field [14] any `backing`
+---@field [15] any `width`
+---@field [16] any `bottom`
 ---@field teeth? any Total number of teeth along the rack
 ---@field pressure_angle? any Controls how straight or bulged the tooth sides are. In degrees.
 ---@field clearance? any Clearance gap at the bottom of the inter-tooth valleys.  Default: module/4
@@ -13753,6 +15825,14 @@ function bosl.rack(teeth, thickness, pressure_angle, clearance, backlash, helica
 function bosl.rack2d(teeth, pressure_angle, clearance, backlash, helical, profile_shift, mod, pitch, diam_pitch, anchor, spin, orient, fn, backing, width, bottom) end
 
 ---@class bosl.rail.args
+---@field [1] any `h`
+---@field [2] any `l`
+---@field [3] any `w`
+---@field [4] any `ang`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
 ---@field h? any Height of slider.
 ---@field l? any Length (long axis) of slider.
 ---@field w? any Width of slider.
@@ -13838,6 +15918,8 @@ function bosl.random_points(n, dim, scale, seed) end
 function bosl.random_polygon(n, size, seed) end
 
 ---@class bosl.rational_approx.args
+---@field [1] any `x`
+---@field [2] any `maxq`
 ---@field x? any 
 ---@field maxq? any 
 
@@ -13973,6 +16055,11 @@ function bosl.rect(args) end
 function bosl.rect_tube(args) end
 
 ---@class bosl.region.args
+---@field [1] any `r`
+---@field [2] any `anchor`
+---@field [3] any `spin`
+---@field [4] any `cp`
+---@field [5] any `atype`
 ---@field r? any region to create as geometry
 ---@field anchor? any Translate so anchor point is at origin (0,0,0).  See [anchor](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-anchor).  Default: `"origin"`
 ---@field spin? any Rotate this many degrees after anchor.  See [spin](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-spin).  Default: `0`
@@ -14065,6 +16152,14 @@ function bosl.region_parts(region) end
 function bosl.regular_ngon(args) end
 
 ---@class bosl.regular_polyhedron.args
+---@field [1] any `h`
+---@field [2] any `d`
+---@field [3] any `r`
+---@field [4] any `name`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
+---@field [8] any `fn`
 ---@field h? any Specify the height of the apex for a trapezohedron.  Invalid for other shapes.
 ---@field d? any outer radius.   Polyhedron is scaled so it has the specified outer radius.
 ---@field r? any outer radius.   Polyhedron is scaled so it has the specified outer radius.
@@ -14501,6 +16596,8 @@ function bosl.repeat_entries(list, N, exact) end
 function bosl.resample_path(path, n, spacing, keep_corners, closed) end
 
 ---@class bosl.restore.args
+---@field [1] any `desc`
+---@field [2] any `p`
 ---@field desc? any saved description to restore.  Default: restore to world coordinates
 ---@field p? any 
 
@@ -14573,6 +16670,8 @@ function bosl.reverse(list) end
 function bosl.reverse_polygon(poly) end
 
 ---@class bosl.right.args
+---@field [1] any `x`
+---@field [2] any `p`
 ---@field x? any Scalar amount to move right.
 ---@field p? any Either a point, or a list of points to be translated when used as a function.
 
@@ -14597,6 +16696,10 @@ function bosl.reverse_polygon(poly) end
 function bosl.right(x, p) end
 
 ---@class bosl.right_half.args
+---@field [1] any `s`
+---@field [2] any `x`
+---@field [3] any `planar`
+---@field [4] any `p`
 ---@field s? any Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
 ---@field x? any The X coordinate of the cut-plane.  Default: 0
 ---@field planar? any If true, perform a 2D operation.  (Module version)  Default: false.
@@ -14695,6 +16798,22 @@ function bosl.right_triangle(args) end
 function bosl.ring(args) end
 
 ---@class bosl.ring_gear.args
+---@field [1] any `circ_pitch`
+---@field [2] any `teeth`
+---@field [3] any `thickness`
+---@field [4] any `pressure_angle`
+---@field [5] any `clearance`
+---@field [6] any `backlash`
+---@field [7] any `helical`
+---@field [8] any `profile_shift`
+---@field [9] any `mod`
+---@field [10] any `diam_pitch`
+---@field [11] any `anchor`
+---@field [12] any `spin`
+---@field [13] any `orient`
+---@field [14] any `fn`
+---@field [15] any `backing`
+---@field [16] any `width`
 ---@field circ_pitch? any The circular pitch, the distance between teeth centers around the pitch circle.
 ---@field teeth? any Total number of teeth around the spur gear.
 ---@field thickness? any Thickness of ring gear
@@ -14750,6 +16869,21 @@ function bosl.ring(args) end
 function bosl.ring_gear(circ_pitch, teeth, thickness, pressure_angle, clearance, backlash, helical, profile_shift, mod, diam_pitch, anchor, spin, orient, fn, backing, width) end
 
 ---@class bosl.ring_gear2d.args
+---@field [1] any `circ_pitch`
+---@field [2] any `teeth`
+---@field [3] any `pressure_angle`
+---@field [4] any `clearance`
+---@field [5] any `backlash`
+---@field [6] any `helical`
+---@field [7] any `profile_shift`
+---@field [8] any `mod`
+---@field [9] any `diam_pitch`
+---@field [10] any `anchor`
+---@field [11] any `spin`
+---@field [12] any `orient`
+---@field [13] any `fn`
+---@field [14] any `backing`
+---@field [15] any `width`
 ---@field circ_pitch? any The circular pitch, the distance between teeth centers around the pitch circle.
 ---@field teeth? any Total number of teeth around the spur gear.
 ---@field pressure_angle? any Controls how straight or bulged the tooth sides are. In degrees.
@@ -14803,6 +16937,13 @@ function bosl.ring_gear(circ_pitch, teeth, thickness, pressure_angle, clearance,
 function bosl.ring_gear2d(circ_pitch, teeth, pressure_angle, clearance, backlash, helical, profile_shift, mod, diam_pitch, anchor, spin, orient, fn, backing, width) end
 
 ---@class bosl.robertson_mask.args
+---@field [1] any `size`
+---@field [2] any `extra`
+---@field [3] any `ang`
+---@field [4] any `l`
+---@field [5] any `anchor`
+---@field [6] any `spin`
+---@field [7] any `orient`
 ---@field size? any The size of the square drive, as an integer from 0 to 4.
 ---@field extra? any Extra length of drive mask to create.
 ---@field ang? any taper angle of each face.  Default: 2.5
@@ -14859,6 +17000,48 @@ function bosl.robertson_mask(size, extra, ang, l, anchor, spin, orient) end
 function bosl.root_find(f, x0, x1, tol) end
 
 ---@class bosl.root_radius.args
+---@field [1] any `circ_pitch`
+---@field [2] any `teeth`
+---@field [3] any `thickness`
+---@field [4] any `shaft_diam`
+---@field [5] any `hide`
+---@field [6] any `pressure_angle`
+---@field [7] any `clearance`
+---@field [8] any `backlash`
+---@field [9] any `helical`
+---@field [10] any `slices`
+---@field [11] any `internal`
+---@field [12] any `profile_shift`
+---@field [13] any `shorten`
+---@field [14] any `mod`
+---@field [15] any `pitch`
+---@field [16] any `diam_pitch`
+---@field [17] any `gear_spin`
+---@field [18] any `atype`
+---@field [19] any `h`
+---@field [20] any `height`
+---@field [21] any `anchor`
+---@field [22] any `spin`
+---@field [23] any `orient`
+---@field [24] any `fn`
+---@field [25] any `backing`
+---@field [26] any `face_width`
+---@field [27] any `mate_teeth`
+---@field [28] any `drive_angle`
+---@field [29] any `spiral`
+---@field [30] any `worm_diam`
+---@field [31] any `worm_arc`
+---@field [32] any `crowning`
+---@field [33] any `starts`
+---@field [34] any `d`
+---@field [35] any `l`
+---@field [36] any `length`
+---@field [37] any `left_handed`
+---@field [38] any `width`
+---@field [39] any `bottom`
+---@field [40] any `sun_teeth`
+---@field [41] any `ring_teeth`
+---@field [42] any `n`
 ---@field circ_pitch? any 
 ---@field teeth? any 
 ---@field thickness? any 
@@ -14949,6 +17132,13 @@ function bosl.root_find(f, x0, x1, tol) end
 function bosl.root_radius(circ_pitch, teeth, thickness, shaft_diam, hide, pressure_angle, clearance, backlash, helical, slices, internal, profile_shift, shorten, mod, pitch, diam_pitch, gear_spin, atype, h, height, anchor, spin, orient, fn, backing, face_width, mate_teeth, drive_angle, spiral, worm_diam, worm_arc, crowning, starts, d, l, length, left_handed, width, bottom, sun_teeth, ring_teeth, n) end
 
 ---@class bosl.rot.args
+---@field [1] any `a`
+---@field [2] any `v`
+---@field [3] any `cp`
+---@field [4] any `from`
+---@field [5] any `to`
+---@field [6] any `reverse`
+---@field [7] any `p`
 ---@field a? any Scalar angle or vector of XYZ rotation angles to rotate by, in degrees.  If you use the `from` and `to` arguments then `a` must be a scalar.  Default: `0`
 ---@field v? any vector for the axis of rotation.  Default: [0,0,1] or UP
 ---@field cp? any centerpoint to rotate around. Default: [0,0,0]
@@ -15007,6 +17197,15 @@ function bosl.root_radius(circ_pitch, teeth, thickness, shaft_diam, hide, pressu
 function bosl.rot(a, v, cp, from, to, reverse, p) end
 
 ---@class bosl.rot_copies.args
+---@field [1] any `rots`
+---@field [2] any `v`
+---@field [3] any `cp`
+---@field [4] any `n`
+---@field [5] any `sa`
+---@field [6] any `offset`
+---@field [7] any `delta`
+---@field [8] any `subrot`
+---@field [9] any `p`
 ---@field rots? any A list of [X,Y,Z] rotation angles in degrees.  If `v` is given, this will be a list of scalar angles in degrees to rotate around `v`.
 ---@field v? any If given, this is the vector of the axis to rotate around.
 ---@field cp? any Centerpoint to rotate around.  Default: `[0,0,0]`
@@ -15140,6 +17339,11 @@ function bosl.rot_inverse(T) end
 function bosl.rot_resample(rotlist, n, twist, scale, smoothlen, long, turns, closed, method) end
 
 ---@class bosl.rotate.args
+---@field [1] any `a`
+---@field [2] any `v`
+---@field [3] any `cp`
+---@field [4] any `reverse`
+---@field [5] any `p`
 ---@field a? any 
 ---@field v? any 
 ---@field cp? any 
@@ -15156,6 +17360,23 @@ function bosl.rot_resample(rotlist, n, twist, scale, smoothlen, long, turns, clo
 function bosl.rotate(a, v, cp, reverse, p) end
 
 ---@class bosl.rotate_sweep.args
+---@field [1] any `shape`
+---@field [2] any `angle`
+---@field [3] any `texture`
+---@field [4] any `tex_size`
+---@field [5] any `tex_counts`
+---@field [6] any `tex_reps`
+---@field [7] any `tex_inset`
+---@field [8] any `tex_rot`
+---@field [9] any `tex_scale`
+---@field [10] any `tex_depth`
+---@field [11] any `tex_samples`
+---@field [12] any `tex_taper`
+---@field [13] any `shift`
+---@field [14] any `closed`
+---@field [15] any `style`
+---@field [16] any `cp`
+---@field [17] any `atype`
 ---@field shape? any The polygon or [region](https://github.com/BelfrySCAD/BOSL2/wiki/regions.scad) to sweep around the Z axis.
 ---@field angle? any If given, specifies the number of degrees to sweep the shape around the Z axis, counterclockwise from the X+ axis.  Default: 360 (full rotation)
 ---@field texture? any A texture name string, or a rectangular array of scalar height values (0.0 to 1.0), or a VNF tile that defines the texture to apply to vertical surfaces.  See {{texture()}} for what named textures are supported.
@@ -15315,6 +17536,21 @@ function bosl.round2d(args) end
 function bosl.round_corners(path, method, radius, r, cut, joint, width, k, closed, verbose, $fn) end
 
 ---@class bosl.rounded_prism.args
+---@field [1] any `bottom`
+---@field [2] any `top`
+---@field [3] any `height`
+---@field [4] any `h`
+---@field [5] any `l`
+---@field [6] any `joint_top`
+---@field [7] any `joint_bot`
+---@field [8] any `joint_sides`
+---@field [9] any `k`
+---@field [10] any `k_top`
+---@field [11] any `k_bot`
+---@field [12] any `k_sides`
+---@field [13] any `splinesteps`
+---@field [14] any `debug`
+---@field [15] any `convexity`
 ---@field bottom? any 2d or 3d path describing bottom polygon
 ---@field top? any 2d or 3d path describing top polygon (must be the same dimension as bottom)
 ---@field height? any height of the shape when you give 2d bottom
@@ -15409,6 +17645,11 @@ function bosl.round_corners(path, method, radius, r, cut, joint, width, k, close
 function bosl.rounded_prism(bottom, top, height, h, l, joint_top, joint_bot, joint_sides, k, k_top, k_bot, k_sides, splinesteps, debug, convexity) end
 
 ---@class bosl.rounding_angled_corner_mask.args
+---@field [1] any `r`
+---@field [2] any `ang`
+---@field [3] any `d`
+---@field [4] any `style`
+---@field [5] any `excess`
 ---@field r? any 
 ---@field ang? any 
 ---@field d? any 
@@ -15425,6 +17666,18 @@ function bosl.rounded_prism(bottom, top, height, h, l, joint_top, joint_bot, joi
 function bosl.rounding_angled_corner_mask(r, ang, d, style, excess) end
 
 ---@class bosl.rounding_angled_edge_mask.args
+---@field [1] any `l`
+---@field [2] any `r`
+---@field [3] any `ang`
+---@field [4] any `r1`
+---@field [5] any `r2`
+---@field [6] any `excess`
+---@field [7] any `d1`
+---@field [8] any `d2`
+---@field [9] any `d`
+---@field [10] any `length`
+---@field [11] any `h`
+---@field [12] any `height`
 ---@field l? any 
 ---@field r? any 
 ---@field ang? any 
@@ -15455,6 +17708,11 @@ function bosl.rounding_angled_corner_mask(r, ang, d, style, excess) end
 function bosl.rounding_angled_edge_mask(l, r, ang, r1, r2, excess, d1, d2, d, length, h, height) end
 
 ---@class bosl.rounding_corner_mask.args
+---@field [1] any `r`
+---@field [2] any `ang`
+---@field [3] any `d`
+---@field [4] any `style`
+---@field [5] any `excess`
 ---@field r? any Radius of corner rounding.
 ---@field ang? any Angle of corner (measured around the z axis).  Default: 90
 ---@field d? any Diameter of corner rounding.
@@ -15484,6 +17742,9 @@ function bosl.rounding_angled_edge_mask(l, r, ang, r1, r2, excess, d1, d2, d, le
 function bosl.rounding_corner_mask(r, ang, d, style, excess) end
 
 ---@class bosl.rounding_cylinder_mask.args
+---@field [1] any `r`
+---@field [2] any `rounding`
+---@field [3] any `d`
 ---@field r? any Radius of cylinder.
 ---@field rounding? any Radius of the edge rounding.
 ---@field d? any Diameter of cylinder.
@@ -15509,6 +17770,18 @@ function bosl.rounding_corner_mask(r, ang, d, style, excess) end
 function bosl.rounding_cylinder_mask(r, rounding, d) end
 
 ---@class bosl.rounding_edge_mask.args
+---@field [1] any `l`
+---@field [2] any `r`
+---@field [3] any `ang`
+---@field [4] any `r1`
+---@field [5] any `r2`
+---@field [6] any `excess`
+---@field [7] any `d1`
+---@field [8] any `d2`
+---@field [9] any `d`
+---@field [10] any `length`
+---@field [11] any `h`
+---@field [12] any `height`
 ---@field l? any Length of mask.  Default: $edge_length if defined
 ---@field r? any Radius of the rounding.
 ---@field ang? any Angle between faces for rounding.  Default: $edge_angle if defined, otherwise 90
@@ -15562,6 +17835,10 @@ function bosl.rounding_cylinder_mask(r, rounding, d) end
 function bosl.rounding_edge_mask(l, r, ang, r1, r2, excess, d1, d2, d, length, h, height) end
 
 ---@class bosl.rounding_hole_mask.args
+---@field [1] any `r`
+---@field [2] any `rounding`
+---@field [3] any `excess`
+---@field [4] any `d`
 ---@field r? any Radius of hole.
 ---@field rounding? any Radius of the rounding.
 ---@field excess? any The extra thickness of the mask.  Default: `0.1`.
@@ -15589,6 +17866,17 @@ function bosl.rounding_edge_mask(l, r, ang, r1, r2, excess, d1, d2, d, length, h
 function bosl.rounding_hole_mask(r, rounding, excess, d) end
 
 ---@class bosl.ruler.args
+---@field [1] any `length`
+---@field [2] any `width`
+---@field [3] any `thickness`
+---@field [4] any `depth`
+---@field [5] any `labels`
+---@field [6] any `pipscale`
+---@field [7] any `maxscale`
+---@field [8] any `colors`
+---@field [9] any `alpha`
+---@field [10] any `unit`
+---@field [11] any `inch`
 ---@field length? any length of the ruler.  Default 100
 ---@field width? any width of the ruler.  Default: size of the largest unit division
 ---@field thickness? any thickness of the ruler. Default: 1
@@ -15628,6 +17916,9 @@ function bosl.rounding_hole_mask(r, rounding, excess, d) end
 function bosl.ruler(length, width, thickness, depth, labels, pipscale, maxscale, colors, alpha, unit, inch) end
 
 ---@class bosl.scale.args
+---@field [1] any `v`
+---@field [2] any `cp`
+---@field [3] any `p`
 ---@field v? any Either a numeric uniform scaling factor, or a list of [X,Y,Z] scaling factors.  Default: 1
 ---@field cp? any If given, centers the scaling on the point `cp`.
 ---@field p? any If called as a function, the point or list of points to scale.
@@ -16029,6 +18320,7 @@ function bosl.shell2d(args) end
 function bosl.shoulder_screw(args) end
 
 ---@class bosl.show_all.args
+---@field [1] any `shapes`
 ---@field shapes? any 
 
 ---Shows all children and clears tags.
@@ -16043,6 +18335,10 @@ function bosl.shoulder_screw(args) end
 function bosl.show_all(shapes) end
 
 ---@class bosl.show_anchors.args
+---@field [1] any `desc`
+---@field [2] any `s`
+---@field [3] any `std`
+---@field [4] any `custom`
 ---@field desc? any 
 ---@field s? any Length of anchor arrows.
 ---@field std? any If true show standard anchors.  Default: true
@@ -16082,6 +18378,8 @@ function bosl.show_anchors(desc, s, std, custom) end
 function bosl.show_int(...) end
 
 ---@class bosl.show_only.args
+---@field [1] any `shapes`
+---@field [2] any `tags`
 ---@field shapes? any 
 ---@field tags? any 
 
@@ -16103,6 +18401,9 @@ function bosl.show_int(...) end
 function bosl.show_only(shapes, tags) end
 
 ---@class bosl.show_transform_list.args
+---@field [1] any `tlist`
+---@field [2] any `s`
+---@field [3] any `color`
 ---@field tlist? any 
 ---@field s? any Length of the {{generic_airplane()}}.  Default: 5
 ---@field color? any 
@@ -16159,6 +18460,19 @@ function bosl.shuffle(list, seed) end
 function bosl.sinh(x) end
 
 ---@class bosl.skew.args
+---@field [1] any `p`
+---@field [2] any `sxy`
+---@field [3] any `sxz`
+---@field [4] any `syx`
+---@field [5] any `syz`
+---@field [6] any `szx`
+---@field [7] any `szy`
+---@field [8] any `axy`
+---@field [9] any `axz`
+---@field [10] any `ayx`
+---@field [11] any `ayz`
+---@field [12] any `azx`
+---@field [13] any `azy`
 ---@field p? any If given, the point, path, patch, or VNF to skew.  Function use only.
 ---@field sxy? any Skew factor multiplier for skewing along the X axis as you get farther from the Y axis.  Default: 0
 ---@field sxz? any Skew factor multiplier for skewing along the X axis as you get farther from the Z axis.  Default: 0
@@ -16210,6 +18524,20 @@ function bosl.sinh(x) end
 function bosl.skew(p, sxy, sxz, syx, syz, szx, szy, axy, axz, ayx, ayz, azx, azy) end
 
 ---@class bosl.skin.args
+---@field [1] any `profiles`
+---@field [2] any `slices`
+---@field [3] any `refine`
+---@field [4] any `method`
+---@field [5] any `sampling`
+---@field [6] any `caps`
+---@field [7] any `closed`
+---@field [8] any `z`
+---@field [9] any `style`
+---@field [10] any `anchor`
+---@field [11] any `cp`
+---@field [12] any `spin`
+---@field [13] any `orient`
+---@field [14] any `atype`
 ---@field profiles? any list of 2d or 3d profiles to be skinned.  (If 2d must also give `z`.)
 ---@field slices? any scalar or vector number of slices to insert between each pair of profiles.  Set to zero to use only the profiles you provided.  Recommend starting with a value around 10.
 ---@field refine? any resample profiles to this number of points per edge.  Can be a list to give a refinement for each profile.  Recommend using a value above 10 when using the "distance" or "fast_distance" methods.  Default: 1.
@@ -16414,6 +18742,16 @@ function bosl.slice(list, start, end_) end
 function bosl.slice_profiles(profiles, slices, closed) end
 
 ---@class bosl.slider.args
+---@field [1] any `h`
+---@field [2] any `l`
+---@field [3] any `w`
+---@field [4] any `wall`
+---@field [5] any `base`
+---@field [6] any `ang`
+---@field [7] any `anchor`
+---@field [8] any `spin`
+---@field [9] any `orient`
+---@field [10] any `fn`
 ---@field h? any Height of slider.
 ---@field l? any Length (long axis) of slider.
 ---@field w? any Width of slider.
@@ -16502,6 +18840,15 @@ function bosl.slider(h, l, w, wall, base, ang, anchor, spin, orient, fn) end
 function bosl.smooth_path(path, tangents, size, relsize, method, splinesteps, uniform, closed) end
 
 ---@class bosl.snap_lock.args
+---@field [1] any `thick`
+---@field [2] any `snaplen`
+---@field [3] any `snapdiam`
+---@field [4] any `layerheight`
+---@field [5] any `foldangle`
+---@field [6] any `hingegap`
+---@field [7] any `anchor`
+---@field [8] any `spin`
+---@field [9] any `orient`
 ---@field thick? any Thickness in mm of the material to make the hinge in.
 ---@field snaplen? any Length of locking snaps.
 ---@field snapdiam? any Diameter/width of locking snaps.
@@ -16536,6 +18883,65 @@ function bosl.smooth_path(path, tangents, size, relsize, method, splinesteps, un
 function bosl.snap_lock(thick, snaplen, snapdiam, layerheight, foldangle, hingegap, anchor, spin, orient) end
 
 ---@class bosl.snap_pin.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -16683,6 +19089,16 @@ function bosl.snap_lock(thick, snaplen, snapdiam, layerheight, foldangle, hingeg
 function bosl.snap_pin(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.snap_pin_socket.args
+---@field [1] any `size`
+---@field [2] any `l`
+---@field [3] any `d`
+---@field [4] any `length`
+---@field [5] any `r`
+---@field [6] any `nub_depth`
+---@field [7] any `anchor`
+---@field [8] any `spin`
+---@field [9] any `orient`
+---@field [10] any `fn`
 ---@field size? any text string to select from a list of predefined sizes, one of "standard", "medium", "small", or "tiny".
 ---@field l? any length of the pin
 ---@field d? any diameter of the pin
@@ -16729,6 +19145,15 @@ function bosl.snap_pin(size, h, l, w, d, od, id, length, width, height, thicknes
 function bosl.snap_pin_socket(size, l, d, length, r, nub_depth, anchor, spin, orient, fn) end
 
 ---@class bosl.snap_socket.args
+---@field [1] any `thick`
+---@field [2] any `snaplen`
+---@field [3] any `snapdiam`
+---@field [4] any `layerheight`
+---@field [5] any `foldangle`
+---@field [6] any `hingegap`
+---@field [7] any `anchor`
+---@field [8] any `spin`
+---@field [9] any `orient`
 ---@field thick? any Thickness in mm of the material to make the hinge in.
 ---@field snaplen? any Length of locking snaps.
 ---@field snapdiam? any Diameter/width of locking snaps.
@@ -16763,6 +19188,17 @@ function bosl.snap_pin_socket(size, l, d, length, r, nub_depth, anchor, spin, or
 function bosl.snap_socket(thick, snaplen, snapdiam, layerheight, foldangle, hingegap, anchor, spin, orient) end
 
 ---@class bosl.sp_cap.args
+---@field [1] any `diam`
+---@field [2] any `type`
+---@field [3] any `wall`
+---@field [4] any `style`
+---@field [5] any `top_adj`
+---@field [6] any `bot_adj`
+---@field [7] any `texture`
+---@field [8] any `height`
+---@field [9] any `anchor`
+---@field [10] any `spin`
+---@field [11] any `orient`
 ---@field diam? any nominal outer diameter of threads
 ---@field type? any thread type, one of 400, 410 and 415
 ---@field wall? any wall thickness
@@ -16839,6 +19275,12 @@ function bosl.sp_cap(diam, type, wall, style, top_adj, bot_adj, texture, height,
 function bosl.sp_diameter(diam, type) end
 
 ---@class bosl.sp_neck.args
+---@field [1] any `id`
+---@field [2] any `wall`
+---@field [3] any `anchor`
+---@field [4] any `spin`
+---@field [5] any `orient`
+---@field [6] any `fn`
 ---@field id? any inner diameter
 ---@field wall? any wall thickness
 ---@field anchor? any Translate so anchor point is at origin (0,0,0).  See [anchor](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-anchor).  Default: `CENTER`
@@ -16875,6 +19317,20 @@ function bosl.sp_diameter(diam, type) end
 function bosl.sp_neck(id, wall, anchor, spin, orient, fn) end
 
 ---@class bosl.sparse_cuboid.args
+---@field [1] any `size`
+---@field [2] any `dir`
+---@field [3] any `strut`
+---@field [4] any `maxang`
+---@field [5] any `max_bridge`
+---@field [6] any `chamfer`
+---@field [7] any `rounding`
+---@field [8] any `edges`
+---@field [9] any `except`
+---@field [10] any `except_edges`
+---@field [11] any `trimcorners`
+---@field [12] any `anchor`
+---@field [13] any `spin`
+---@field [14] any `orient`
 ---@field size? any The size of sparse wall, a number or length 3 vector.
 ---@field dir? any direction of holes through the cuboid, must be a vector parallel to the X, Y or Z axes, or one of "X", "Y" or "Z".  Default: "Y"
 ---@field strut? any the width of the cross-braces. Default: 5
@@ -16923,6 +19379,65 @@ function bosl.sp_neck(id, wall, anchor, spin, orient, fn) end
 function bosl.sparse_cuboid(size, dir, strut, maxang, max_bridge, chamfer, rounding, edges, except, except_edges, trimcorners, anchor, spin, orient) end
 
 ---@class bosl.sparse_strut.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -17047,6 +19562,65 @@ function bosl.sparse_cuboid(size, dir, strut, maxang, max_bridge, chamfer, round
 function bosl.sparse_strut(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.sparse_strut3d.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -17171,6 +19745,15 @@ function bosl.sparse_strut(size, h, l, w, d, od, id, length, width, height, thic
 function bosl.sparse_strut3d(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.sparse_wall.args
+---@field [1] any `h`
+---@field [2] any `l`
+---@field [3] any `thick`
+---@field [4] any `maxang`
+---@field [5] any `strut`
+---@field [6] any `max_bridge`
+---@field [7] any `anchor`
+---@field [8] any `spin`
+---@field [9] any `orient`
 ---@field h? any height of strut wall.
 ---@field l? any length of strut wall.
 ---@field thick? any thickness of strut wall.
@@ -17206,6 +19789,12 @@ function bosl.sparse_strut3d(size, h, l, w, d, od, id, length, width, height, th
 function bosl.sparse_wall(h, l, thick, maxang, strut, max_bridge, anchor, spin, orient) end
 
 ---@class bosl.sparse_wall2d.args
+---@field [1] any `size`
+---@field [2] any `maxang`
+---@field [3] any `strut`
+---@field [4] any `max_bridge`
+---@field [5] any `anchor`
+---@field [6] any `spin`
 ---@field size? any The `[X,Y]` size of the outer rectangle.
 ---@field maxang? any maximum overhang angle of cross-braces.
 ---@field strut? any the width of the cross-braces.
@@ -17235,6 +19824,11 @@ function bosl.sparse_wall(h, l, thick, maxang, strut, max_bridge, anchor, spin, 
 function bosl.sparse_wall2d(size, maxang, strut, max_bridge, anchor, spin) end
 
 ---@class bosl.sphere.args
+---@field [1] any `r`
+---@field [2] any `d`
+---@field [3] any `anchor`
+---@field [4] any `spin`
+---@field [5] any `orient`
 ---@field r? any Radius of the sphere.
 ---@field d? any Diameter of the sphere.
 ---@field anchor? any Translate so anchor point is at origin (0,0,0).  See [anchor](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-anchor).  Default: `CENTER`
@@ -17265,6 +19859,13 @@ function bosl.sparse_wall2d(size, maxang, strut, max_bridge, anchor, spin) end
 function bosl.sphere(r, d, anchor, spin, orient) end
 
 ---@class bosl.sphere_copies.args
+---@field [1] any `n`
+---@field [2] any `r`
+---@field [3] any `d`
+---@field [4] any `cone_ang`
+---@field [5] any `scale`
+---@field [6] any `perp`
+---@field [7] any `p`
 ---@field n? any How many copies to evenly spread over the surface.
 ---@field r? any Radius of the sphere to distribute over
 ---@field d? any Diameter of the sphere to distribute over
@@ -17408,6 +20009,23 @@ function bosl.spherical_to_xyz(r, theta, phi) end
 function bosl.spheroid(args) end
 
 ---@class bosl.spiral_sweep.args
+---@field [1] any `poly`
+---@field [2] any `h`
+---@field [3] any `r`
+---@field [4] any `turns`
+---@field [5] any `taper`
+---@field [6] any `r1`
+---@field [7] any `r2`
+---@field [8] any `d`
+---@field [9] any `d1`
+---@field [10] any `d2`
+---@field [11] any `internal`
+---@field [12] any `height`
+---@field [13] any `l`
+---@field [14] any `length`
+---@field [15] any `anchor`
+---@field [16] any `spin`
+---@field [17] any `orient`
 ---@field poly? any Array of points of a polygon path, to be extruded.
 ---@field h? any height of the spiral extrusion path
 ---@field r? any Radius of the spiral extrusion path
@@ -17520,6 +20138,27 @@ function bosl.split_path_at_self_crossings(path, closed, eps) end
 function bosl.split_region_at_region_crossings(region1, region2, closed1, closed2, eps) end
 
 ---@class bosl.spur_gear.args
+---@field [1] any `circ_pitch`
+---@field [2] any `teeth`
+---@field [3] any `thickness`
+---@field [4] any `shaft_diam`
+---@field [5] any `hide`
+---@field [6] any `pressure_angle`
+---@field [7] any `clearance`
+---@field [8] any `backlash`
+---@field [9] any `helical`
+---@field [10] any `slices`
+---@field [11] any `internal`
+---@field [12] any `profile_shift`
+---@field [13] any `shorten`
+---@field [14] any `mod`
+---@field [15] any `diam_pitch`
+---@field [16] any `gear_spin`
+---@field [17] any `atype`
+---@field [18] any `anchor`
+---@field [19] any `spin`
+---@field [20] any `orient`
+---@field [21] any `fn`
 ---@field circ_pitch? any The circular pitch, the distance between teeth centers around the pitch circle.
 ---@field teeth? any Total number of teeth around the entire perimeter
 ---@field thickness? any Thickness of gear.  Default: 10
@@ -17619,6 +20258,25 @@ function bosl.split_region_at_region_crossings(region1, region2, closed1, closed
 function bosl.spur_gear(circ_pitch, teeth, thickness, shaft_diam, hide, pressure_angle, clearance, backlash, helical, slices, internal, profile_shift, shorten, mod, diam_pitch, gear_spin, atype, anchor, spin, orient, fn) end
 
 ---@class bosl.spur_gear2d.args
+---@field [1] any `circ_pitch`
+---@field [2] any `teeth`
+---@field [3] any `shaft_diam`
+---@field [4] any `hide`
+---@field [5] any `pressure_angle`
+---@field [6] any `clearance`
+---@field [7] any `backlash`
+---@field [8] any `helical`
+---@field [9] any `internal`
+---@field [10] any `profile_shift`
+---@field [11] any `shorten`
+---@field [12] any `mod`
+---@field [13] any `diam_pitch`
+---@field [14] any `gear_spin`
+---@field [15] any `atype`
+---@field [16] any `anchor`
+---@field [17] any `spin`
+---@field [18] any `orient`
+---@field [19] any `fn`
 ---@field circ_pitch? any The circular pitch, the distance between teeth centers around the pitch circle.
 ---@field teeth? any Total number of teeth around the spur gear.
 ---@field shaft_diam? any If given, the diameter of the central shaft hole.
@@ -17716,6 +20374,10 @@ function bosl.spur_gear2d(circ_pitch, teeth, shaft_diam, hide, pressure_angle, c
 function bosl.sqr(x) end
 
 ---@class bosl.square.args
+---@field [1] any `size`
+---@field [2] any `center`
+---@field [3] any `anchor`
+---@field [4] any `spin`
 ---@field size? any The size of the square to create.  If given as a scalar, both X and Y will be the same size.
 ---@field center? any If given and true, overrides `anchor` to be `CENTER`.  If given and false, overrides `anchor` to be `FRONT+LEFT`.
 ---@field anchor? any Translate so anchor point is at origin (0,0,0).  See [anchor](https://github.com/BelfrySCAD/BOSL2/wiki/attachments.scad#subsection-anchor).  Default: `CENTER`
@@ -17743,6 +20405,22 @@ function bosl.sqr(x) end
 function bosl.square(size, center, anchor, spin) end
 
 ---@class bosl.square_threaded_nut.args
+---@field [1] any `nutwidth`
+---@field [2] any `id`
+---@field [3] any `h`
+---@field [4] any `pitch`
+---@field [5] any `left_handed`
+---@field [6] any `starts`
+---@field [7] any `bevel`
+---@field [8] any `bevang`
+---@field [9] any `ibevel`
+---@field [10] any `thickness`
+---@field [11] any `height`
+---@field [12] any `l`
+---@field [13] any `shape`
+---@field [14] any `anchor`
+---@field [15] any `spin`
+---@field [16] any `orient`
 ---@field nutwidth? any diameter of the nut.
 ---@field id? any inner diameter of threaded hole, measured from bottom of threads
 ---@field h? any height/thickness of nut.
@@ -17791,6 +20469,30 @@ function bosl.square(size, center, anchor, spin) end
 function bosl.square_threaded_nut(nutwidth, id, h, pitch, left_handed, starts, bevel, bevang, ibevel, thickness, height, l, shape, anchor, spin, orient) end
 
 ---@class bosl.square_threaded_rod.args
+---@field [1] any `d`
+---@field [2] any `l`
+---@field [3] any `pitch`
+---@field [4] any `left_handed`
+---@field [5] any `bevel`
+---@field [6] any `bevel1`
+---@field [7] any `bevel2`
+---@field [8] any `blunt_start`
+---@field [9] any `blunt_start1`
+---@field [10] any `blunt_start2`
+---@field [11] any `lead_in`
+---@field [12] any `lead_in1`
+---@field [13] any `lead_in2`
+---@field [14] any `lead_in_shape`
+---@field [15] any `starts`
+---@field [16] any `internal`
+---@field [17] any `d1`
+---@field [18] any `d2`
+---@field [19] any `length`
+---@field [20] any `h`
+---@field [21] any `height`
+---@field [22] any `anchor`
+---@field [23] any `spin`
+---@field [24] any `orient`
 ---@field d? any Outer diameter of threaded rod.
 ---@field l? any Length of threaded rod.
 ---@field pitch? any Thread spacing.
@@ -17900,6 +20602,9 @@ function bosl.square_threaded_rod(d, l, pitch, left_handed, bevel, bevel1, bevel
 function bosl.squircle(args) end
 
 ---@class bosl.squircle_radius_fg.args
+---@field [1] any `squareness`
+---@field [2] any `r`
+---@field [3] any `angle`
 ---@field squareness? any 
 ---@field r? any 
 ---@field angle? any 
@@ -17912,6 +20617,9 @@ function bosl.squircle(args) end
 function bosl.squircle_radius_fg(squareness, r, angle) end
 
 ---@class bosl.squircle_radius_se.args
+---@field [1] any `n`
+---@field [2] any `r`
+---@field [3] any `angle`
 ---@field n? any 
 ---@field r? any 
 ---@field angle? any 
@@ -17959,6 +20667,13 @@ function bosl.squircle_radius_se(n, r, angle) end
 function bosl.star(args) end
 
 ---@class bosl.stroke.args
+---@field [1] any `path`
+---@field [2] any `width`
+---@field [3] any `closed`
+---@field [4] any `endcaps`
+---@field [5] any `joints`
+---@field [6] any `dots`
+---@field [7] any `color`
 ---@field path? any The path to draw along.
 ---@field width? any The width of the line to draw.  If given as a list of widths, (one for each path point), draws the line with varying thickness to each point.
 ---@field closed? any If true, draw an additional line from the end of the path to the start.
@@ -18187,6 +20902,11 @@ function bosl.sum_of_sines(a, sines) end
 function bosl.supershape(args) end
 
 ---@class bosl.sweep.args
+---@field [1] any `shape`
+---@field [2] any `transforms`
+---@field [3] any `closed`
+---@field [4] any `caps`
+---@field [5] any `style`
 ---@field shape? any 2d path or region, describing the shape to be swept.
 ---@field transforms? any list of 4x4 matrices to apply
 ---@field closed? any set to true to form a closed (torus) model.  Default: false
@@ -18226,6 +20946,15 @@ function bosl.supershape(args) end
 function bosl.sweep(shape, transforms, closed, caps, style) end
 
 ---@class bosl.sweep_attach.args
+---@field [1] any `parent`
+---@field [2] any `child`
+---@field [3] any `frac`
+---@field [4] any `idx`
+---@field [5] any `pathlen`
+---@field [6] any `spin`
+---@field [7] any `overlap`
+---@field [8] any `atype`
+---@field [9] any `cp`
 ---@field parent? any 
 ---@field child? any 
 ---@field frac? any position along the path_sweep path as a fraction of total length
@@ -18289,6 +21018,7 @@ function bosl.sweep(shape, transforms, closed, caps, style) end
 function bosl.sweep_attach(parent, child, frac, idx, pathlen, spin, overlap, atype, cp) end
 
 ---@class bosl.tag.args
+---@field [1] any `tag`
 ---@field tag? any tag string, which must not contain any spaces.
 
 ---Assigns a tag to an object
@@ -18312,6 +21042,9 @@ function bosl.sweep_attach(parent, child, frac, idx, pathlen, spin, overlap, aty
 function bosl.tag(tag) end
 
 ---@class bosl.tag_conv_hull.args
+---@field [1] any `shapes`
+---@field [2] any `tag`
+---@field [3] any `keep`
 ---@field shapes? any 
 ---@field tag? any Tag string to apply to this convex hull object.  Default: `""` (no tag)
 ---@field keep? any String containing space delimited set of tag names of children to keep out of the hull.  Default: "keep"
@@ -18340,6 +21073,10 @@ function bosl.tag(tag) end
 function bosl.tag_conv_hull(shapes, tag, keep) end
 
 ---@class bosl.tag_diff.args
+---@field [1] any `shapes`
+---@field [2] any `tag`
+---@field [3] any `remove`
+---@field [4] any `keep`
 ---@field shapes? any 
 ---@field tag? any Tag string to apply to this difference object.  Default: `""` (no tag)
 ---@field remove? any String containing space delimited set of tag names of children to difference away.  Default: `"remove"`
@@ -18370,6 +21107,10 @@ function bosl.tag_conv_hull(shapes, tag, keep) end
 function bosl.tag_diff(shapes, tag, remove, keep) end
 
 ---@class bosl.tag_intersect.args
+---@field [1] any `shapes`
+---@field [2] any `tag`
+---@field [3] any `intersect`
+---@field [4] any `keep`
 ---@field shapes? any 
 ---@field tag? any Tag to set for the intersection.  Default: `""` (no tag)
 ---@field intersect? any String containing space delimited set of tag names of children to intersect.  Default: "intersect"
@@ -18400,6 +21141,8 @@ function bosl.tag_diff(shapes, tag, remove, keep) end
 function bosl.tag_intersect(shapes, tag, intersect, keep) end
 
 ---@class bosl.tag_scope.args
+---@field [1] any `shapes`
+---@field [2] any `scope`
 ---@field shapes? any 
 ---@field scope? any 
 
@@ -18425,6 +21168,7 @@ function bosl.tag_intersect(shapes, tag, intersect, keep) end
 function bosl.tag_scope(shapes, scope) end
 
 ---@class bosl.tag_this.args
+---@field [1] any `tag`
 ---@field tag? any tag string, which must not contain any spaces.
 
 ---Assigns a tag to an object at the current level only.
@@ -18541,6 +21285,10 @@ function bosl.teardrop(args) end
 function bosl.teardrop2d(args) end
 
 ---@class bosl.teardrop_corner_mask.args
+---@field [1] any `r`
+---@field [2] any `angle`
+---@field [3] any `excess`
+---@field [4] any `d`
 ---@field r? any Radius of the mask rounding.
 ---@field angle? any Maximum angle from vertical. Default: 45
 ---@field excess? any Excess mask size.  Default: 0.1
@@ -18565,6 +21313,14 @@ function bosl.teardrop2d(args) end
 function bosl.teardrop_corner_mask(r, angle, excess, d) end
 
 ---@class bosl.teardrop_edge_mask.args
+---@field [1] any `l`
+---@field [2] any `r`
+---@field [3] any `angle`
+---@field [4] any `excess`
+---@field [5] any `d`
+---@field [6] any `h`
+---@field [7] any `height`
+---@field [8] any `length`
 ---@field l? any length of mask
 ---@field r? any Radius of the mask rounding.
 ---@field angle? any Maximum angle from vertical. Default: 45
@@ -18597,6 +21353,17 @@ function bosl.teardrop_corner_mask(r, angle, excess, d) end
 function bosl.teardrop_edge_mask(l, r, angle, excess, d, h, height, length) end
 
 ---@class bosl.text.args
+---@field [1] any `text`
+---@field [2] any `size`
+---@field [3] any `font`
+---@field [4] any `halign`
+---@field [5] any `valign`
+---@field [6] any `spacing`
+---@field [7] any `direction`
+---@field [8] any `language`
+---@field [9] any `script`
+---@field [10] any `anchor`
+---@field [11] any `spin`
 ---@field text? any Text to create.
 ---@field size? any The font will be created at this size divided by 0.72.   Default: 10
 ---@field font? any Font to use.  Default: "Liberation Sans" (standard OpenSCAD default)
@@ -18734,6 +21501,16 @@ function bosl.text3d(args) end
 function bosl.texture(tex, n, border, gap, roughness, inset) end
 
 ---@class bosl.thinning_triangle.args
+---@field [1] any `h`
+---@field [2] any `l`
+---@field [3] any `thick`
+---@field [4] any `wall`
+---@field [5] any `strut`
+---@field [6] any `ang`
+---@field [7] any `anchor`
+---@field [8] any `spin`
+---@field [9] any `orient`
+---@field [10] any `fn`
 ---@field h? any height of wall.
 ---@field l? any length of wall.
 ---@field thick? any thickness of wall.
@@ -18771,6 +21548,16 @@ function bosl.texture(tex, n, border, gap, roughness, inset) end
 function bosl.thinning_triangle(h, l, thick, wall, strut, ang, anchor, spin, orient, fn) end
 
 ---@class bosl.thinning_wall.args
+---@field [1] any `h`
+---@field [2] any `l`
+---@field [3] any `thick`
+---@field [4] any `wall`
+---@field [5] any `strut`
+---@field [6] any `ang`
+---@field [7] any `anchor`
+---@field [8] any `spin`
+---@field [9] any `orient`
+---@field [10] any `fn`
 ---@field h? any Height of wall.
 ---@field l? any Length of wall.  If given as a vector of two numbers, specifies bottom and top lengths, respectively.
 ---@field thick? any Thickness of wall.
@@ -18808,6 +21595,22 @@ function bosl.thinning_triangle(h, l, thick, wall, strut, ang, anchor, spin, ori
 function bosl.thinning_wall(h, l, thick, wall, strut, ang, anchor, spin, orient, fn) end
 
 ---@class bosl.thread_helix.args
+---@field [1] any `d`
+---@field [2] any `pitch`
+---@field [3] any `thread_depth`
+---@field [4] any `flank_angle`
+---@field [5] any `turns`
+---@field [6] any `starts`
+---@field [7] any `left_handed`
+---@field [8] any `internal`
+---@field [9] any `d1`
+---@field [10] any `d2`
+---@field [11] any `profile`
+---@field [12] any `thread_angle`
+---@field [13] any `r`
+---@field [14] any `anchor`
+---@field [15] any `spin`
+---@field [16] any `orient`
 ---@field d? any Base diameter of threads.  Default: 10
 ---@field pitch? any Distance between threads.  Default: 2
 ---@field thread_depth? any Depth of threads from top to bottom.
@@ -18911,6 +21714,22 @@ function bosl.thread_helix(d, pitch, thread_depth, flank_angle, turns, starts, l
 function bosl.thread_specification(d, pitch, internal, slop) end
 
 ---@class bosl.threaded_nut.args
+---@field [1] any `nutwidth`
+---@field [2] any `id`
+---@field [3] any `h`
+---@field [4] any `pitch`
+---@field [5] any `left_handed`
+---@field [6] any `starts`
+---@field [7] any `bevel`
+---@field [8] any `bevang`
+---@field [9] any `ibevel`
+---@field [10] any `thickness`
+---@field [11] any `height`
+---@field [12] any `l`
+---@field [13] any `shape`
+---@field [14] any `anchor`
+---@field [15] any `spin`
+---@field [16] any `orient`
 ---@field nutwidth? any flat to flat width of nut
 ---@field id? any inner diameter of threaded hole, measured from bottom of threads
 ---@field h? any height/thickness of nut.
@@ -18960,6 +21779,30 @@ function bosl.thread_specification(d, pitch, internal, slop) end
 function bosl.threaded_nut(nutwidth, id, h, pitch, left_handed, starts, bevel, bevang, ibevel, thickness, height, l, shape, anchor, spin, orient) end
 
 ---@class bosl.threaded_rod.args
+---@field [1] any `d`
+---@field [2] any `l`
+---@field [3] any `pitch`
+---@field [4] any `left_handed`
+---@field [5] any `bevel`
+---@field [6] any `bevel1`
+---@field [7] any `bevel2`
+---@field [8] any `blunt_start`
+---@field [9] any `blunt_start1`
+---@field [10] any `blunt_start2`
+---@field [11] any `lead_in`
+---@field [12] any `lead_in1`
+---@field [13] any `lead_in2`
+---@field [14] any `lead_in_shape`
+---@field [15] any `starts`
+---@field [16] any `internal`
+---@field [17] any `d1`
+---@field [18] any `d2`
+---@field [19] any `length`
+---@field [20] any `h`
+---@field [21] any `height`
+---@field [22] any `anchor`
+---@field [23] any `spin`
+---@field [24] any `orient`
 ---@field d? any Outer diameter of threaded rod, or a triplet of [d_min, d_pitch, d_major].
 ---@field l? any length of threaded rod.
 ---@field pitch? any Length between threads.
@@ -19029,6 +21872,10 @@ function bosl.threaded_nut(nutwidth, id, h, pitch, left_handed, starts, bevel, b
 function bosl.threaded_rod(d, l, pitch, left_handed, bevel, bevel1, bevel2, blunt_start, blunt_start1, blunt_start2, lead_in, lead_in1, lead_in2, lead_in_shape, starts, internal, d1, d2, length, h, height, anchor, spin, orient) end
 
 ---@class bosl.tilt.args
+---@field [1] any `to`
+---@field [2] any `cp`
+---@field [3] any `reverse`
+---@field [4] any `p`
 ---@field to? any Target vector for vector-based rotations.
 ---@field cp? any centerpoint to tilt/rotate around. Default: [0,0,0]
 ---@field reverse? any If true, exactly reverses the rotation.  Default: false
@@ -19066,6 +21913,9 @@ function bosl.threaded_rod(d, l, pitch, left_handed, bevel, bevel1, bevel2, blun
 function bosl.tilt(to, cp, reverse, p) end
 
 ---@class bosl.top_half.args
+---@field [1] any `s`
+---@field [2] any `z`
+---@field [3] any `p`
 ---@field s? any Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
 ---@field z? any The Z coordinate of the cut-plane.  Default: 0
 ---@field p? any VNF, region or path to slice (function version)
@@ -19179,6 +22029,12 @@ function bosl.torx_diam(size) end
 function bosl.torx_info(size) end
 
 ---@class bosl.torx_mask.args
+---@field [1] any `size`
+---@field [2] any `l`
+---@field [3] any `center`
+---@field [4] any `anchor`
+---@field [5] any `spin`
+---@field [6] any `orient`
 ---@field size? any Torx size.
 ---@field l? any Length of bit.
 ---@field center? any If true, centers mask vertically.
@@ -19205,6 +22061,7 @@ function bosl.torx_info(size) end
 function bosl.torx_mask(size, l, center, anchor, spin, orient) end
 
 ---@class bosl.torx_mask2d.args
+---@field [1] any `size`
 ---@field size? any Torx size.
 
 ---Creates the 2D cross section for a torx drive recess.
@@ -19221,6 +22078,8 @@ function bosl.torx_mask(size, l, center, anchor, spin, orient) end
 function bosl.torx_mask2d(size) end
 
 ---@class bosl.translate.args
+---@field [1] any `v`
+---@field [2] any `p`
 ---@field v? any An [X,Y,Z] vector to translate by.  For function form with `p` a point list or VNF, can be "centroid", "mean" or "box".
 ---@field p? any Either a point, or a list of points to be translated when used as a function.
 
@@ -19303,6 +22162,25 @@ function bosl.transpose(M, reverse) end
 function bosl.trapezoid(args) end
 
 ---@class bosl.trapezoidal_threaded_nut.args
+---@field [1] any `nutwidth`
+---@field [2] any `id`
+---@field [3] any `h`
+---@field [4] any `pitch`
+---@field [5] any `thread_angle`
+---@field [6] any `flank_angle`
+---@field [7] any `thread_depth`
+---@field [8] any `left_handed`
+---@field [9] any `starts`
+---@field [10] any `bevel`
+---@field [11] any `bevang`
+---@field [12] any `ibevel`
+---@field [13] any `thickness`
+---@field [14] any `height`
+---@field [15] any `l`
+---@field [16] any `shape`
+---@field [17] any `anchor`
+---@field [18] any `spin`
+---@field [19] any `orient`
 ---@field nutwidth? any flat to flat width of nut
 ---@field id? any inner diameter of threaded hole, measured from bottom of threads
 ---@field h? any height/thickness of nut.
@@ -19360,6 +22238,33 @@ function bosl.trapezoid(args) end
 function bosl.trapezoidal_threaded_nut(nutwidth, id, h, pitch, thread_angle, flank_angle, thread_depth, left_handed, starts, bevel, bevang, ibevel, thickness, height, l, shape, anchor, spin, orient) end
 
 ---@class bosl.trapezoidal_threaded_rod.args
+---@field [1] any `d`
+---@field [2] any `l`
+---@field [3] any `pitch`
+---@field [4] any `thread_angle`
+---@field [5] any `flank_angle`
+---@field [6] any `thread_depth`
+---@field [7] any `left_handed`
+---@field [8] any `bevel`
+---@field [9] any `bevel1`
+---@field [10] any `bevel2`
+---@field [11] any `blunt_start`
+---@field [12] any `blunt_start1`
+---@field [13] any `blunt_start2`
+---@field [14] any `lead_in`
+---@field [15] any `lead_in1`
+---@field [16] any `lead_in2`
+---@field [17] any `lead_in_shape`
+---@field [18] any `starts`
+---@field [19] any `internal`
+---@field [20] any `d1`
+---@field [21] any `d2`
+---@field [22] any `length`
+---@field [23] any `h`
+---@field [24] any `height`
+---@field [25] any `anchor`
+---@field [26] any `spin`
+---@field [27] any `orient`
 ---@field d? any Outer diameter of threaded rod.
 ---@field l? any Length of threaded rod.
 ---@field pitch? any Thread spacing.
@@ -19455,6 +22360,65 @@ function bosl.trapezoidal_threaded_rod(d, l, pitch, thread_angle, flank_angle, t
 function bosl.triplet(list, wrap) end
 
 ---@class bosl.tripod_mount.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -19877,6 +22841,8 @@ function bosl.union(...) end
 function bosl.unit(v, error) end
 
 ---@class bosl.up.args
+---@field [1] any `z`
+---@field [2] any `p`
 ---@field z? any Scalar amount to move up.
 ---@field p? any Either a point, or a list of points to be translated when used as a function.
 
@@ -19989,6 +22955,7 @@ function bosl.v_lookup(x, v) end
 function bosl.v_mul(v1, v2) end
 
 ---@class bosl.v_round.args
+---@field [1] any `v`
 ---@field v? any 
 
 ---@param v? any 
@@ -20341,6 +23308,7 @@ function bosl.vnf_from_region(region, transform, reverse, triangulate) end
 function bosl.vnf_halfspace(plane, vnf, closed, boundary) end
 
 ---@class bosl.vnf_hull.args
+---@field [1] any `fast`
 ---@field fast? any (module only) if input is a point list (not a VNF) use a fasterer cheat that may handle more points, but could emit warnings.  Ignored if input is a VNF.  Default: false.
 
 ---Compute convex hull of VNF or 3d path
@@ -20420,6 +23388,13 @@ function bosl.vnf_join(vnfs) end
 function bosl.vnf_merge_points(vnf, eps) end
 
 ---@class bosl.vnf_polyhedron.args
+---@field [1] any `vnf`
+---@field [2] any `convexity`
+---@field [3] any `cp`
+---@field [4] any `anchor`
+---@field [5] any `spin`
+---@field [6] any `orient`
+---@field [7] any `atype`
 ---@field vnf? any A VNF structure, or list of VNF structures.
 ---@field convexity? any Max number of times a line could intersect a wall of the shape.
 ---@field cp? any Centerpoint for determining intersection anchors or centering the shape.  Determines the base of the anchor vector.  Can be "centroid", "mean", "box" or a 3D point.  Default: "centroid"
@@ -20622,6 +23597,15 @@ function bosl.vnf_triangulate(vnf) end
 function bosl.vnf_unify_faces(vnf) end
 
 ---@class bosl.vnf_validate.args
+---@field [1] any `vnf`
+---@field [2] any `size`
+---@field [3] any `show_warns`
+---@field [4] any `check_isects`
+---@field [5] any `opacity`
+---@field [6] any `adjacent`
+---@field [7] any `label_verts`
+---@field [8] any `label_faces`
+---@field [9] any `wireframe`
 ---@field vnf? any The VNF to validate.
 ---@field size? any The width of the lines and diameter of points used to highlight edges and vertices.  Module only.  Default: 1
 ---@field show_warns? any If true show warnings for non-triangular faces.  Default: true
@@ -20730,6 +23714,8 @@ function bosl.vnf_vertices(vnf) end
 function bosl.vnf_volume(vnf) end
 
 ---@class bosl.vnf_wireframe.args
+---@field [1] any `vnf`
+---@field [2] any `width`
 ---@field vnf? any A VNF structure
 ---@field width? any width of the cylinders forming the wire frame.  Default: 1
 
@@ -20777,6 +23763,12 @@ function bosl.vnf_wireframe(vnf, width) end
 function bosl.wedge(args) end
 
 ---@class bosl.wire_bundle.args
+---@field [1] any `path`
+---@field [2] any `wires`
+---@field [3] any `wirediam`
+---@field [4] any `rounding`
+---@field [5] any `wirenum`
+---@field [6] any `corner_steps`
 ---@field path? any The 3D path that the wire bundle should follow.
 ---@field wires? any The number of wires in the wire bundle.
 ---@field wirediam? any The diameter of each wire in the bundle.
@@ -20807,6 +23799,65 @@ function bosl.wedge(args) end
 function bosl.wire_bundle(path, wires, wirediam, rounding, wirenum, corner_steps) end
 
 ---@class bosl.wiring.args
+---@field [1] any `size`
+---@field [2] any `h`
+---@field [3] any `l`
+---@field [4] any `w`
+---@field [5] any `d`
+---@field [6] any `od`
+---@field [7] any `id`
+---@field [8] any `length`
+---@field [9] any `width`
+---@field [10] any `height`
+---@field [11] any `thickness`
+---@field [12] any `thick`
+---@field [13] any `wall`
+---@field [14] any `strut`
+---@field [15] any `base`
+---@field [16] any `ang`
+---@field [17] any `angle`
+---@field [18] any `slide`
+---@field [19] any `n`
+---@field [20] any `r`
+---@field [21] any `extents`
+---@field [22] any `bracing`
+---@field [23] any `clipthick`
+---@field [24] any `shaft`
+---@field [25] any `shaft_len`
+---@field [26] any `depth`
+---@field [27] any `trade_size`
+---@field [28] any `tab`
+---@field [29] any `tabwall`
+---@field [30] any `max_bridge`
+---@field [31] any `wirediam`
+---@field [32] any `path`
+---@field [33] any `cubes`
+---@field [34] any `gaps`
+---@field [35] any `segs`
+---@field [36] any `offset`
+---@field [37] any `inner`
+---@field [38] any `arm_height`
+---@field [39] any `layerheight`
+---@field [40] any `foldangle`
+---@field [41] any `hingegap`
+---@field [42] any `neck_d`
+---@field [43] any `thread_od`
+---@field [44] any `support_d`
+---@field [45] any `pitch`
+---@field [46] any `tolerance`
+---@field [47] any `neck_od`
+---@field [48] any `texture`
+---@field [49] any `support`
+---@field [50] any `name`
+---@field [51] any `nub_depth`
+---@field [52] any `slot`
+---@field [53] any `compression`
+---@field [54] any `lev`
+---@field [55] any `anchor`
+---@field [56] any `spin`
+---@field [57] any `orient`
+---@field [58] any `fn`
+---@field [59] any `cone`
 ---@field size? any 
 ---@field h? any 
 ---@field l? any 
@@ -20931,6 +23982,20 @@ function bosl.wire_bundle(path, wires, wirediam, rounding, wirenum, corner_steps
 function bosl.wiring(size, h, l, w, d, od, id, length, width, height, thickness, thick, wall, strut, base, ang, angle, slide, n, r, extents, bracing, clipthick, shaft, shaft_len, depth, trade_size, tab, tabwall, max_bridge, wirediam, path, cubes, gaps, segs, offset, inner, arm_height, layerheight, foldangle, hingegap, neck_d, thread_od, support_d, pitch, tolerance, neck_od, texture, support, name, nub_depth, slot, compression, lev, anchor, spin, orient, fn, cone) end
 
 ---@class bosl.worm.args
+---@field [1] any `circ_pitch`
+---@field [2] any `pressure_angle`
+---@field [3] any `clearance`
+---@field [4] any `backlash`
+---@field [5] any `mod`
+---@field [6] any `diam_pitch`
+---@field [7] any `anchor`
+---@field [8] any `spin`
+---@field [9] any `orient`
+---@field [10] any `fn`
+---@field [11] any `starts`
+---@field [12] any `d`
+---@field [13] any `l`
+---@field [14] any `left_handed`
 ---@field circ_pitch? any The circular pitch, the distance between teeth centers around the pitch circle.  Default: 5
 ---@field pressure_angle? any Controls how straight or bulged the tooth sides are. In degrees. Default: 20
 ---@field clearance? any Clearance gap at the bottom of the inter-tooth valleys.  Default: module/4
@@ -21001,6 +24066,23 @@ function bosl.worm(circ_pitch, pressure_angle, clearance, backlash, mod, diam_pi
 function bosl.worm_dist(d, starts, teeth, mod, profile_shift, diam_pitch, circ_pitch, pressure_angle, backlash) end
 
 ---@class bosl.worm_gear.args
+---@field [1] any `circ_pitch`
+---@field [2] any `teeth`
+---@field [3] any `pressure_angle`
+---@field [4] any `clearance`
+---@field [5] any `backlash`
+---@field [6] any `slices`
+---@field [7] any `profile_shift`
+---@field [8] any `mod`
+---@field [9] any `diam_pitch`
+---@field [10] any `anchor`
+---@field [11] any `spin`
+---@field [12] any `orient`
+---@field [13] any `fn`
+---@field [14] any `worm_diam`
+---@field [15] any `worm_arc`
+---@field [16] any `crowning`
+---@field [17] any `left_handed`
 ---@field circ_pitch? any The circular pitch, the distance between teeth centers around the pitch circle.  Default: 5
 ---@field teeth? any Total number of teeth along the rack.  Default: 30
 ---@field pressure_angle? any Controls how straight or bulged the tooth sides are. In degrees. Default: 20
@@ -21078,6 +24160,11 @@ function bosl.worm_gear(circ_pitch, teeth, pressure_angle, clearance, backlash, 
 function bosl.worm_gear_thickness(circ_pitch, teeth, worm_diam, worm_arc, pressure_angle, crowning, clearance, diam_pitch, mod, pitch) end
 
 ---@class bosl.xcopies.args
+---@field [1] any `spacing`
+---@field [2] any `n`
+---@field [3] any `l`
+---@field [4] any `sp`
+---@field [5] any `p`
 ---@field spacing? any Given a scalar, specifies a uniform spacing between copies. Given a list of scalars, each one gives a specific position along the line. (Default: 1.0)
 ---@field n? any Number of copies to place. (Default: 2)
 ---@field l? any If given, the length to place copies over.
@@ -21156,6 +24243,9 @@ function bosl.xcopies(spacing, n, l, sp, p) end
 function bosl.xcyl(args) end
 
 ---@class bosl.xdistribute.args
+---@field [1] any `spacing`
+---@field [2] any `sizes`
+---@field [3] any `l`
 ---@field spacing? any spacing between each child. (Default: 10.0)
 ---@field sizes? any Array containing how much space each child will need.
 ---@field l? any Length to distribute copies along.
@@ -21182,6 +24272,8 @@ function bosl.xcyl(args) end
 function bosl.xdistribute(spacing, sizes, l) end
 
 ---@class bosl.xflip.args
+---@field [1] any `p`
+---@field [2] any `x`
 ---@field p? any If given, the point, path, patch, or VNF to mirror.  Function use only.
 ---@field x? any The X coordinate of the plane of reflection.  Default: 0
 
@@ -21210,6 +24302,9 @@ function bosl.xdistribute(spacing, sizes, l) end
 function bosl.xflip(p, x) end
 
 ---@class bosl.xflip_copy.args
+---@field [1] any `offset`
+---@field [2] any `x`
+---@field [3] any `p`
 ---@field offset? any Distance to offset children right, before copying.
 ---@field x? any The X coordinate of the mirroring plane.  Default: 0
 ---@field p? any Either a point, pointlist, VNF or Bezier patch to be translated when used as a function.
@@ -21236,6 +24331,8 @@ function bosl.xflip(p, x) end
 function bosl.xflip_copy(offset, x, p) end
 
 ---@class bosl.xmove.args
+---@field [1] any `x`
+---@field [2] any `p`
 ---@field x? any Scalar amount to move right.
 ---@field p? any Either a point, or a list of points to be translated when used as a function.
 
@@ -21260,6 +24357,9 @@ function bosl.xflip_copy(offset, x, p) end
 function bosl.xmove(x, p) end
 
 ---@class bosl.xrot.args
+---@field [1] any `a`
+---@field [2] any `p`
+---@field [3] any `cp`
 ---@field a? any angle to rotate by in degrees.
 ---@field p? any If called as a function, this contains data to rotate: a point, list of points, bezier patch or VNF.
 ---@field cp? any centerpoint to rotate around. Default: [0,0,0]
@@ -21290,6 +24390,14 @@ function bosl.xmove(x, p) end
 function bosl.xrot(a, p, cp) end
 
 ---@class bosl.xrot_copies.args
+---@field [1] any `rots`
+---@field [2] any `cp`
+---@field [3] any `n`
+---@field [4] any `sa`
+---@field [5] any `r`
+---@field [6] any `d`
+---@field [7] any `subrot`
+---@field [8] any `p`
 ---@field rots? any Optional array of rotation angles, in degrees, to make copies at.
 ---@field cp? any Centerpoint to rotate around.
 ---@field n? any Optional number of evenly distributed copies to be rotated around the ring.
@@ -21336,6 +24444,9 @@ function bosl.xrot(a, p, cp) end
 function bosl.xrot_copies(rots, cp, n, sa, r, d, subrot, p) end
 
 ---@class bosl.xscale.args
+---@field [1] any `x`
+---@field [2] any `p`
+---@field [3] any `cp`
 ---@field x? any Factor to scale by, along the X axis.
 ---@field p? any A point, path, bezier patch, or VNF to scale, when called as a function.
 ---@field cp? any If given as a point, centers the scaling on the point `cp`.  If given as a scalar, centers scaling on the point `[cp,0,0]`
@@ -21451,6 +24562,11 @@ function bosl.xyz_to_cylindrical(x, y, z) end
 function bosl.xyz_to_spherical(x, y, z) end
 
 ---@class bosl.ycopies.args
+---@field [1] any `spacing`
+---@field [2] any `n`
+---@field [3] any `l`
+---@field [4] any `sp`
+---@field [5] any `p`
 ---@field spacing? any Given a scalar, specifies a uniform spacing between copies. Given a list of scalars, each one gives a specific position along the line. (Default: 1.0)
 ---@field n? any Number of copies to place on the line. (Default: 2)
 ---@field l? any If given, the length to place copies over.
@@ -21529,6 +24645,9 @@ function bosl.ycopies(spacing, n, l, sp, p) end
 function bosl.ycyl(args) end
 
 ---@class bosl.ydistribute.args
+---@field [1] any `spacing`
+---@field [2] any `sizes`
+---@field [3] any `l`
 ---@field spacing? any spacing between each child. (Default: 10.0)
 ---@field sizes? any Array containing how much space each child will need.
 ---@field l? any Length to distribute copies along.
@@ -21555,6 +24674,8 @@ function bosl.ycyl(args) end
 function bosl.ydistribute(spacing, sizes, l) end
 
 ---@class bosl.yflip.args
+---@field [1] any `p`
+---@field [2] any `y`
 ---@field p? any If given, the point, path, patch, or VNF to mirror.  Function use only.
 ---@field y? any The Y coordinate of the plane of reflection.  Default: 0
 
@@ -21583,6 +24704,9 @@ function bosl.ydistribute(spacing, sizes, l) end
 function bosl.yflip(p, y) end
 
 ---@class bosl.yflip_copy.args
+---@field [1] any `offset`
+---@field [2] any `y`
+---@field [3] any `p`
 ---@field offset? any Distance to offset children back, before copying.
 ---@field y? any The Y coordinate of the mirroring plane.  Default: 0
 ---@field p? any Either a point, pointlist, VNF or Bezier patch to be translated when used as a function.
@@ -21609,6 +24733,8 @@ function bosl.yflip(p, y) end
 function bosl.yflip_copy(offset, y, p) end
 
 ---@class bosl.ymove.args
+---@field [1] any `y`
+---@field [2] any `p`
 ---@field y? any Scalar amount to move back.
 ---@field p? any Either a point, or a list of points to be translated when used as a function.
 
@@ -21633,6 +24759,9 @@ function bosl.yflip_copy(offset, y, p) end
 function bosl.ymove(y, p) end
 
 ---@class bosl.yrot.args
+---@field [1] any `a`
+---@field [2] any `p`
+---@field [3] any `cp`
 ---@field a? any angle to rotate by in degrees.
 ---@field p? any If called as a function, this contains data to rotate: a point, list of points, bezier patch or VNF.
 ---@field cp? any centerpoint to rotate around. Default: [0,0,0]
@@ -21663,6 +24792,14 @@ function bosl.ymove(y, p) end
 function bosl.yrot(a, p, cp) end
 
 ---@class bosl.yrot_copies.args
+---@field [1] any `rots`
+---@field [2] any `cp`
+---@field [3] any `n`
+---@field [4] any `sa`
+---@field [5] any `r`
+---@field [6] any `d`
+---@field [7] any `subrot`
+---@field [8] any `p`
 ---@field rots? any Optional array of rotation angles, in degrees, to make copies at.
 ---@field cp? any Centerpoint to rotate around.
 ---@field n? any Optional number of evenly distributed copies to be rotated around the ring.
@@ -21709,6 +24846,9 @@ function bosl.yrot(a, p, cp) end
 function bosl.yrot_copies(rots, cp, n, sa, r, d, subrot, p) end
 
 ---@class bosl.yscale.args
+---@field [1] any `y`
+---@field [2] any `p`
+---@field [3] any `cp`
 ---@field y? any Factor to scale by, along the Y axis.
 ---@field p? any A point, path, bezier patch, or VNF to scale, when called as a function.
 ---@field cp? any If given as a point, centers the scaling on the point `cp`.  If given as a scalar, centers scaling on the point `[0,cp,0]`
@@ -21740,6 +24880,11 @@ function bosl.yrot_copies(rots, cp, n, sa, r, d, subrot, p) end
 function bosl.yscale(y, p, cp) end
 
 ---@class bosl.zcopies.args
+---@field [1] any `spacing`
+---@field [2] any `n`
+---@field [3] any `l`
+---@field [4] any `sp`
+---@field [5] any `p`
 ---@field spacing? any Given a scalar, specifies a uniform spacing between copies. Given a list of scalars, each one gives a specific position along the line. (Default: 1.0)
 ---@field n? any Number of copies to place. (Default: 2)
 ---@field l? any If given, the length to place copies over.
@@ -21818,6 +24963,9 @@ function bosl.zcopies(spacing, n, l, sp, p) end
 function bosl.zcyl(args) end
 
 ---@class bosl.zdistribute.args
+---@field [1] any `spacing`
+---@field [2] any `sizes`
+---@field [3] any `l`
 ---@field spacing? any spacing between each child. (Default: 10.0)
 ---@field sizes? any Array containing how much space each child will need.
 ---@field l? any Length to distribute copies along.
@@ -21844,6 +24992,8 @@ function bosl.zcyl(args) end
 function bosl.zdistribute(spacing, sizes, l) end
 
 ---@class bosl.zflip.args
+---@field [1] any `p`
+---@field [2] any `z`
 ---@field p? any If given, the point, path, patch, or VNF to mirror.  Function use only.
 ---@field z? any The Z coordinate of the plane of reflection.  Default: 0
 
@@ -21872,6 +25022,9 @@ function bosl.zdistribute(spacing, sizes, l) end
 function bosl.zflip(p, z) end
 
 ---@class bosl.zflip_copy.args
+---@field [1] any `offset`
+---@field [2] any `z`
+---@field [3] any `p`
 ---@field offset? any Distance to offset children up, before copying.
 ---@field z? any The Z coordinate of the mirroring plane.  Default: 0
 ---@field p? any Either a point, pointlist, VNF or Bezier patch to be translated when used as a function.
@@ -21898,6 +25051,8 @@ function bosl.zflip(p, z) end
 function bosl.zflip_copy(offset, z, p) end
 
 ---@class bosl.zmove.args
+---@field [1] any `z`
+---@field [2] any `p`
 ---@field z? any Scalar amount to move up.
 ---@field p? any Either a point, or a list of points to be translated when used as a function.
 
@@ -21922,6 +25077,9 @@ function bosl.zflip_copy(offset, z, p) end
 function bosl.zmove(z, p) end
 
 ---@class bosl.zrot.args
+---@field [1] any `a`
+---@field [2] any `p`
+---@field [3] any `cp`
 ---@field a? any angle to rotate by in degrees.
 ---@field p? any If called as a function, this contains data to rotate: a point, list of points, bezier patch or VNF.
 ---@field cp? any centerpoint to rotate around. Default: [0,0,0]
@@ -21952,6 +25110,14 @@ function bosl.zmove(z, p) end
 function bosl.zrot(a, p, cp) end
 
 ---@class bosl.zrot_copies.args
+---@field [1] any `rots`
+---@field [2] any `cp`
+---@field [3] any `n`
+---@field [4] any `sa`
+---@field [5] any `r`
+---@field [6] any `d`
+---@field [7] any `subrot`
+---@field [8] any `p`
 ---@field rots? any Optional array of rotation angles, in degrees, to make copies at.
 ---@field cp? any Centerpoint to rotate around.  Default: [0,0,0]
 ---@field n? any Optional number of evenly distributed copies to be rotated around the ring.
@@ -21998,6 +25164,9 @@ function bosl.zrot(a, p, cp) end
 function bosl.zrot_copies(rots, cp, n, sa, r, d, subrot, p) end
 
 ---@class bosl.zscale.args
+---@field [1] any `z`
+---@field [2] any `p`
+---@field [3] any `cp`
 ---@field z? any Factor to scale by, along the Z axis.
 ---@field p? any A point, path, bezier patch, or VNF to scale, when called as a function.
 ---@field cp? any If given as a point, centers the scaling on the point `cp`.  If given as a scalar, centers scaling on the point `[0,0,cp]`

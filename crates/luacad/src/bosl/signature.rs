@@ -17,7 +17,9 @@ pub enum Call {
   /// named ones under string keys: `bosl.cuboid { {30, 20, 10}, rounding = 2 }`.
   Shape,
   /// Plain positional arguments, optionally followed by a table of named
-  /// ones: `bosl.lerp(0, 10, 0.5)`, `bosl.lerp(0, 10, { u = 0.5 })`.
+  /// ones: `bosl.lerp(0, 10, 0.5)`, `bosl.lerp(0, 10, { u = 0.5 })`. A
+  /// lone table mixing both is read as a whole argument list, as for a
+  /// shape: `bosl.zrot { 45, p = cube(4) }`.
   Value,
 }
 

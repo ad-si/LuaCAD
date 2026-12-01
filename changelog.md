@@ -23,6 +23,13 @@ any release.
 
 [lua-language-server]: https://luals.github.io
 
+### Fixed
+
+- BOSL2 functions such as `bosl.zrot`, `bosl.move` or `bosl.xcopies` accept
+  their whole argument list as one table, `bosl.zrot { 45, p = cube(4) }`,
+  as the cheatsheet shows. Before, the table was taken as the first argument
+  itself, and the call silently returned garbage instead of the shape.
+
 
 ## 2026-11-06 - 1.2.1
 
