@@ -148,12 +148,12 @@ fn edge_set_from_value(v: &LuaValue) -> Result<EdgeSet, String> {
   let v3: V3 = [nums[0], nums[1], nums[2]];
   let nonzero = v3.iter().filter(|c| **c != 0.0).count();
   let mut out = EDGES_NONE;
-  for axis in 0..3 {
-    for i in 0..4 {
+  for (axis, row) in out.0.iter_mut().enumerate() {
+    for (i, slot) in row.iter_mut().enumerate() {
       let ev = edge_vector(axis, i);
       let matches =
         (0..3).filter(|k| v3[*k] != 0.0 && v3[*k] == ev[*k]).count();
-      out.0[axis][i] = match nonzero {
+      *slot = match nonzero {
         // An edge direction names that one edge.
         2 => ev == v3,
         // A face direction names the four edges around it.
