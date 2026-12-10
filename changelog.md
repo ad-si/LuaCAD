@@ -8,7 +8,7 @@ so that the CLI and Studio can share them; they are internal and may change in
 any release.
 
 
-## Unreleased
+## 2026-12-10 - 1.3.0
 
 ### Added
 
