@@ -11,7 +11,9 @@ mod text;
 mod value;
 mod vm;
 
-pub use text::{font_completions, register_font_data, register_system_fonts, FontCompletion};
+pub use text::{
+    font_completions, register_font_data, register_system_fonts, with_font_face, FontCompletion,
+};
 pub use value::{format_number, Value};
 
 use openrscad_ir::{FragmentSpec, Node, Vec3};

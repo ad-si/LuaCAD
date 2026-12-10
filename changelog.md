@@ -29,6 +29,15 @@ any release.
   their whole argument list as one table, `bosl.zrot { 45, p = cube(4) }`,
   as the cheatsheet shows. Before, the table was taken as the first argument
   itself, and the call silently returned garbage instead of the shape.
+- `text()` and `text3d()` come out the same size as in OpenSCAD. They were
+  100/72 too small in Studio, the playground and STL/3MF exports, while the
+  same model exported to `.scad` rendered larger in OpenSCAD.
+- `valign = "top"`, `"center"` and `"bottom"` align on the glyphs themselves,
+  as OpenSCAD does, rather than on the font's ascender and descender.
+- A `text()` font that is not installed prints a warning naming it, instead
+  of silently drawing with another font. Arial, Helvetica, Times New Roman
+  and Courier New fall back to their metric-compatible Liberation
+  counterparts without one, as on Linux.
 
 
 ## 2026-11-06 - 1.2.1

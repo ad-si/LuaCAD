@@ -18,9 +18,10 @@ ttf-parser = "0.25"
 png = "0.18"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-# Font lookup for text(). Unlike upstream, no Liberation family is bundled:
-# LuaCAD's own text() is system-font-only too, so both paths resolve fonts the
-# same way and the 4 MB of vendored TTFs stay out of the repository.
+# Font lookup for text(), shared with LuaCAD's own text(). Unlike upstream,
+# no Liberation family is bundled, so the 4 MB of vendored TTFs stay out of
+# the repository: native hosts load the system fonts, the web playground
+# registers the fonts it serves.
 fontdb = { version = "0.24", default-features = false, features = ["std"] }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]

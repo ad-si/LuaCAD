@@ -42,8 +42,8 @@ prime-core = { workspace = true, optional = true }
 png = "0.18"
 usvg = { version = "0.48", default-features = false }
 kurbo = "0.13"
-# Font lookup and glyph outlines for text().
-fontdb = "0.24"
+# Glyph outlines for text(). Fonts are looked up in the OpenSCAD evaluator's
+# font database, which both text() implementations share.
 ttf-parser = "0.25"
 # AMF is plain XML, unlike the other mesh formats import() reads.
 roxmltree = "0.21"

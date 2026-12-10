@@ -9,7 +9,6 @@
 //! not here.
 
 use kurbo::PathEl;
-use std::sync::OnceLock;
 
 /// Curve flattening tolerance, in font units scaled to the requested size.
 /// 0.01 mm keeps the facets well below the resolution of any printer.
@@ -30,74 +29,34 @@ enum VAlign {
   Center,
 }
 
-/// The system font database, loaded once. Scanning the system font
-/// directories takes long enough to be worth doing a single time, and a
-/// script with many `text()` calls would otherwise pay it repeatedly.
-fn font_database() -> &'static fontdb::Database {
-  static DB: OnceLock<fontdb::Database> = OnceLock::new();
-  DB.get_or_init(|| {
-    let mut db = fontdb::Database::new();
-    db.load_system_fonts();
-    db
-  })
-}
+/// OpenSCAD renders a glyph 100/72 times larger than its nominal `size`: it
+/// asks FreeType for `size` points at 100 dpi, which is `size * 100 / 72`
+/// pixels per em, and then reads those pixels as millimetres. `size` is
+/// therefore roughly the height of a capital letter, not the em size, and
+/// the same `text()` has to come out the same size here and in an exported
+/// `.scad` file.
+const OPENSCAD_SIZE_FACTOR: f64 = 100.0 / 72.0;
 
-/// Resolve an OpenSCAD font spec to a face in the database.
+/// Make the system fonts available to the shared font database, once.
 ///
-/// The spec is `"Family"` or `"Family:style=Style"`, e.g. `"Arial:style=Bold"`.
-/// An unknown family falls back to the default sans-serif face, matching
-/// OpenSCAD's behaviour of rendering *something* rather than nothing.
-fn resolve_face(spec: &str) -> Option<fontdb::ID> {
-  let db = font_database();
-
-  let (family, style) = match spec.split_once(':') {
-    Some((family, rest)) => {
-      let style = rest
-        .split(':')
-        .find_map(|part| part.trim().strip_prefix("style="))
-        .map(|s| s.trim().to_ascii_lowercase());
-      (family.trim(), style)
-    }
-    None => (spec.trim(), None),
-  };
-
-  // OpenSCAD style names combine weight and slant in one string.
-  let style = style.unwrap_or_default();
-  let bold = style.contains("bold");
-  let italic = style.contains("italic") || style.contains("oblique");
-
-  let query = fontdb::Query {
-    families: &[fontdb::Family::Name(family), fontdb::Family::SansSerif],
-    weight: if bold {
-      fontdb::Weight::BOLD
-    } else {
-      fontdb::Weight::NORMAL
-    },
-    stretch: fontdb::Stretch::Normal,
-    style: if italic {
-      fontdb::Style::Italic
-    } else {
-      fontdb::Style::Normal
-    },
-  };
-
-  db.query(&query).or_else(|| {
-    // Nothing matched the family at all — take any face rather than failing.
-    db.query(&fontdb::Query {
-      families: &[fontdb::Family::SansSerif],
-      ..query
-    })
-  })
+/// The database lives in the OpenSCAD evaluator so that both `text()`
+/// implementations — this one and the one `.scad` files are evaluated with —
+/// resolve fonts identically and see the fonts a host registers. Scanning the
+/// system font directories takes long enough to be worth doing a single time.
+/// On wasm this is a no-op; the playground registers fonts itself.
+fn load_fonts() {
+  openrscad_eval::register_system_fonts();
 }
 
 /// Whether the machine has any font at all to draw with.
 ///
-/// Text geometry is only as available as the system font database, and a bare
+/// Text geometry is only as available as the font database, and a bare
 /// container has none. Tests that assert on glyph outlines use this to skip
 /// rather than fail there; CI installs a font so they actually run.
 #[cfg(test)]
 pub(crate) fn has_system_font() -> bool {
-  resolve_face("sans-serif").is_some()
+  load_fonts();
+  openrscad_eval::with_font_face("sans-serif", |_, _| ()).is_some()
 }
 
 /// Flatten `text` into closed contours, in mm, ready for
@@ -140,19 +99,22 @@ pub fn text_to_polygons(
     }
   };
 
-  let id = resolve_face(font).ok_or_else(|| {
+  load_fonts();
+  let (result, known) = openrscad_eval::with_font_face(font, |face, known| {
+    (layout(text, size, face, &halign, &valign), known)
+  })
+  .ok_or_else(|| {
     format!("text(): no font found for '{font}', and no fallback is installed")
   })?;
-
-  // The outer Option is "no such face in the database", the inner Result is
-  // "the face is there but unreadable".
-  font_database()
-    .with_face_data(id, |data, index| {
-      let face = ttf_parser::Face::parse(data, index)
-        .map_err(|e| format!("text(): cannot parse font '{font}': {e}"))?;
-      Ok(layout(text, size, &face, &halign, &valign))
-    })
-    .ok_or_else(|| format!("text(): cannot read font data for '{font}'"))?
+  // OpenSCAD substitutes a face too, and says so: without the warning a
+  // missing font only shows as text that looks subtly wrong.
+  if !known {
+    eprintln!(
+      "Warning: text(): font '{font}' is not installed; \
+       using a fallback font instead"
+    );
+  }
+  Ok(result)
 }
 
 /// Walk the string, outlining each glyph at the current pen position.
@@ -163,9 +125,9 @@ fn layout(
   halign: &HAlign,
   valign: &VAlign,
 ) -> Vec<Vec<[f32; 2]>> {
-  // Font units are relative to the em square; `size` is the em size in mm,
-  // which is how OpenSCAD interprets it.
-  let scale = size as f64 / face.units_per_em() as f64;
+  // Font units are relative to the em square, and the em square is
+  // `size * 100 / 72` mm in OpenSCAD.
+  let scale = size as f64 * OPENSCAD_SIZE_FACTOR / face.units_per_em() as f64;
 
   let mut contours: Vec<Vec<[f32; 2]>> = Vec::new();
   let mut pen: f64 = 0.0;
@@ -200,14 +162,25 @@ fn layout(
     HAlign::Right => -width,
   };
 
-  // Ascender is positive above the baseline, descender negative below it.
-  let ascender = face.ascender() as f64 * scale;
-  let descender = face.descender() as f64 * scale;
-  let dy = match valign {
-    VAlign::Baseline => 0.0,
-    VAlign::Bottom => -descender,
-    VAlign::Top => -ascender,
-    VAlign::Center => -(ascender + descender) / 2.0,
+  // OpenSCAD aligns vertically on the ink, not on the font's ascender and
+  // descender: `valign="top"` puts the highest point of the glyphs at zero,
+  // so "aaa" and "AAA" both hang right below the origin.
+  let (low, high) = contours
+    .iter()
+    .flatten()
+    .fold((f64::INFINITY, f64::NEG_INFINITY), |(lo, hi), p| {
+      (lo.min(p[1] as f64), hi.max(p[1] as f64))
+    });
+  let dy = if low > high {
+    // Only whitespace: nothing to align.
+    0.0
+  } else {
+    match valign {
+      VAlign::Baseline => 0.0,
+      VAlign::Bottom => -low,
+      VAlign::Top => -high,
+      VAlign::Center => -(low + high) / 2.0,
+    }
   };
 
   if dx != 0.0 || dy != 0.0 {
@@ -420,6 +393,45 @@ mod tests {
       return;
     }
     assert!(bbox(&render("H", 10.0, "left", "top"))[3] <= 0.001);
+  }
+
+  #[test]
+  fn text_is_sized_like_openscad() {
+    if !have_fonts() {
+      return;
+    }
+    // OpenSCAD makes the em square `size * 100 / 72` mm, so an 'H' is its
+    // cap height in em units times that — not times `size` alone.
+    let (cap, upem) = openrscad_eval::with_font_face("sans-serif", |f, _| {
+      (f.capital_height(), f.units_per_em())
+    })
+    .unwrap();
+    let Some(cap) = cap else { return };
+    let expected = cap as f32 / upem as f32 * 10.0 * 100.0 / 72.0;
+    let b = bbox(&render("H", 10.0, "left", "baseline"));
+    assert!(
+      (b[3] - expected).abs() < 0.05,
+      "'H' is {} tall, expected {expected}",
+      b[3]
+    );
+  }
+
+  #[test]
+  fn vertical_alignment_uses_the_glyphs_not_the_font_metrics() {
+    if !have_fonts() {
+      return;
+    }
+    // Lowercase letters have no ascender, so aligning on the font's
+    // ascender would leave a gap above them.
+    let top = bbox(&render("ace", 10.0, "left", "top"));
+    assert!(top[3].abs() < 0.001, "top edge at {}", top[3]);
+    let bottom = bbox(&render("ace", 10.0, "left", "bottom"));
+    assert!(bottom[1].abs() < 0.001, "bottom edge at {}", bottom[1]);
+    let center = bbox(&render("Hy", 10.0, "left", "center"));
+    assert!(
+      (center[1] + center[3]).abs() < 0.001,
+      "not centered: {center:?}"
+    );
   }
 
   #[test]

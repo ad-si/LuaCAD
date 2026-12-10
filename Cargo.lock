@@ -1965,7 +1965,6 @@ version = "1.2.1"
 dependencies = [
  "clap",
  "csgrs",
- "fontdb",
  "full_moon",
  "insta",
  "kurbo",

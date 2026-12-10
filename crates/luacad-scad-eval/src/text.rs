@@ -7,9 +7,10 @@
 //! LuaCAD deviation from upstream OpenRSCAD: upstream also bundles the twelve
 //! Liberation faces OpenSCAD ships and always loads them, so glyphs match
 //! OpenSCAD byte-for-byte even with no fonts installed. LuaCAD drops the bundle
-//! (4 MB of vendored TTFs) because its own `text()` in `luacad::text_render` is
-//! system-font-only as well — both paths resolve a family the same way, and
-//! neither has a fallback when nothing is installed.
+//! (4 MB of vendored TTFs). Its own `text()` in `luacad::text_render` resolves
+//! faces through this same database ([`with_font_face`]), so both paths see
+//! the same fonts; neither has a fallback when nothing is registered. The web
+//! playground registers the fonts it serves with [`register_font_data`].
 //!
 //! The result is a set of contours (outer boundaries and holes) that become a
 //! `Node::Polygon`; even-odd triangulation in `openrscad-geom` turns them into a
@@ -145,13 +146,6 @@ fn with_face<T>(font: &str, f: impl FnOnce(&Face, bool) -> T) -> Option<T> {
     } else {
         &family
     };
-    let known = family.is_empty()
-        || db.faces().any(|fi| {
-            fi.families
-                .iter()
-                .any(|(name, _)| name.eq_ignore_ascii_case(requested))
-        });
-
     let query = |fam: &str| {
         db.query(&Query {
             families: &[Family::Name(fam)],
@@ -160,15 +154,32 @@ fn with_face<T>(font: &str, f: impl FnOnce(&Face, bool) -> T) -> Option<T> {
             style: slant,
         })
     };
+    let installed = |fam: &str| {
+        db.faces().any(|fi| {
+            fi.families
+                .iter()
+                .any(|(name, _)| name.eq_ignore_ascii_case(fam))
+        })
+    };
+    let substitutes = substitutes(requested);
+    let known =
+        family.is_empty() || installed(requested) || substitutes.iter().any(|&fam| installed(fam));
+
     // In preference order, ending with any installed face at all so a model
     // with `text()` still renders on a machine whose fonts are all unfamiliar.
+    // Among those last resorts, faces with Latin letters come first: a font
+    // list commonly starts with symbol or script-only faces (macOS's
+    // ".Al Bayan PUA"), which would turn ASCII text into nothing.
     // A candidate is skipped when `ttf-parser` cannot read it: a font database
     // holds faces with no outlines to give — macOS ships the bitmap-only
     // "GB18030 Bitmap", for one — and stopping at the first of those would
     // leave `text()` with no geometry while usable faces sit right behind it.
+    let latin = db.faces().map(|fi| fi.id).filter(|&id| has_latin(&db, id));
     let mut candidates = query(requested)
         .into_iter()
+        .chain(substitutes.iter().filter_map(|&fam| query(fam)))
         .chain(query(DEFAULT_FAMILY))
+        .chain(latin)
         .chain(db.faces().map(|fi| fi.id));
     let id = candidates.find(|&id| parses(&db, id))?;
 
@@ -185,6 +196,57 @@ fn with_face<T>(font: &str, f: impl FnOnce(&Face, bool) -> T) -> Option<T> {
 fn parses(db: &Database, id: fontdb::ID) -> bool {
     db.with_face_data(id, |data, index| Face::parse(data, index).is_ok())
         .unwrap_or(false)
+}
+
+/// Whether the face `id` has outlines for the basic Latin letters.
+fn has_latin(db: &Database, id: fontdb::ID) -> bool {
+    db.with_face_data(id, |data, index| {
+        Face::parse(data, index)
+            .is_ok_and(|f| f.glyph_index('A').is_some() && f.glyph_index('a').is_some())
+    })
+    .unwrap_or(false)
+}
+
+/// The families that stand in for `name` when it is not installed, best
+/// first, the way fontconfig substitutes them on Linux:
+///
+/// - The generic names (`sans-serif`, `serif`, `monospace`) are not a family
+///   any font file is named after; fontconfig maps them to a default face.
+/// - Liberation was drawn metric-compatible with Arial, Times New Roman and
+///   Courier New, which is why OpenSCAD on Linux renders `font="Arial"`
+///   without Arial installed, and without a warning.
+fn substitutes(name: &str) -> &'static [&'static str] {
+    match name.to_ascii_lowercase().as_str() {
+        "sans-serif" | "sans" => &["Liberation Sans", "Arial", "Helvetica", "DejaVu Sans"],
+        "serif" => &[
+            "Liberation Serif",
+            "Times New Roman",
+            "Times",
+            "DejaVu Serif",
+        ],
+        "monospace" | "mono" => &[
+            "Liberation Mono",
+            "Courier New",
+            "Menlo",
+            "DejaVu Sans Mono",
+        ],
+        "arial" | "helvetica" => &["Liberation Sans", "Arial", "Helvetica"],
+        "times new roman" | "times" => &["Liberation Serif", "Times New Roman", "Times"],
+        "courier new" | "courier" => &["Liberation Mono", "Courier New", "Courier"],
+        _ => &[],
+    }
+}
+
+/// Run `f` with the face `font` (an OpenSCAD `"Family:style=Style"` string)
+/// resolves to in the shared database, and whether the requested family is
+/// the one that was found. `None` means no usable font is registered at all.
+///
+/// This is the resolver both `text()` implementations share — the evaluator's
+/// and LuaCAD's own `luacad::text_render` — so they pick the same face and
+/// see the same fonts, including those a host registered with
+/// [`register_font_data`].
+pub fn with_font_face<T>(font: &str, f: impl FnOnce(&Face, bool) -> T) -> Option<T> {
+    with_face(font, f)
 }
 
 /// The coarse OpenSCAD `:style=` bucket for a fontdb face, chosen so a value from
@@ -391,14 +453,6 @@ fn text_contours(opts: &TextOpts) -> (Vec<[f64; 2]>, Vec<Vec<u32>>) {
         "right" => -total,
         _ => 0.0,
     };
-    let asc = face.ascender() as f64 * scale;
-    let desc = face.descender() as f64 * scale; // negative
-    let y0 = match opts.valign {
-        "top" => -asc,
-        "bottom" => -desc,
-        "center" => -(asc + desc) / 2.0,
-        _ => 0.0, // baseline
-    };
 
     // Right-to-left just reverses the placement order.
     let rtl = opts.direction == "rtl";
@@ -424,13 +478,37 @@ fn text_contours(opts: &TextOpts) -> (Vec<[f64; 2]>, Vec<Vec<u32>>) {
                     }
                     let start = points.len() as u32;
                     for p in contour {
-                        points.push([p[0] * scale + pen_x, p[1] * scale + y0]);
+                        points.push([p[0] * scale + pen_x, p[1] * scale]);
                     }
                     paths.push((start..points.len() as u32).collect());
                 }
             }
         }
         pen_x += widths[i];
+    }
+
+    // LuaCAD deviation from upstream OpenRSCAD, which aligns on the font's
+    // ascender and descender: OpenSCAD aligns vertically on the ink, so
+    // `valign="top"` puts the highest point of the glyphs at zero.
+    let (low, high) = points
+        .iter()
+        .fold((f64::INFINITY, f64::NEG_INFINITY), |(lo, hi), p| {
+            (lo.min(p[1]), hi.max(p[1]))
+        });
+    let y0 = if low > high {
+        0.0 // only whitespace: nothing to align
+    } else {
+        match opts.valign {
+            "top" => -high,
+            "bottom" => -low,
+            "center" => -(low + high) / 2.0,
+            _ => 0.0, // baseline
+        }
+    };
+    if y0 != 0.0 {
+        for p in &mut points {
+            p[1] += y0;
+        }
     }
     (points, paths)
 }
