@@ -508,6 +508,8 @@ pub enum ManifoldFormat {
   Ply,
   Off,
   Amf,
+  /// A 2D model's outline, the way OpenSCAD writes it.
+  Svg,
 }
 
 impl ManifoldFormat {
@@ -518,6 +520,7 @@ impl ManifoldFormat {
     ManifoldFormat::Ply,
     ManifoldFormat::Off,
     ManifoldFormat::Amf,
+    ManifoldFormat::Svg,
   ];
 
   /// All formats except ThreeMF, for the dropdown menu.
@@ -527,6 +530,7 @@ impl ManifoldFormat {
     ManifoldFormat::Ply,
     ManifoldFormat::Off,
     ManifoldFormat::Amf,
+    ManifoldFormat::Svg,
   ];
 
   pub fn label(self) -> &'static str {
@@ -537,6 +541,7 @@ impl ManifoldFormat {
       Self::Ply => "Export PLY",
       Self::Off => "Export OFF",
       Self::Amf => "Export AMF",
+      Self::Svg => "Export SVG",
     }
   }
 
@@ -548,6 +553,7 @@ impl ManifoldFormat {
       Self::Ply => "ply",
       Self::Off => "off",
       Self::Amf => "amf",
+      Self::Svg => "svg",
     }
   }
 
@@ -559,6 +565,7 @@ impl ManifoldFormat {
       Self::Ply => "PLY Files",
       Self::Off => "OFF Files",
       Self::Amf => "AMF Files",
+      Self::Svg => "SVG Files",
     }
   }
 
@@ -570,6 +577,7 @@ impl ManifoldFormat {
       Self::Ply => "model.ply",
       Self::Off => "model.off",
       Self::Amf => "model.amf",
+      Self::Svg => "model.svg",
     }
   }
 
@@ -582,6 +590,7 @@ impl ManifoldFormat {
       "ply" => Some(Self::Ply),
       "off" => Some(Self::Off),
       "amf" => Some(Self::Amf),
+      "svg" => Some(Self::Svg),
       _ => None,
     }
   }
@@ -2794,9 +2803,14 @@ pub fn export_manifold(
   let fmt = ManifoldFormat::from_extension(format).ok_or_else(|| {
     format!(
       "Unsupported manifold format: {format}\n\
-       Supported: 3mf, stl, obj, ply, off, amf"
+       Supported: 3mf, stl, obj, ply, off, amf, svg"
     )
   })?;
+
+  // An outline is written as one, not tessellated into a mesh.
+  if let ManifoldFormat::Svg = fmt {
+    return crate::svg_export::export_svg(geometries, path);
+  }
 
   if geometries.is_empty() {
     return Err("No geometry to export".to_string());
@@ -2834,6 +2848,7 @@ pub fn export_manifold(
     ManifoldFormat::Ply => write_manifold_ply,
     ManifoldFormat::Off => write_manifold_off,
     ManifoldFormat::Amf => write_manifold_amf,
+    ManifoldFormat::Svg => unreachable!("SVG is written before meshing"),
   };
 
   write(

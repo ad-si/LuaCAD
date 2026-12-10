@@ -4,7 +4,8 @@ use std::time::SystemTime;
 
 use clap::{ArgAction, Args, Parser, Subcommand};
 
-const FORMATS: &[&str] = &["stl", "obj", "ply", "off", "amf", "3mf", "scad"];
+const FORMATS: &[&str] =
+  &["stl", "obj", "ply", "off", "amf", "3mf", "svg", "scad"];
 
 /// Extensions the renderer writes. `convert` and `watch` produce geometry
 /// files, so asking them for one of these is a mistake worth naming instead
@@ -15,7 +16,7 @@ const RENDER_FORMATS: &[&str] = &["png"];
 // the flag only changes anything in a build that has csgrs compiled in.
 #[cfg(feature = "csgrs")]
 const VIA_MANIFOLD_HELP: &str =
-  "Use Manifold instead of csgrs (3mf, stl, obj, ply, off, amf)";
+  "Use Manifold instead of csgrs (3mf, stl, obj, ply, off, amf, svg)";
 #[cfg(not(feature = "csgrs"))]
 const VIA_MANIFOLD_HELP: &str =
   "No-op; Manifold is already the default backend";
@@ -74,7 +75,7 @@ enum Command {
     #[arg(value_name = "file.lua|dir", required = true)]
     paths: Vec<PathBuf>,
   },
-  /// Convert to a mesh or SCAD format
+  /// Convert to a mesh, SVG or SCAD format
   Convert(ConvertArgs),
   /// Render to a PNG image
   Render {
@@ -150,6 +151,7 @@ fn infer_format(path: &Path) -> Option<&'static str> {
     "off" => Some("off"),
     "amf" => Some("amf"),
     "3mf" => Some("3mf"),
+    "svg" => Some("svg"),
     "scad" => Some("scad"),
     _ => None,
   }
@@ -191,6 +193,7 @@ fn export(
         geometries.iter().filter_map(|g| g.scad.clone()).collect();
       luacad::scad_export::export_scad(&nodes, output)
     }
+    "svg" => luacad::svg_export::export_svg(geometries, output),
     #[cfg(feature = "csgrs")]
     fmt @ ("stl" | "obj" | "ply" | "off" | "amf" | "3mf") => match fmt {
       "stl" => luacad::export::export_stl(geometries, output),

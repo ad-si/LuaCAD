@@ -3,7 +3,7 @@
 Solid 3D CAD modeling with Lua.
 
 Write parametric 2D and 3D models in Lua
-and export them to 3MF, STL, OBJ, PLY, OFF, AMF, or SCAD,
+and export them to 3MF, STL, OBJ, PLY, OFF, AMF, SVG, or SCAD,
 or render them straight to a PNG.
 Existing OpenSCAD files open too — LuaCAD evaluates the `.scad` language
 itself, with no OpenSCAD installation involved.
@@ -177,7 +177,8 @@ LUACAD_GIT_DESCRIBE=nixpkgs cargo build --release
 
 The same engine, compiled to WebAssembly and running in the browser —
 no installation, and nothing is uploaded.
-Write a script, see the model, download it as STL, 3MF, OBJ, PLY, OFF or AMF.
+Write a script, see the model, download it as STL, 3MF, OBJ, PLY, OFF, AMF
+or, for a 2D model, SVG.
 *Copy link* puts the script in the URL fragment, which makes a model
 shareable without a server ever seeing it.
 The preview is Studio's: the CSG tree drawn by [WebCSG] on WebGPU,
@@ -324,6 +325,7 @@ Lua is a better fit:
 - [PLY](https://en.wikipedia.org/wiki/PLY_(file_format))
 - [OFF](https://en.wikipedia.org/wiki/OFF_(file_format))
 - [AMF](https://en.wikipedia.org/wiki/Additive_manufacturing_file_format)
+- [SVG](https://en.wikipedia.org/wiki/SVG) (2D models)
 
 Every value your script returns becomes its own 3MF object,
 so slicers like BambuStudio load them as individually movable objects
@@ -349,6 +351,16 @@ It exports to SCAD as the 2D calls it is made of, and previews as a flat
 area on the build plate, in the CLI's PNG renderer, in Studio and in the
 playground. The mesh formats need a solid and say so, since an outline has
 no volume to print — give it a `linear_extrude(height)` for those.
+
+SVG is the format for outlines, e.g. for a laser cutter or a plotter:
+
+```sh
+luacad convert plate.lua plate.svg
+```
+
+Every shape the script returns is merged into one outline, in mm,
+laid out the way OpenSCAD writes SVG.
+A solid has no outline to write; flatten it with `:projection()` first.
 
 
 ## Supported Import Formats

@@ -215,6 +215,47 @@ fn a_scad_file_exports_to_every_mesh_format() {
 }
 
 #[test]
+fn a_2d_scad_file_exports_to_the_svg_openscad_writes() {
+  let dir = Scratch::new("svg-export");
+  let path = dir.write(
+    "model.scad",
+    "difference() { square([20, 10]); translate([5, 3]) square(2); }\n\
+     translate([30, 0]) circle(3, $fn = 6);\n",
+  );
+  let program = load_scad_file(&path).expect("loads");
+  let out = dir.path("model.svg");
+  luacad::export::export_manifold(&program.geometries, "svg", &out)
+    .expect("exports");
+
+  // OpenSCAD 2026.03's output for the same file, title aside.
+  let expected = r#"<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="35mm" height="14mm" viewBox="-1 -11 35 14" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<title>LuaCAD Model</title>
+<path d="
+M 20,-10 L 0,-10 L 0,-0 L 20,-0 z
+M 5,-5 L 7,-5 L 7,-3 L 5,-3 z
+M 33,-0 L 31.5,-2.59808 L 28.5,-2.59808 L 27,-0 L 28.5,2.59808 L 31.5,2.59808
+ z
+" stroke="black" fill="none" stroke-width="0.35"/>
+</svg>
+"#;
+  assert_eq!(std::fs::read_to_string(&out).unwrap(), expected);
+}
+
+#[test]
+fn a_solid_is_not_exported_to_svg() {
+  let dir = Scratch::new("svg-export-solid");
+  let path = dir.write("model.scad", "cube(10);\n");
+  let program = load_scad_file(&path).expect("loads");
+  let out = dir.path("model.svg");
+  let err = luacad::export::export_manifold(&program.geometries, "svg", &out)
+    .expect_err("a cube has no 2D outline");
+  assert!(err.contains("projection()"), "{err}");
+  assert!(!out.exists(), "wrote a file for a failed export");
+}
+
+#[test]
 fn a_scad_file_round_trips_back_to_scad() {
   let dir = Scratch::new("roundtrip");
   let path = dir.write(

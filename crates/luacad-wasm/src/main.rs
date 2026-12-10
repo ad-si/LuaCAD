@@ -87,7 +87,7 @@ pub unsafe extern "C" fn luacad_run(code: *const c_char) -> *mut u8 {
 }
 
 /// Export the geometries of the last successful [`luacad_run`] to `format`
-/// (`stl`, `3mf`, `obj`, `ply`, `off` or `amf`) and return the file's bytes.
+/// (`stl`, `3mf`, `obj`, `ply`, `off`, `amf` or `svg`) and return the file's bytes.
 ///
 /// The caller owns the returned buffer and must hand it back to
 /// [`luacad_free`].

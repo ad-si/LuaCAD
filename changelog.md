@@ -20,6 +20,10 @@ any release.
   `bosl.*`, including the argument names a shape takes inside its table
   and the descriptions from BOSL2's documentation
   ([#26](https://github.com/ad-si/LuaCAD/issues/26)).
+- SVG export of 2D models, in the CLI (`luacad convert model.lua out.svg`),
+  Studio's export menu and the playground. The file is laid out like
+  OpenSCAD's SVG export, so the same model gives the same file
+  ([#29](https://github.com/ad-si/LuaCAD/issues/29)).
 
 [lua-language-server]: https://luals.github.io
 
