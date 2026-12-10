@@ -12,7 +12,7 @@ rustflags = [
   # browser; the extra glue it costs is a few hundred bytes of JavaScript.
   "-C", "link-arg=-sENVIRONMENT=web,worker,node",
   # `malloc`/`free` back `stringToNewUTF8` on the JavaScript side.
-  "-C", "link-arg=-sEXPORTED_FUNCTIONS=_main,_malloc,_free,_luacad_run,_luacad_export,_luacad_free,_luacad_version",
+  "-C", "link-arg=-sEXPORTED_FUNCTIONS=_main,_malloc,_free,_luacad_run,_luacad_export,_luacad_free,_luacad_version,_luacad_register_font",
   "-C", "link-arg=-sEXPORTED_RUNTIME_METHODS=ccall,cwrap,stringToNewUTF8,UTF8ToString,HEAPU8,HEAPU32",
   # A model is built from whatever the script asks for, so the heap has to be
   # allowed to grow; 4 GiB is the wasm32 ceiling.

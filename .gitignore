@@ -6,6 +6,7 @@
 /website/playground/luacad-wasm.js
 /website/playground/luacad_wasm.wasm
 /website/playground/viewer/
+/website/playground/fonts/
 
 # Writable copy of Emscripten's cache, seeded by the dev shell in flake.nix.
 /.emscripten-cache

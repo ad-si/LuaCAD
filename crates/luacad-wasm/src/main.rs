@@ -3,7 +3,8 @@
 //! The website loads the module this crate links (`luacad-wasm.js` plus
 //! `luacad-wasm.wasm`) in a web worker and drives it through three C
 //! functions: run a script, export the last run to a mesh file, and free the
-//! buffer either returned. Everything crosses the boundary as one heap buffer
+//! buffer either returned. A fourth registers the font files the page serves,
+//! since the browser has no system fonts for `text()` to use. Everything crosses the boundary as one heap buffer
 //! rather than as JSON — a model of a few hundred thousand triangles is a
 //! handful of megabytes of floats, which JSON would triple in size and make
 //! the browser parse a character at a time.
@@ -122,6 +123,28 @@ pub unsafe extern "C" fn luacad_free(ptr: *mut u8) {
   // The length prefix is what makes the original allocation recoverable.
   let len = LEN_PREFIX + unsafe { std::ptr::read(ptr as *const u32) } as usize;
   drop(unsafe { Vec::from_raw_parts(ptr, len, len) });
+}
+
+/// Register a font file for `text()` and return how many faces it added.
+///
+/// The browser has no system fonts to look up, so the page fetches the font
+/// files it serves and hands each one over before running a script that
+/// needs it. The bytes are copied; the caller keeps ownership of `data`.
+///
+/// # Safety
+///
+/// `data` must point to `len` readable bytes.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn luacad_register_font(
+  data: *const u8,
+  len: usize,
+) -> u32 {
+  if data.is_null() || len == 0 {
+    return 0;
+  }
+  let bytes = unsafe { std::slice::from_raw_parts(data, len) }.to_vec();
+  catch_unwind(|| luacad::text_render::register_font_data(bytes))
+    .map_or(0, |added| added as u32)
 }
 
 /// The LuaCAD version this module was built from, as a static C string.

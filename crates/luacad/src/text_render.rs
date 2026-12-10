@@ -48,6 +48,13 @@ fn load_fonts() {
   openrscad_eval::register_system_fonts();
 }
 
+/// Make the faces in a font file (`.ttf`, `.otf` or `.ttc`) available to
+/// `text()`, for hosts without system fonts — the web playground. Returns
+/// how many faces were added; a file registered before adds none.
+pub fn register_font_data(bytes: Vec<u8>) -> usize {
+  openrscad_eval::register_font_data(bytes)
+}
+
 /// Whether the machine has any font at all to draw with.
 ///
 /// Text geometry is only as available as the font database, and a bare

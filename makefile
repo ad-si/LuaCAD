@@ -93,7 +93,58 @@ website-examples:
 # WebAssembly modules: the engine, which needs Manifold's C++ and therefore
 # Emscripten, and the viewer, which needs wgpu and therefore wasm-bindgen.
 .PHONY: wasm
-wasm: wasm-engine wasm-viewer
+wasm: wasm-engine wasm-viewer playground-fonts
+
+
+# The fonts the playground offers to text(): a browser has no system fonts
+# the engine can read, so the worker fetches these from the site and hands
+# them over. Liberation is what OpenSCAD itself bundles and the stand-in for
+# Arial, Times New Roman and Courier New; DejaVu is the default on most Linux
+# desktops, so scripts written there tend to name it.
+#
+# Downloaded rather than checked in, like the wasm modules next to them, and
+# pinned by checksum so a changed upstream archive fails the build instead
+# of silently changing the site.
+FONTS_DIR = website/playground/fonts
+FONTS_CACHE = target/playground-fonts
+LIBERATION = liberation-fonts-ttf-2.1.5
+LIBERATION_URL = https://github.com/liberationfonts/liberation-fonts/files/7261482/$(LIBERATION).tar.gz
+LIBERATION_SHA256 = 7191c669bf38899f73a2094ed00f7b800553364f90e2637010a69c0e268f25d0
+DEJAVU = dejavu-fonts-ttf-2.37
+DEJAVU_URL = https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/$(DEJAVU).tar.bz2
+DEJAVU_SHA256 = fa9ca4d13871dd122f61258a80d01751d603b4d3ee14095d65453b4e846e17d7
+LIBERATION_FACES = $(foreach family,Sans Serif Mono,\
+	$(foreach style,Regular Bold Italic BoldItalic,Liberation$(family)-$(style).ttf))
+DEJAVU_FACES = $(foreach family,Sans Serif,\
+	DejaVu$(family).ttf DejaVu$(family)-Bold.ttf) \
+	DejaVuSans-Oblique.ttf DejaVuSans-BoldOblique.ttf \
+	DejaVuSerif-Italic.ttf DejaVuSerif-BoldItalic.ttf \
+	DejaVuSansMono.ttf DejaVuSansMono-Bold.ttf \
+	DejaVuSansMono-Oblique.ttf DejaVuSansMono-BoldOblique.ttf
+
+.PHONY: playground-fonts
+playground-fonts: $(FONTS_DIR)/LiberationSans-Regular.ttf \
+	$(FONTS_DIR)/DejaVuSans.ttf
+
+$(FONTS_DIR)/LiberationSans-Regular.ttf:
+	mkdir -p $(FONTS_CACHE) $(FONTS_DIR)
+	curl -fsSL -o $(FONTS_CACHE)/$(LIBERATION).tar.gz $(LIBERATION_URL)
+	echo "$(LIBERATION_SHA256)  $(FONTS_CACHE)/$(LIBERATION).tar.gz" \
+		| shasum -a 256 -c -
+	tar -xzf $(FONTS_CACHE)/$(LIBERATION).tar.gz -C $(FONTS_CACHE)
+	cp $(addprefix $(FONTS_CACHE)/$(LIBERATION)/,$(LIBERATION_FACES)) \
+		$(FONTS_DIR)/
+	cp $(FONTS_CACHE)/$(LIBERATION)/LICENSE $(FONTS_DIR)/LICENSE-Liberation
+
+$(FONTS_DIR)/DejaVuSans.ttf:
+	mkdir -p $(FONTS_CACHE) $(FONTS_DIR)
+	curl -fsSL -o $(FONTS_CACHE)/$(DEJAVU).tar.bz2 $(DEJAVU_URL)
+	echo "$(DEJAVU_SHA256)  $(FONTS_CACHE)/$(DEJAVU).tar.bz2" \
+		| shasum -a 256 -c -
+	tar -xjf $(FONTS_CACHE)/$(DEJAVU).tar.bz2 -C $(FONTS_CACHE)
+	cp $(addprefix $(FONTS_CACHE)/$(DEJAVU)/ttf/,$(DEJAVU_FACES)) \
+		$(FONTS_DIR)/
+	cp $(FONTS_CACHE)/$(DEJAVU)/LICENSE $(FONTS_DIR)/LICENSE-DejaVu
 
 
 # Lua and Manifold, run in the playground's worker.

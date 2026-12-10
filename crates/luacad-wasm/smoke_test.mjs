@@ -196,6 +196,32 @@ if (stl.ok) {
 const badFormat = call("luacad_export", "xyz")
 check("an unknown export format fails cleanly", !badFormat.ok)
 
+// The browser has no system fonts: text() draws only with the font files the
+// worker registers, which `make playground-fonts` puts next to the module.
+const textScript = `render(text3d("Hi", { size = 10, font = "DejaVu Sans Mono:style=Bold" }))`
+check("text without a registered font fails cleanly", !call("luacad_run", textScript).ok)
+{
+  const { readFileSync } = await import("node:fs")
+  const bytes = readFileSync(resolve(dir, "fonts/DejaVuSansMono-Bold.ttf"))
+  const pointer = Module._malloc(bytes.length)
+  Module.HEAPU8.set(bytes, pointer)
+  const added = Module.ccall(
+    "luacad_register_font", "number", ["number", "number"], [pointer, bytes.length],
+  )
+  Module._free(pointer)
+  check("registering a font file adds its face", added === 1, `${added} faces`)
+}
+const text = call("luacad_run", textScript)
+check("text draws with the registered font", text.ok, new TextDecoder().decode(text.payload))
+if (text.ok) {
+  // OpenSCAD sizes text 100/72 larger than `size`, which makes the ink of
+  // "Hi" 11.3 units wide here; taking `size` as the em would give 8.1.
+  const vertices = allVertices(decodeScene(text.payload))
+  const xs = vertices.filter((_, i) => i % 3 === 0)
+  const width = Math.max(...xs) - Math.min(...xs)
+  check("text is sized like OpenSCAD's", Math.abs(width - 11.29) < 0.05, `${width}`)
+}
+
 // The playground's starter scripts are the first thing a visitor runs, so
 // they are held to the same standard as the examples in the repository.
 const { EXAMPLES } = await import(

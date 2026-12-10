@@ -20,11 +20,99 @@ const ready = createLuaCAD({
   return module
 })
 
+// The font families served from ./fonts (see `make playground-fonts`). The
+// browser has no system fonts the engine can read, so a script's text() can
+// only use what is registered here. Each family is fetched the first time a
+// script names it, rather than all 9 MB of them on page load.
+const FONT_FAMILIES = {
+  "liberation sans": ["LiberationSans-Regular", "LiberationSans-Bold", "LiberationSans-Italic", "LiberationSans-BoldItalic"],
+  "liberation serif": ["LiberationSerif-Regular", "LiberationSerif-Bold", "LiberationSerif-Italic", "LiberationSerif-BoldItalic"],
+  "liberation mono": ["LiberationMono-Regular", "LiberationMono-Bold", "LiberationMono-Italic", "LiberationMono-BoldItalic"],
+  "dejavu sans": ["DejaVuSans", "DejaVuSans-Bold", "DejaVuSans-Oblique", "DejaVuSans-BoldOblique"],
+  "dejavu serif": ["DejaVuSerif", "DejaVuSerif-Bold", "DejaVuSerif-Italic", "DejaVuSerif-BoldItalic"],
+  "dejavu sans mono": ["DejaVuSansMono", "DejaVuSansMono-Bold", "DejaVuSansMono-Oblique", "DejaVuSansMono-BoldOblique"],
+}
+
+// Names the engine resolves to one of the families above, as fontconfig
+// does: the generic names, and the families Liberation is metric-compatible
+// with. Keep in step with `substitutes` in crates/luacad-scad-eval/src/text.rs.
+const FONT_ALIASES = {
+  "sans-serif": "liberation sans",
+  sans: "liberation sans",
+  arial: "liberation sans",
+  helvetica: "liberation sans",
+  serif: "liberation serif",
+  "times new roman": "liberation serif",
+  times: "liberation serif",
+  monospace: "liberation mono",
+  mono: "liberation mono",
+  "courier new": "liberation mono",
+  courier: "liberation mono",
+}
+
+const loadedFamilies = new Set()
+
+/// The families `code` needs: the default (Liberation Sans, which is also
+/// what an unknown family falls back to) whenever it may draw text at all,
+/// plus every served family it names in a string — `"DejaVu Sans Mono"` or
+/// `"DejaVu Sans Mono:style=Bold"`.
+function fontFamiliesFor(code) {
+  if (!/text/i.test(code)) {
+    return []
+  }
+  const families = new Set(["liberation sans"])
+  const names = [...Object.keys(FONT_FAMILIES), ...Object.keys(FONT_ALIASES)]
+  for (const name of names) {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    if (new RegExp(`["']\\s*${escaped}\\s*["':]`, "i").test(code)) {
+      families.add(FONT_ALIASES[name] ?? name)
+    }
+  }
+  return [...families]
+}
+
+async function loadFonts(module, code) {
+  const families = fontFamiliesFor(code).filter((f) => !loadedFamilies.has(f))
+  await Promise.all(
+    families.map(async (family) => {
+      try {
+        const files = await Promise.all(
+          FONT_FAMILIES[family].map(async (face) => {
+            const response = await fetch(`fonts/${face}.ttf`)
+            if (!response.ok) {
+              throw new Error(`fonts/${face}.ttf: HTTP ${response.status}`)
+            }
+            return new Uint8Array(await response.arrayBuffer())
+          }),
+        )
+        files.forEach((bytes) => registerFont(module, bytes))
+        loadedFamilies.add(family)
+      } catch (error) {
+        postMessage({
+          type: "log",
+          text: `Warning: could not load the font ${family}: ${error?.message ?? error}`,
+        })
+      }
+    }),
+  )
+}
+
+function registerFont(module, bytes) {
+  const pointer = module._malloc(bytes.length)
+  try {
+    module.HEAPU8.set(bytes, pointer)
+    module.ccall("luacad_register_font", "number", ["number", "number"], [pointer, bytes.length])
+  } finally {
+    module._free(pointer)
+  }
+}
+
 onmessage = async (event) => {
   const module = await ready
   const { type } = event.data
   try {
     if (type === "run") {
+      await loadFonts(module, event.data.code)
       handleRun(module, event.data.code)
     } else if (type === "export") {
       handleExport(module, event.data.format)

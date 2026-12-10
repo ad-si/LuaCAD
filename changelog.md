@@ -34,6 +34,9 @@ any release.
   same model exported to `.scad` rendered larger in OpenSCAD.
 - `valign = "top"`, `"center"` and `"bottom"` align on the glyphs themselves,
   as OpenSCAD does, rather than on the font's ascender and descender.
+- The playground draws text. It has no system fonts, so it now serves the
+  Liberation and DejaVu families and loads the ones a script names. Before,
+  every `text()` came out empty.
 - A `text()` font that is not installed prints a warning naming it, instead
   of silently drawing with another font. Arial, Helvetica, Times New Roman
   and Courier New fall back to their metric-compatible Liberation
