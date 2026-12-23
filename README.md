@@ -108,6 +108,37 @@ more samples mean less noise at proportionally longer render times.
 `luacad --help` lists the subcommands, and `luacad --version` (or `-v`)
 prints the version — see [Version information](#version-information).
 
+#### Will a 5.98 mm pin fit a 6 mm hole?
+
+In the [difference example](examples/difference/difference.lua), the cutter
+has a 3 mm radius. With 32 sides the opening across opposite flats is only
+`6 × cos(π/32) ≈ 5.971 mm`. Both exports can have the right bounding box
+and still block a centred pin.
+
+To check the actual STLs, run these commands from the repository root with
+OpenSCAD installed. The optional check uses [Mesh Repair MCP](https://github.com/alphadl/mesh-repair-mcp)
+via `uvx`. Save this as `pin.json` first:
+
+```json
+{
+  "expected_holes": [
+    {"center": [0, 0], "diameter": 6, "tolerance": 0.05, "pin_diameter": 5.98, "min_radial_clearance": 0}
+  ]
+}
+```
+
+```sh
+luacad convert examples/difference/difference.lua manifold.stl
+luacad convert --via-openscad examples/difference/difference.lua openscad.stl
+uvx --from mesh-repair-mcp==0.7.0 mesh-repair check manifold.stl --contract pin.json --json
+uvx --from mesh-repair-mcp==0.7.0 mesh-repair check openscad.stl --contract pin.json --json
+```
+
+With LuaCAD 1.3.0 both checks exit 1 for negative `radial_clearance`.
+Try setting `fn = 64` on the cylinder in a copy and checking fresh exports.
+The gap becomes positive. This is a geometric test of straight axial
+insertion only. Allow for manufacturing tolerances separately.
+
 
 ### Editor support
 
